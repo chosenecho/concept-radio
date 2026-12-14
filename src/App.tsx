@@ -1022,7 +1022,7 @@ export function App() {
           </div>
 
           <label className="skip-toggle-row">
-            <span>连播自动跳过「已斩」词{usingFocusPool && <em className="skip-note">（重点池中暂不跳过）</em>}</span>
+            <span>自动跳过 已斩 词{usingFocusPool && <em className="skip-note">（重点池中暂不跳过）</em>}</span>
             <input type="checkbox" checked={skipMastered} disabled={usingFocusPool} onChange={(e) => setSkipMastered(e.target.checked)} />
           </label>
 
