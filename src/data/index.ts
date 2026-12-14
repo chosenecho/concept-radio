@@ -6,6 +6,7 @@ import { systemsTerms } from './systems';
 import { economicsTerms } from './economics';
 import { computingTerms } from './computing';
 import { vibecodingTerms } from './vibecoding';
+import { frontendTerms } from './frontend';
 import { lawTerms } from './law';
 import { psychologyTerms } from './psychology';
 import { medicineTerms } from './medicine';
@@ -36,6 +37,7 @@ export const disciplines: DisciplineMeta[] = defineDisciplines([
   ['psychology', '心理与博弈', '认知偏差与策略死局', '人文与认知', '#f472b6', '从双系统与确认偏误出发，展开损失厌恶、囚徒困境、纳什均衡、信息不对称与路径依赖。'],
   ['computing', '计算机与 AI', '数据流与智能算力骨架', '工程与硬件', '#60a5fa', '从逻辑门、栈堆、哈希缓存出发，一路贯通网络握手、分布式 CAP 到反向传播与 Transformer。'],
   ['vibecoding', 'Vibe Coding', 'AI 原生编程与 Agent 工程', '工程与硬件', '#00e5a0', '从氛围编程、上下文工程与规格驱动出发，直击 Agentic Loop、MCP、Skills、验证护栏与并行蜂群。'],
+  ['frontend', '前端工程', '浏览器渲染、状态流与运行时', '工程与硬件', '#06b6d4', '从 DOM 渲染管线、盒模型与闭包原型出发，贯通虚拟 DOM、响应式追踪、微任务调度、SSR 水合、跨域与微前端。'],
 
   // === 其余 12 科全量扩展 ===
   ['physics', '现代物理', '时空拓扑与量子直觉', '数理与自然', '#818cf8', '从场与力线、对称守恒出发，直击熵增、相变、时空弯曲、量子叠加坍缩与测不准原理。'],
@@ -59,6 +61,7 @@ export const allTerms: TermEntry[] = [
   ...economicsTerms,
   ...computingTerms,
   ...vibecodingTerms,
+  ...frontendTerms,
   ...lawTerms,
   ...psychologyTerms,
   ...medicineTerms,

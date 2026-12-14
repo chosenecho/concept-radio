@@ -5,7 +5,7 @@ import { DYNAMIC_INTUITION_DIAGRAMS, DynamicIntuitionCanvas } from './DynamicInt
 
 type LazyDiagram = LazyExoticComponent<ComponentType<DisciplineDiagramProps>>;
 
-const DISCIPLINE_DIAGRAMS: Record<DisciplineId, LazyDiagram> = {
+const DISCIPLINE_DIAGRAMS: Partial<Record<DisciplineId, LazyDiagram>> = {
   electrical: lazy(() => import('./diagrams/ElectricalDiagrams').then((m) => ({ default: m.ElectricalDiagram }))),
   philosophy: lazy(() => import('./diagrams/PhilosophyDiagrams').then((m) => ({ default: m.PhilosophyDiagram }))),
   systems: lazy(() => import('./diagrams/SystemsDiagrams').then((m) => ({ default: m.SystemsDiagram }))),
@@ -69,7 +69,7 @@ export const DiagramStage = memo(function DiagramStage({
       role="img"
       aria-label={`${termName} ${showDynamic ? '动态直观演进图' : '结构示意图'}`.trim()}
     >
-      {showDynamic ? (
+      {showDynamic || !Diagram ? (
         <DynamicIntuitionCanvas discipline={discipline} diagram={diagram} activePart={activePart} accent={accent} />
       ) : (
         <Suspense fallback={<div className="diagram-svg-fallback" aria-hidden="true" />}>

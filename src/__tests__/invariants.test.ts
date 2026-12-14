@@ -39,10 +39,10 @@ const VIBECODING_LEVEL_BIJECTION: Record<1 | 2 | 3, string> = {
 
 const EXPECTED_HIGHLIGHT_PARTS: readonly HighlightPart[] = ['core', 'flow', 'system'];
 
-const DIAGRAM_LOADERS: Record<
+const DIAGRAM_LOADERS: Partial<Record<
   DisciplineId,
   () => Promise<ComponentType<DisciplineDiagramProps>>
-> = {
+>> = {
   electrical: () => import('../components/diagrams/ElectricalDiagrams').then((m) => m.ElectricalDiagram),
   philosophy: () => import('../components/diagrams/PhilosophyDiagrams').then((m) => m.PhilosophyDiagram),
   systems: () => import('../components/diagrams/SystemsDiagrams').then((m) => m.SystemsDiagram),
@@ -87,7 +87,18 @@ const DYNAMIC_LOADERS: Record<
   design: () => import('../components/dynamic/design').then((m) => m.designDynamic),
   geopolitics: () => import('../components/dynamic/geopolitics').then((m) => m.geopoliticsDynamic),
   vibecoding: () => import('../components/dynamic/vibecoding').then((m) => m.vibecodingDynamic),
+  frontend: () => import('../components/dynamic/frontend').then((m) => m.frontendDynamic),
 };
+
+const POST_BASELINE_DISCIPLINES: ReadonlySet<DisciplineId> = new Set<DisciplineId>([
+  'vibecoding',
+  'frontend',
+]);
+
+const FULL_DYNAMIC_DISCIPLINES: ReadonlySet<DisciplineId> = new Set<DisciplineId>([
+  'vibecoding',
+  'frontend',
+]);
 
 interface CanvasAuditState {
   nonFiniteViolations: string[];
@@ -332,9 +343,9 @@ function createInstrumentedCanvasContext(audit: CanvasAuditState): CanvasRenderi
 }
 
 describe('1. Bit-for-Bit Lossless Data Compression Proof', () => {
-  it('matches the exact pre-refactor SHA-256 hash for the original 18 disciplines / 224 terms (excluding vibecoding)', () => {
-    const baselineDisciplines = disciplines.filter((d) => d.id !== 'vibecoding');
-    const baselineTerms = allTerms.filter((t) => t.discipline !== 'vibecoding');
+  it('matches the exact pre-refactor SHA-256 hash for the original 18 disciplines / 224 terms (excluding post-baseline disciplines)', () => {
+    const baselineDisciplines = disciplines.filter((d) => !POST_BASELINE_DISCIPLINES.has(d.id));
+    const baselineTerms = allTerms.filter((t) => !POST_BASELINE_DISCIPLINES.has(t.discipline));
     expect(baselineDisciplines).toHaveLength(18);
     expect(baselineTerms).toHaveLength(224);
 
@@ -345,12 +356,12 @@ describe('1. Bit-for-Bit Lossless Data Compression Proof', () => {
   });
 });
 
-describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)', () => {
-  it('has exactly 19 unique disciplines with valid 6-digit hex accents', () => {
-    expect(disciplines).toHaveLength(19);
-    expect(disciplineByIdMap.size).toBe(19);
+describe('2. Exhaustive Data Integrity Invariants (248 terms & 20 disciplines)', () => {
+  it('has exactly 20 unique disciplines with valid 6-digit hex accents', () => {
+    expect(disciplines).toHaveLength(20);
+    expect(disciplineByIdMap.size).toBe(20);
     const ids = new Set(disciplines.map((d) => d.id));
-    expect(ids.size).toBe(19);
+    expect(ids.size).toBe(20);
     for (const d of disciplines) {
       expect(d.accent).toMatch(/^#[0-9a-fA-F]{6}$/);
       expect(d.name.trim().length).toBeGreaterThan(0);
@@ -359,9 +370,9 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
     }
   });
 
-  it('has 236 terms with globally unique id, diagram, and audioUrl', () => {
-    expect(allTerms).toHaveLength(236);
-    expect(termByIdMap.size).toBe(236);
+  it('has 248 terms with globally unique id, diagram, and audioUrl', () => {
+    expect(allTerms).toHaveLength(248);
+    expect(termByIdMap.size).toBe(248);
 
     const ids = new Set<string>();
     const diagrams = new Set<string>();
@@ -374,9 +385,9 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
       audioUrls.add(term.audioUrl);
     }
 
-    expect(ids.size).toBe(236);
-    expect(diagrams.size).toBe(236);
-    expect(audioUrls.size).toBe(236);
+    expect(ids.size).toBe(248);
+    expect(diagrams.size).toBe(248);
+    expect(audioUrls.size).toBe(248);
   });
 
   it('enforces stage structure, level bijection (legacy 18 vs vibecoding), non-empty text, unique keys, and audioUrl format', () => {
@@ -419,7 +430,7 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
       expect(term.audioUrl).toBe(`/audio/${term.discipline}/${term.id}.mp3`);
     }
 
-    expect(legacyChecked).toBe(224);
+    expect(legacyChecked).toBe(236);
     expect(vibeChecked).toBe(12);
   });
 
@@ -447,7 +458,7 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
     }
   });
 
-  it('witnesses that relatedIds is a directed (asymmetric) graph with exactly 136 asymmetric edges', () => {
+  it('witnesses that relatedIds is a directed (asymmetric) graph with exactly 146 asymmetric edges', () => {
     const asymmetricEdges: Array<[string, string]> = [];
     for (const term of allTerms) {
       for (const relId of term.relatedIds) {
@@ -457,7 +468,7 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
         }
       }
     }
-    expect(asymmetricEdges.length).toBe(136);
+    expect(asymmetricEdges.length).toBe(146);
   });
 
   it('verifies AUDIO_STAGE_STARTS completeness, monotonicity, and MP3 files on disk', () => {
@@ -488,15 +499,25 @@ describe('2. Exhaustive Data Integrity Invariants (236 terms & 19 disciplines)',
 });
 
 describe('3. Renderer Coverage Bijection Proofs', () => {
-  it('dynamically imports all 19 *Diagrams.tsx modules and verifies 100% term coverage & SvgScene rendering (708 renders)', async () => {
+  it('dynamically imports all static *Diagrams.tsx modules and verifies 100% coverage for static-SVG disciplines (708 renders) and 100% Canvas coverage for Canvas-only disciplines', async () => {
     let totalRendered = 0;
 
     for (const d of disciplines) {
-      const DiagramComp = await DIAGRAM_LOADERS[d.id]();
-      expect(DiagramComp).toBeDefined();
-
+      const loader = DIAGRAM_LOADERS[d.id];
       const terms = getTermsByDiscipline(d.id);
       expect(terms.length).toBeGreaterThan(0);
+
+      if (!loader) {
+        // Canvas-only disciplines must have 100% dynamic Canvas coverage
+        expect(FULL_DYNAMIC_DISCIPLINES.has(d.id)).toBe(true);
+        for (const term of terms) {
+          expect(DYNAMIC_INTUITION_DIAGRAMS.has(term.diagram)).toBe(true);
+        }
+        continue;
+      }
+
+      const DiagramComp = await loader();
+      expect(DiagramComp).toBeDefined();
 
       for (const term of terms) {
         for (const activePart of EXPECTED_HIGHLIGHT_PARTS) {
@@ -521,7 +542,7 @@ describe('3. Renderer Coverage Bijection Proofs', () => {
     expect(totalRendered).toBe(708);
   });
 
-  it('dynamically imports all 19 dynamic/*.ts modules and proves disjoint union of 120 scenes bijects to allTerms (100% coverage for vibecoding)', async () => {
+  it('dynamically imports all 20 dynamic/*.ts modules and proves disjoint union of 132 scenes bijects to allTerms (100% coverage for vibecoding & frontend)', async () => {
     const unionKeys = new Set<string>();
     const termByDiagram = new Map(allTerms.map((t) => [t.diagram, t]));
 
@@ -529,14 +550,14 @@ describe('3. Renderer Coverage Bijection Proofs', () => {
       const id = d.id;
       const dynMap = await DYNAMIC_LOADERS[id]();
       const keys = Object.keys(dynMap);
-      const expectedSceneCount = id === 'vibecoding' ? 12 : 6;
+      const expectedSceneCount = FULL_DYNAMIC_DISCIPLINES.has(id) ? getTermsByDiscipline(id).length : 6;
       expect(
         keys,
         `discipline "${id}" must have exactly ${expectedSceneCount} dynamic scenes`,
       ).toHaveLength(expectedSceneCount);
 
-      if (id === 'vibecoding') {
-        expect(keys).toHaveLength(getTermsByDiscipline('vibecoding').length);
+      if (FULL_DYNAMIC_DISCIPLINES.has(id)) {
+        expect(keys).toHaveLength(getTermsByDiscipline(id).length);
       }
 
       for (const key of keys) {
@@ -555,19 +576,19 @@ describe('3. Renderer Coverage Bijection Proofs', () => {
       }
     }
 
-    expect(unionKeys.size).toBe(120);
+    expect(unionKeys.size).toBe(132);
 
     // Reverse direction: every term in allTerms marked dynamic in DYNAMIC_INTUITION_DIAGRAMS is in unionKeys
     const dynamicTermsInAllTerms = allTerms.filter((t) => DYNAMIC_INTUITION_DIAGRAMS.has(t.diagram));
-    expect(dynamicTermsInAllTerms).toHaveLength(120);
+    expect(dynamicTermsInAllTerms).toHaveLength(132);
     for (const term of dynamicTermsInAllTerms) {
       expect(unionKeys.has(term.diagram)).toBe(true);
     }
   });
 });
 
-describe('4. Canvas Geometry, Style Hygiene & Zero-ShadowBlur Formal Proof (3,960 frames)', () => {
-  it('executes all 120 dynamic scenes × 3 phases × 11 timestamps with 0 errors, 0 NaN/Infinity, 0 negative geometry, 0 shadowBlur > 0, and balanced save/restore', async () => {
+describe('4. Canvas Geometry, Style Hygiene & Zero-ShadowBlur Formal Proof (4,356 frames)', () => {
+  it('executes all 132 dynamic scenes × 3 phases × 11 timestamps with 0 errors, 0 NaN/Infinity, 0 negative geometry, 0 shadowBlur > 0, and balanced save/restore', async () => {
     const timestamps = [0, 1, 2, 5, 10, 20, 30, 50, 75, 90, 100] as const;
     const phases = [0, 1, 2] as const;
 
@@ -619,8 +640,8 @@ describe('4. Canvas Geometry, Style Hygiene & Zero-ShadowBlur Formal Proof (3,96
       }
     }
 
-    expect(framesExecuted).toBe(120 * 3 * 11);
-    expect(framesExecuted).toBe(3960);
+    expect(framesExecuted).toBe(132 * 3 * 11);
+    expect(framesExecuted).toBe(4356);
     expect(audit.nonFiniteViolations).toEqual([]);
     expect(audit.negativeGeometryViolations).toEqual([]);
     expect(audit.shadowBlurViolations).toEqual([]);

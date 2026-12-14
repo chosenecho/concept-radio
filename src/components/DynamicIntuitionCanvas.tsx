@@ -94,6 +94,23 @@ const DISCIPLINES: Record<DisciplineId, DisciplineEntry> = {
     diagrams: ['vc-vibe-coding', 'vc-context-engineering', 'vc-rules-memory', 'vc-spec-driven', 'vc-agentic-loop', 'vc-mcp-protocol', 'vc-skills-progressive', 'vc-harness-eval', 'vc-multi-agent-swarm', 'vc-context-rot', 'vc-ai-slop-debt', 'vc-english-compiler'],
     load: () => import('./dynamic/vibecoding').then((m) => m.vibecodingDynamic),
   },
+  frontend: {
+    diagrams: [
+      'fe-dom-render-pipeline',
+      'fe-css-layout-bfc',
+      'fe-event-delegation',
+      'fe-closure-prototype',
+      'fe-virtual-dom-reconcile',
+      'fe-reactive-state',
+      'fe-microtask-frame',
+      'fe-bundler-treeshaking',
+      'fe-ssr-hydration',
+      'fe-cors-same-origin',
+      'fe-web-vitals',
+      'fe-micro-frontend-island',
+    ],
+    load: () => import('./dynamic/frontend').then((m) => m.frontendDynamic),
+  },
 };
 
 export const DYNAMIC_INTUITION_DIAGRAMS: ReadonlySet<string> = new Set(

@@ -17,7 +17,12 @@ export type DisciplineId =
   | 'business'
   | 'design'
   | 'geopolitics'
-  | 'vibecoding';
+  | 'vibecoding'
+  | 'frontend'
+  | 'backend'
+  | 'swe'
+  | 'cs-systems'
+  | 'algorithms';
 
 export type DiagramKind = string;
 
