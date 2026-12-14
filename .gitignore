@@ -32,3 +32,8 @@ dist-ssr
 
 # Local TTS engine & checkpoints
 local-tts/
+
+# Test cache & Python bytecode
+.vitest/
+__pycache__/
+*.pyc

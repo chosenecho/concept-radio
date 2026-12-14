@@ -4,10 +4,29 @@ import { AUDIO_STAGE_STARTS } from '../data/audioTimings';
 
 export type LoopMode = 'all' | 'focus' | 'single';
 export type AudioEngineKind = 'mp3' | 'speech';
-
-export const MP3_READY_DISCIPLINES = new Set<DisciplineId>(['electrical', 'philosophy']);
+export const MP3_READY_DISCIPLINES = new Set<DisciplineId>();
 /** Legacy MP3 sets that still have title baked into the main audio file. */
-const LEGACY_MERGED_TITLE_DISCIPLINES = new Set<DisciplineId>(['electrical', 'philosophy']);
+export const LEGACY_MERGED_TITLE_DISCIPLINES = new Set<DisciplineId>(['electrical', 'philosophy']);
+const availableAudioManifest = new Set<string>();
+let manifestPromise: Promise<void> | null = null;
+
+function loadAudioManifestOnce(): Promise<void> {
+  if (manifestPromise) return manifestPromise;
+  if (typeof window === 'undefined') {
+    manifestPromise = Promise.resolve();
+    return manifestPromise;
+  }
+  manifestPromise = fetch('/audio/manifest.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data: { files?: string[] } | null) => {
+      if (data?.files) {
+        for (const f of data.files) availableAudioManifest.add(f);
+      }
+    })
+    .catch(() => {});
+  return manifestPromise;
+}
+void loadAudioManifestOnce();
 
 interface UseConceptPlayerOptions {
   playlist: TermEntry[];
@@ -20,9 +39,12 @@ interface UseConceptPlayerOptions {
   disciplineName: string;
 }
 
-const missingAudioCache = new Set<string>();
+type TermWithOptionalTitleAudio = TermEntry & {
+  spokenTitle?: string;
+  titleAudioUrl?: string;
+};
 
-export function resolveSpokenTitle(term: TermEntry): string {
+export function resolveSpokenTitle(term: TermWithOptionalTitleAudio): string {
   if (term.spokenTitle?.trim()) return term.spokenTitle.trim();
   return term.term
     .replace(/[（(][^）)]*[）)]/g, '')
@@ -31,131 +53,216 @@ export function resolveSpokenTitle(term: TermEntry): string {
     .trim();
 }
 
-export function resolveTitleAudioUrl(term: TermEntry): string {
+export function resolveTitleAudioUrl(term: TermWithOptionalTitleAudio): string {
   if (term.titleAudioUrl) return term.titleAudioUrl;
   return term.audioUrl.replace(/\.mp3$/i, '.title.mp3');
 }
 
-function resolveEngineForTerm(term: TermEntry | undefined): AudioEngineKind {
-  if (!term) return 'speech';
-  return MP3_READY_DISCIPLINES.has(term.discipline) && !missingAudioCache.has(term.audioUrl)
-    ? 'mp3'
-    : 'speech';
+export function shouldAnnounceSplitTitle(
+  term: TermEntry,
+  startStage: number,
+  skipTitle: boolean,
+  announceTitle: boolean
+): boolean {
+  return (
+    announceTitle &&
+    startStage === 0 &&
+    !skipTitle &&
+    !LEGACY_MERGED_TITLE_DISCIPLINES.has(term.discipline)
+  );
 }
 
-/**
- * Character-weighted normalized start ratios [0..1) for each stage.
- * Only legacy merged MP3 sets include an opening title weight inside the body track.
- */
-function computeStageThresholds(term: TermEntry): number[] {
-  const hasEmbeddedTitle = LEGACY_MERGED_TITLE_DISCIPLINES.has(term.discipline);
-  const titleWeight = hasEmbeddedTitle
+const missingAudioCache = new Set<string>();
+const thresholdCache = new WeakMap<TermEntry, number[]>();
+const PREFERRED_ZH_VOICES = ['Yunxi', 'Xiaoxiao', 'Natural', 'Neural', 'Online', 'Tingting', 'Yunjian'];
+let sharedAudioCtx: AudioContext | null = null;
+let cachedZhVoice: SpeechSynthesisVoice | null | undefined;
+let voiceListenerBound = false;
+
+const normalizeRate = (r: number) => (Number.isFinite(r) && r > 0 ? r : 1);
+const hasSpeech = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+const getExactStarts = (term: TermEntry) => {
+  const s = AUDIO_STAGE_STARTS[term.id];
+  return s && s.length === term.stages.length ? s : undefined;
+};
+
+export function computeStageThresholds(term: TermEntry): number[] {
+  const cached = thresholdCache.get(term);
+  if (cached) return cached;
+  const titleWeight = LEGACY_MERGED_TITLE_DISCIPLINES.has(term.discipline)
     ? Math.max(4, term.term.replace(/[·\s（）()]/g, '').length) + 3.5
     : 0;
   const stageWeights = term.stages.map((s) => Math.max(8, s.spoken.length) + 4);
   const total = titleWeight + stageWeights.reduce((acc, w) => acc + w, 0);
-
   const starts: number[] = [];
   let cursor = titleWeight;
   for (let i = 0; i < stageWeights.length; i++) {
     starts.push(i === 0 ? 0 : cursor / total);
     cursor += stageWeights[i];
   }
+  thresholdCache.set(term, starts);
   return starts;
+}
+
+export function computeJumpTargetSec(
+  term: TermEntry,
+  stageIdx: number,
+  duration: number,
+  exactStarts?: readonly number[]
+): number {
+  if (!Number.isFinite(duration) || duration <= 0) return 0;
+  const clamped = Math.max(0, Math.min(stageIdx, Math.max(0, term.stages.length - 1)));
+  const exact = exactStarts?.[clamped];
+  const raw =
+    exact !== undefined && Number.isFinite(exact)
+      ? exact
+      : duration * (computeStageThresholds(term)[clamped] ?? 0);
+  return Math.max(0, Math.min(Math.max(0, duration - 0.15), raw));
+}
+
+export function classifyStage(
+  currentTime: number,
+  duration: number,
+  exactStarts?: readonly number[],
+  thresholds?: readonly number[]
+): number {
+  if (!Number.isFinite(currentTime) || currentTime <= 0) return 0;
+  if (exactStarts && exactStarts.length > 0) {
+    for (let i = exactStarts.length - 1; i >= 0; i--) {
+      if (currentTime >= exactStarts[i]) return i;
+    }
+    return 0;
+  }
+  if (!Number.isFinite(duration) || duration <= 0 || !thresholds?.length) return 0;
+  const ratio = currentTime / duration;
+  for (let i = thresholds.length - 1; i >= 0; i--) {
+    if (ratio >= thresholds[i]) return i;
+  }
+  return 0;
+}
+
+export function computeReadingTimerMs(charCount: number, rate: number): number {
+  const safeChars = Number.isFinite(charCount) && charCount > 0 ? charCount : 0;
+  return Math.max(2400, Math.round((safeChars * 235) / normalizeRate(rate)));
+}
+
+export function splitSpeechChunks(text: string): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const rawParts = trimmed.match(/[^。！？；.!?;]+[。！？；.!?;]*/g) ?? [trimmed];
+  const chunks: string[] = [];
+  let buf = '';
+  for (const part of rawParts) {
+    const clean = part.trim();
+    if (!clean) continue;
+    if (buf && buf.length + clean.length > 38) {
+      chunks.push(buf);
+      buf = clean;
+    } else {
+      buf += clean;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [trimmed];
+}
+
+export function shouldBlacklistAudioError(mediaErrorCode?: number | null): boolean {
+  return mediaErrorCode === 4;
 }
 
 function playTransitionChime() {
   try {
-    const AudioCtx =
+    const Ctx =
       window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(660, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.24);
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    }, 350);
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') sharedAudioCtx = new Ctx();
+    const ctx = sharedAudioCtx;
+    const triggerOsc = () => {
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const now = ctx.currentTime;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch {
+        // Ignore audio context restrictions
+      }
+    };
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(triggerOsc).catch(() => {});
+    } else {
+      triggerOsc();
+    }
   } catch {
     // Ignore audio context restrictions
   }
 }
 
 function pickBestZhVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  if (!hasSpeech()) return null;
+  if (!voiceListenerBound) {
+    voiceListenerBound = true;
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      cachedZhVoice = undefined;
+    });
+  }
+  if (cachedZhVoice !== undefined) return cachedZhVoice;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
-  const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('zh'));
-  if (!zhVoices.length) return null;
-
-  const preferredKeywords = ['Yunxi', 'Xiaoxiao', 'Natural', 'Neural', 'Online', 'Tingting', 'Yunjian'];
-  for (const kw of preferredKeywords) {
-    const match = zhVoices.find((v) => v.name.includes(kw));
-    if (match) return match;
+  const zh = voices.filter((v) => v.lang.toLowerCase().startsWith('zh'));
+  if (!zh.length) return (cachedZhVoice = null);
+  for (const kw of PREFERRED_ZH_VOICES) {
+    const match = zh.find((v) => v.name.includes(kw));
+    if (match) return (cachedZhVoice = match);
   }
-  return zhVoices.find((v) => v.lang.toLowerCase() === 'zh-cn') || zhVoices[0];
+  return (cachedZhVoice = zh.find((v) => v.lang.toLowerCase() === 'zh-cn') ?? zh[0]);
 }
 
-export function useConceptPlayer({
-  playlist,
-  currentIndex,
-  onIndexChange,
-  loopMode,
-  rate,
-  chimeEnabled,
-  announceTitle,
-  disciplineName,
-}: UseConceptPlayerOptions) {
+export function useConceptPlayer(options: UseConceptPlayerOptions) {
+  const { playlist, currentIndex, rate, disciplineName } = options;
   const currentTerm = playlist[currentIndex] ?? playlist[0];
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [stageIndex, setStageIndex] = useState(0);
-  const [engine, setEngine] = useState<AudioEngineKind>(() => resolveEngineForTerm(currentTerm));
-  const [speechSupported] = useState(
-    () => typeof window !== 'undefined' && 'speechSynthesis' in window
-  );
+  const [replayNonce, setReplayNonce] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const titleAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const bodyActiveRef = useRef(false);
+  const activeEngineRef = useRef<AudioEngineKind>('speech');
   const playSessionRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
   const stageIndexRef = useRef(stageIndex);
-
-  const rateRef = useRef(rate);
-  const loopModeRef = useRef(loopMode);
-  const chimeRef = useRef(chimeEnabled);
-  const announceTitleRef = useRef(announceTitle);
-  const playlistRef = useRef(playlist);
-  const currentIndexRef = useRef(currentIndex);
-  const onIndexChangeRef = useRef(onIndexChange);
+  const optsRef = useRef({ ...options, rate: normalizeRate(rate) });
 
   stageIndexRef.current = stageIndex;
-  rateRef.current = rate;
-  loopModeRef.current = loopMode;
-  chimeRef.current = chimeEnabled;
-  announceTitleRef.current = announceTitle;
-  playlistRef.current = playlist;
-  currentIndexRef.current = currentIndex;
-  onIndexChangeRef.current = onIndexChange;
+  optsRef.current = { ...options, rate: normalizeRate(rate) };
 
-  // Live playbackRate update for MP3 without restarting
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.playbackRate = rate;
+  const updateStageIndex = useCallback((next: number) => {
+    if (next !== stageIndexRef.current) {
+      stageIndexRef.current = next;
+      setStageIndex(next);
     }
-    if (titleAudioRef.current) {
-      titleAudioRef.current.playbackRate = rate;
+  }, []);
+
+  useEffect(() => {
+    const safeRate = normalizeRate(rate);
+    for (const audio of [audioRef.current, titleAudioRef.current]) {
+      if (audio) {
+        audio.defaultPlaybackRate = safeRate;
+        audio.playbackRate = safeRate;
+      }
     }
   }, [rate]);
 
@@ -168,47 +275,41 @@ export function useConceptPlayer({
 
   const stopPlaybackResources = useCallback(() => {
     playSessionRef.current += 1;
+    bodyActiveRef.current = false;
+    activeUtteranceRef.current = null;
     clearScheduled();
     for (const ref of [titleAudioRef, audioRef]) {
-      if (ref.current) {
-        ref.current.pause();
-        ref.current.onended = null;
-        ref.current.onerror = null;
-        ref.current.ontimeupdate = null;
-        ref.current.onloadedmetadata = null;
-        ref.current.removeAttribute('src');
-        ref.current.load();
+      const audio = ref.current;
+      if (audio) {
+        audio.pause();
+        audio.onended = audio.onerror = audio.ontimeupdate = audio.onloadedmetadata = null;
+        audio.removeAttribute('src');
+        audio.load();
       }
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    if (hasSpeech()) window.speechSynthesis.cancel();
   }, [clearScheduled]);
 
   const advanceNext = useCallback(() => {
-    const list = playlistRef.current;
-    if (!list.length) return;
-    const nextIdx = (currentIndexRef.current + 1) % list.length;
-    onIndexChangeRef.current(nextIdx);
+    const { playlist: list, currentIndex: idx, onIndexChange } = optsRef.current;
+    if (list.length) onIndexChange((idx + 1) % list.length);
   }, []);
 
   const advancePrev = useCallback(() => {
-    const list = playlistRef.current;
-    if (!list.length) return;
-    const prevIdx = (currentIndexRef.current - 1 + list.length) % list.length;
-    onIndexChangeRef.current(prevIdx);
+    const { playlist: list, currentIndex: idx, onIndexChange } = optsRef.current;
+    if (list.length) onIndexChange((idx - 1 + list.length) % list.length);
   }, []);
 
   const scheduleAfterTermEnd = useCallback(
-    (sessionId: number, replayCurrent: () => void) => {
+    (sessionId: number) => {
       clearScheduled();
       timerRef.current = window.setTimeout(() => {
         if (playSessionRef.current !== sessionId) return;
-        if (chimeRef.current) playTransitionChime();
+        if (optsRef.current.chimeEnabled) playTransitionChime();
         timerRef.current = window.setTimeout(() => {
           if (playSessionRef.current !== sessionId) return;
-          if (loopModeRef.current === 'single') {
-            replayCurrent();
+          if (optsRef.current.loopMode === 'single' || optsRef.current.playlist.length <= 1) {
+            setReplayNonce((n) => n + 1);
           } else {
             advanceNext();
           }
@@ -220,178 +321,201 @@ export function useConceptPlayer({
 
   const speakWithWebSpeech = useCallback(
     (term: TermEntry, startStage: number, sessionId: number, skipTitle = false) => {
-      setEngine('speech');
+      activeEngineRef.current = 'speech';
+      bodyActiveRef.current = false;
+
+      const speakSingleChunk = (
+        chunk: string,
+        onChunkDone: () => void,
+        pauseAfterMs: number,
+        isTitle = false
+      ) => {
+        const advanceByTimer = () => {
+          clearScheduled();
+          const ms = isTitle
+            ? Math.max(1200, Math.round((chunk.length * 235) / optsRef.current.rate))
+            : computeReadingTimerMs(chunk.length, optsRef.current.rate);
+          timerRef.current = window.setTimeout(() => {
+            if (playSessionRef.current === sessionId) onChunkDone();
+          }, ms);
+        };
+
+        if (!hasSpeech()) return advanceByTimer();
+
+        const startedAt = Date.now();
+        let done = false;
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.lang = 'zh-CN';
+        utter.rate = optsRef.current.rate;
+        utter.pitch = 1.0;
+        const voice = pickBestZhVoice();
+        if (voice) utter.voice = voice;
+        activeUtteranceRef.current = utter;
+
+        const watchdogMs = Math.max(
+          5000,
+          Math.round(computeReadingTimerMs(chunk.length, optsRef.current.rate) * 2.2) + 2500
+        );
+        let watchdogId: number | null = window.setTimeout(() => {
+          watchdogId = null;
+          if (done || playSessionRef.current !== sessionId) return;
+          done = true;
+          if (activeUtteranceRef.current === utter) activeUtteranceRef.current = null;
+          try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+          onChunkDone();
+        }, watchdogMs);
+        const clearWatchdog = () => {
+          if (watchdogId !== null) {
+            window.clearTimeout(watchdogId);
+            watchdogId = null;
+          }
+        };
+
+        utter.onend = () => {
+          clearWatchdog();
+          if (done || playSessionRef.current !== sessionId) return;
+          done = true;
+          if (activeUtteranceRef.current === utter) activeUtteranceRef.current = null;
+          const minElapsed = chunk.length > 8 ? (optsRef.current.rate <= 1.5 ? 450 : 280) : 120;
+          if (Date.now() - startedAt < minElapsed) return advanceByTimer();
+          clearScheduled();
+          if (pauseAfterMs <= 0) {
+            onChunkDone();
+          } else {
+            timerRef.current = window.setTimeout(() => {
+              if (playSessionRef.current === sessionId) onChunkDone();
+            }, pauseAfterMs);
+          }
+        };
+        utter.onerror = (ev) => {
+          clearWatchdog();
+          if (ev.error === 'interrupted' || ev.error === 'canceled') return;
+          if (done || playSessionRef.current !== sessionId) return;
+          done = true;
+          if (activeUtteranceRef.current === utter) activeUtteranceRef.current = null;
+          advanceByTimer();
+        };
+
+        window.speechSynthesis.speak(utter);
+      };
 
       const speakTextSegment = (
         text: string,
         onComplete: () => void,
-        pauseAfterMs: number
+        pauseAfterMs: number,
+        isTitle = false
       ) => {
-        const advanceByTimer = () => {
-          const ms = Math.max(1200, Math.round((text.length * 165) / rateRef.current));
-          clearScheduled();
-          timerRef.current = window.setTimeout(() => {
-            if (playSessionRef.current !== sessionId) return;
-            onComplete();
-          }, ms);
-        };
-
-        if (!speechSupported) {
-          advanceByTimer();
+        const chunks = isTitle ? [text] : splitSpeechChunks(text);
+        if (!chunks.length) {
+          onComplete();
           return;
         }
-
-        const startedAt = Date.now();
-        let done = false;
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'zh-CN';
-        utter.rate = rateRef.current;
-        utter.pitch = 1.0;
-        const voice = pickBestZhVoice();
-        if (voice) utter.voice = voice;
-
-        utter.onend = () => {
-          if (done || playSessionRef.current !== sessionId) return;
-          done = true;
-          const elapsed = Date.now() - startedAt;
-          if (elapsed < 350 && text.length > 8) {
-            advanceByTimer();
-            return;
-          }
-          clearScheduled();
-          timerRef.current = window.setTimeout(() => {
-            if (playSessionRef.current !== sessionId) return;
-            onComplete();
-          }, pauseAfterMs);
+        const runChunk = (chunkIdx: number) => {
+          if (playSessionRef.current !== sessionId) return;
+          const isLast = chunkIdx === chunks.length - 1;
+          speakSingleChunk(
+            chunks[chunkIdx],
+            () => (isLast ? onComplete() : runChunk(chunkIdx + 1)),
+            isLast ? pauseAfterMs : 60,
+            isTitle
+          );
         };
-
-        utter.onerror = (ev) => {
-          if (ev.error === 'interrupted' || ev.error === 'canceled') return;
-          if (done || playSessionRef.current !== sessionId) return;
-          done = true;
-          advanceByTimer();
-        };
-
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utter);
+        runChunk(0);
       };
 
       const speakStage = (idx: number) => {
         if (playSessionRef.current !== sessionId) return;
-        if (idx >= term.stages.length) {
-          scheduleAfterTermEnd(sessionId, () => speakWithWebSpeech(term, 0, sessionId, true));
-          return;
-        }
+        if (idx >= term.stages.length) return scheduleAfterTermEnd(sessionId);
 
-        setStageIndex(idx);
-        const stage = term.stages[idx];
-        speakTextSegment(stage.spoken, () => speakStage(idx + 1), 280);
+        updateStageIndex(idx);
+        speakTextSegment(term.stages[idx].spoken, () => speakStage(idx + 1), 280);
       };
 
-      const shouldAnnounceTitle = startStage === 0 && announceTitleRef.current && !skipTitle;
       const titleText = resolveSpokenTitle(term);
-      if (shouldAnnounceTitle && titleText) {
-        setStageIndex(0);
-        speakTextSegment(titleText, () => speakStage(0), 220);
+      if (
+        shouldAnnounceSplitTitle(term, startStage, skipTitle, optsRef.current.announceTitle) &&
+        titleText
+      ) {
+        updateStageIndex(0);
+        speakTextSegment(titleText, () => speakStage(0), 220, true);
       } else {
         speakStage(startStage);
       }
     },
-    [clearScheduled, scheduleAfterTermEnd, speechSupported]
+    [clearScheduled, scheduleAfterTermEnd, updateStageIndex]
   );
 
   const playCurrentTerm = useCallback(
     (term: TermEntry, startStage = 0, skipTitle = false) => {
       stopPlaybackResources();
       const sessionId = playSessionRef.current;
+      const clampedStart = Math.max(0, Math.min(startStage, Math.max(0, term.stages.length - 1)));
+      const startWithResolvedManifest = () => {
+        if (playSessionRef.current !== sessionId) return;
+        const hasMp3 =
+          (availableAudioManifest.has(term.audioUrl) ||
+            MP3_READY_DISCIPLINES.has(term.discipline)) &&
+          !missingAudioCache.has(term.audioUrl);
+        if (!hasMp3) return speakWithWebSpeech(term, clampedStart, sessionId, skipTitle);
+        startMp3Playback();
+      };
 
-      const hasPrebuiltMp3 =
-        MP3_READY_DISCIPLINES.has(term.discipline) && !missingAudioCache.has(term.audioUrl);
+      const startMp3Playback = () => {
 
-      if (!hasPrebuiltMp3) {
-        speakWithWebSpeech(term, startStage, sessionId, skipTitle);
-        return;
-      }
-
-      const exactStarts = AUDIO_STAGE_STARTS[term.id];
+      const exactStarts = getExactStarts(term);
       const thresholds = computeStageThresholds(term);
       const audio = audioRef.current ?? new Audio();
       audioRef.current = audio;
 
-      let fellBack = false;
-      let didSeek = startStage <= 0;
+      const applyRate = (el: HTMLAudioElement) => {
+        el.defaultPlaybackRate = optsRef.current.rate;
+        el.playbackRate = optsRef.current.rate;
+      };
 
+      let fellBack = false;
+      let didSeek = clampedStart <= 0;
+      let bodyPreloaded = false;
       const fallbackToSpeech = (cacheMissing: boolean) => {
         if (fellBack || playSessionRef.current !== sessionId) return;
         fellBack = true;
-        if (cacheMissing) {
-          missingAudioCache.add(term.audioUrl);
-        }
-        speakWithWebSpeech(term, startStage, sessionId, skipTitle);
+        bodyActiveRef.current = false;
+        if (cacheMissing) missingAudioCache.add(term.audioUrl);
+        speakWithWebSpeech(term, clampedStart, sessionId, skipTitle);
       };
-
       const seekToStartStage = () => {
-        if (didSeek || startStage <= 0 || !audio.duration || Number.isNaN(audio.duration)) return;
+        if (didSeek || clampedStart <= 0 || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
         didSeek = true;
-        const targetSec =
-          exactStarts && exactStarts[startStage] !== undefined
-            ? exactStarts[startStage]
-            : audio.duration * (thresholds[startStage] ?? 0);
-        audio.currentTime = Math.min(audio.duration * 0.96, targetSec);
+        audio.currentTime = computeJumpTargetSec(term, clampedStart, audio.duration, exactStarts);
       };
 
       const startBodyMp3 = () => {
         if (playSessionRef.current !== sessionId) return;
-        if (audio.src !== new URL(term.audioUrl, window.location.href).href) {
-          audio.src = term.audioUrl;
-        }
-        audio.playbackRate = rateRef.current;
+        bodyActiveRef.current = true;
+        if (!bodyPreloaded) audio.src = term.audioUrl;
+        applyRate(audio);
 
         audio.onloadedmetadata = () => {
           if (playSessionRef.current !== sessionId) return;
+          applyRate(audio);
           seekToStartStage();
         };
-
         audio.ontimeupdate = () => {
-          if (playSessionRef.current !== sessionId) return;
-          if (startStage > 0 && !didSeek) return;
-          if (!audio.duration || Number.isNaN(audio.duration)) return;
-          let computed = 0;
-          if (exactStarts && exactStarts.length === term.stages.length) {
-            const cur = audio.currentTime;
-            for (let i = exactStarts.length - 1; i >= 0; i--) {
-              if (cur >= exactStarts[i]) {
-                computed = i;
-                break;
-              }
-            }
-          } else {
-            const ratio = audio.currentTime / audio.duration;
-            for (let i = thresholds.length - 1; i >= 0; i--) {
-              if (ratio >= thresholds[i]) {
-                computed = i;
-                break;
-              }
-            }
-          }
-          setStageIndex(computed);
+          if (playSessionRef.current !== sessionId || (clampedStart > 0 && !didSeek)) return;
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+          updateStageIndex(classifyStage(audio.currentTime, audio.duration, exactStarts, thresholds));
         };
-
         audio.onended = () => {
-          if (playSessionRef.current !== sessionId) return;
-          scheduleAfterTermEnd(sessionId, () => playCurrentTerm(term, 0, true));
+          if (playSessionRef.current === sessionId) scheduleAfterTermEnd(sessionId);
         };
+        audio.onerror = () => fallbackToSpeech(shouldBlacklistAudioError(audio.error?.code));
 
-        audio.onerror = () => {
-          fallbackToSpeech(true);
-        };
-
-        setStageIndex(startStage);
+        updateStageIndex(clampedStart);
         audio
           .play()
           .then(() => {
             if (playSessionRef.current === sessionId) {
-              setEngine('mp3');
+              activeEngineRef.current = 'mp3';
+              applyRate(audio);
               seekToStartStage();
             }
           })
@@ -399,21 +523,14 @@ export function useConceptPlayer({
             if (playSessionRef.current !== sessionId) return;
             const errName = (err as { name?: string } | null)?.name;
             if (errName === 'AbortError') return;
-            if (errName === 'NotAllowedError') {
-              setIsPlaying(false);
-              return;
-            }
-            fallbackToSpeech(errName === 'NotSupportedError');
+            if (errName === 'NotAllowedError') return setIsPlaying(false);
+            fallbackToSpeech(errName === 'NotSupportedError' || shouldBlacklistAudioError(audio.error?.code));
           });
       };
 
-      // Separate title track playback when enabled (skip for legacy merged MP3 sets)
       const titleUrl = resolveTitleAudioUrl(term);
       const shouldPlaySplitTitle =
-        startStage === 0 &&
-        announceTitleRef.current &&
-        !skipTitle &&
-        !LEGACY_MERGED_TITLE_DISCIPLINES.has(term.discipline) &&
+        shouldAnnounceSplitTitle(term, clampedStart, skipTitle, optsRef.current.announceTitle) &&
         !missingAudioCache.has(titleUrl);
 
       if (!shouldPlaySplitTitle) {
@@ -421,7 +538,8 @@ export function useConceptPlayer({
         return;
       }
 
-      // Preload body track while short title clip plays for gapless handoff
+      // Preload body track silently while short title clip plays for gapless handoff
+      bodyPreloaded = true;
       audio.preload = 'auto';
       audio.src = term.audioUrl;
       audio.load();
@@ -429,14 +547,15 @@ export function useConceptPlayer({
       const titleAudio = titleAudioRef.current ?? new Audio();
       titleAudioRef.current = titleAudio;
       titleAudio.src = titleUrl;
-      titleAudio.playbackRate = rateRef.current;
+      applyRate(titleAudio);
 
       let titleHandled = false;
-      const finishTitle = (cacheTitleMissing: boolean) => {
+      const finishTitle = (immediate: boolean, blacklistTitle = false) => {
         if (titleHandled || playSessionRef.current !== sessionId) return;
         titleHandled = true;
-        if (cacheTitleMissing) missingAudioCache.add(titleUrl);
-        if (cacheTitleMissing) {
+        titleAudio.onended = titleAudio.onerror = titleAudio.onloadedmetadata = null;
+        if (blacklistTitle) missingAudioCache.add(titleUrl);
+        if (immediate) {
           startBodyMp3();
         } else {
           clearScheduled();
@@ -447,58 +566,59 @@ export function useConceptPlayer({
         }
       };
 
-      titleAudio.onended = () => finishTitle(false);
-      titleAudio.onerror = () => finishTitle(true);
+      titleAudio.onloadedmetadata = () => {
+        if (playSessionRef.current === sessionId) applyRate(titleAudio);
+      };
+      titleAudio.onended = () => finishTitle(false, false);
+      titleAudio.onerror = () => finishTitle(true, shouldBlacklistAudioError(titleAudio.error?.code));
 
-      setStageIndex(0);
+      updateStageIndex(0);
       titleAudio
         .play()
         .then(() => {
-          if (playSessionRef.current === sessionId) setEngine('mp3');
+          if (playSessionRef.current === sessionId) {
+            activeEngineRef.current = 'mp3';
+            applyRate(titleAudio);
+          }
         })
         .catch((err: unknown) => {
           if (playSessionRef.current !== sessionId) return;
           const errName = (err as { name?: string } | null)?.name;
           if (errName === 'AbortError') return;
-          if (errName === 'NotAllowedError') {
-            setIsPlaying(false);
-            return;
-          }
-          finishTitle(errName === 'NotSupportedError');
+          if (errName === 'NotAllowedError') return setIsPlaying(false);
+          finishTitle(true, errName === 'NotSupportedError');
         });
+      };
+
+      void loadAudioManifestOnce().then(startWithResolvedManifest);
     },
-    [clearScheduled, scheduleAfterTermEnd, speakWithWebSpeech, stopPlaybackResources]
+    [clearScheduled, scheduleAfterTermEnd, speakWithWebSpeech, stopPlaybackResources, updateStageIndex]
   );
 
-  // Sync engine badge & play/stop whenever active term or play state changes
   const prevTermIdRef = useRef<string | undefined>(currentTerm?.id);
+  const prevReplayNonceRef = useRef(replayNonce);
   useEffect(() => {
     const termChanged = prevTermIdRef.current !== currentTerm?.id;
+    const replayed = prevReplayNonceRef.current !== replayNonce;
     prevTermIdRef.current = currentTerm?.id;
-
-    setEngine(resolveEngineForTerm(currentTerm));
+    prevReplayNonceRef.current = replayNonce;
 
     if (!isPlaying || !currentTerm) {
       stopPlaybackResources();
-      if (termChanged) setStageIndex(0);
+      if (termChanged) updateStageIndex(0);
       return;
     }
-
-    const startFrom = termChanged ? 0 : stageIndexRef.current;
-    playCurrentTerm(currentTerm, startFrom);
-    return () => {
-      stopPlaybackResources();
-    };
+    playCurrentTerm(currentTerm, termChanged || replayed ? 0 : stageIndexRef.current, replayed);
+    return stopPlaybackResources;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPlaying, currentTerm?.id]);
+  }, [isPlaying, currentTerm?.id, replayNonce]);
 
-  // Silently preload the next term's MP3 safely (unbind onerror before cleanup!)
   useEffect(() => {
     if (!isPlaying || playlist.length < 2) return;
     const nextTerm = playlist[(currentIndex + 1) % playlist.length];
     if (
       !nextTerm ||
-      !MP3_READY_DISCIPLINES.has(nextTerm.discipline) ||
+      (!availableAudioManifest.has(nextTerm.audioUrl) && !MP3_READY_DISCIPLINES.has(nextTerm.discipline)) ||
       missingAudioCache.has(nextTerm.audioUrl)
     ) {
       return;
@@ -507,7 +627,7 @@ export function useConceptPlayer({
     preloader.preload = 'auto';
     preloader.src = nextTerm.audioUrl;
     preloader.onerror = () => {
-      missingAudioCache.add(nextTerm.audioUrl);
+      if (shouldBlacklistAudioError(preloader.error?.code)) missingAudioCache.add(nextTerm.audioUrl);
     };
     return () => {
       preloader.onerror = null;
@@ -516,87 +636,87 @@ export function useConceptPlayer({
     };
   }, [isPlaying, currentIndex, playlist]);
 
-  // Screen Wake Lock while playing (guarded against async resolve after pause)
   useEffect(() => {
-    if (!isPlaying) {
+    const releaseLock = () => {
       wakeLockRef.current?.release().catch(() => {});
       wakeLockRef.current = null;
-      return;
-    }
+    };
+    if (!isPlaying) return releaseLock();
     let cancelled = false;
     const nav = navigator as Navigator & {
       wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
     };
-    nav.wakeLock
-      ?.request('screen')
-      .then((lock) => {
-        if (cancelled) {
-          lock.release().catch(() => {});
-        } else {
-          wakeLockRef.current = lock;
-        }
-      })
-      .catch(() => {});
+    const acquire = () => {
+      if (cancelled || document.visibilityState !== 'visible') return;
+      nav.wakeLock
+        ?.request('screen')
+        .then((lock) => {
+          if (cancelled) lock.release().catch(() => {});
+          else wakeLockRef.current = lock;
+        })
+        .catch(() => {});
+    };
+    acquire();
+    const onVis = () => document.visibilityState === 'visible' && acquire();
+    document.addEventListener('visibilitychange', onVis);
     return () => {
       cancelled = true;
-      wakeLockRef.current?.release().catch(() => {});
-      wakeLockRef.current = null;
+      document.removeEventListener('visibilitychange', onVis);
+      releaseLock();
     };
   }, [isPlaying]);
 
-  // Media Session API for lock screen & earbud controls
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || !currentTerm) return;
-    navigator.mediaSession.metadata = new MediaMetadata({
+    const ms = navigator.mediaSession;
+    ms.metadata = new MediaMetadata({
       title: currentTerm.term,
       artist: `${disciplineName} · ${currentTerm.levelLabel}`,
       album: '黑话视听电台',
     });
-    navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
-    navigator.mediaSession.setActionHandler('play', () => setIsPlaying(true));
-    navigator.mediaSession.setActionHandler('pause', () => setIsPlaying(false));
-    navigator.mediaSession.setActionHandler('nexttrack', () => advanceNext());
-    navigator.mediaSession.setActionHandler('previoustrack', () => advancePrev());
+    ms.playbackState = isPlaying ? 'playing' : 'paused';
+    ms.setActionHandler('play', () => setIsPlaying(true));
+    ms.setActionHandler('pause', () => setIsPlaying(false));
+    ms.setActionHandler('nexttrack', advanceNext);
+    ms.setActionHandler('previoustrack', advancePrev);
+    return () => {
+      ms.setActionHandler('play', null);
+      ms.setActionHandler('pause', null);
+      ms.setActionHandler('nexttrack', null);
+      ms.setActionHandler('previoustrack', null);
+    };
   }, [advanceNext, advancePrev, currentTerm, disciplineName, isPlaying]);
 
-  const togglePlay = useCallback(() => {
-    setIsPlaying((prev) => !prev);
-  }, []);
+  const togglePlay = useCallback(() => setIsPlaying((p) => !p), []);
 
   const jumpToStage = useCallback(
     (idx: number) => {
-      setStageIndex(idx);
-      if (!isPlaying || !currentTerm) return;
-
-      if (engine === 'mp3' && audioRef.current && audioRef.current.duration) {
-        if (titleAudioRef.current) {
-          titleAudioRef.current.pause();
-          titleAudioRef.current.onended = null;
-          titleAudioRef.current.onerror = null;
-        }
-        const thresholds = computeStageThresholds(currentTerm);
-        const ratio = thresholds[idx] ?? 0;
-        audioRef.current.currentTime = Math.min(
-          audioRef.current.duration * 0.96,
-          audioRef.current.duration * ratio
-        );
-        audioRef.current.play().catch(() => {});
+      if (!currentTerm) return;
+      const clamped = Math.max(0, Math.min(idx, Math.max(0, currentTerm.stages.length - 1)));
+      updateStageIndex(clamped);
+      if (!isPlaying) return;
+      clearScheduled();
+      const titleAudio = titleAudioRef.current;
+      if (titleAudio) {
+        titleAudio.pause();
+        titleAudio.onended = titleAudio.onerror = titleAudio.onloadedmetadata = null;
+      }
+      const audio = audioRef.current;
+      if (
+        activeEngineRef.current === 'mp3' &&
+        bodyActiveRef.current &&
+        audio &&
+        Number.isFinite(audio.duration) &&
+        audio.duration > 0
+      ) {
+        audio.currentTime = computeJumpTargetSec(currentTerm, clamped, audio.duration, getExactStarts(currentTerm));
+        audio.play().catch(() => {});
       } else {
-        playCurrentTerm(currentTerm, idx, true);
+        playCurrentTerm(currentTerm, clamped, true);
       }
     },
-    [currentTerm, engine, isPlaying, playCurrentTerm]
+    [clearScheduled, currentTerm, isPlaying, playCurrentTerm, updateStageIndex]
   );
 
-  return {
-    isPlaying,
-    setIsPlaying,
-    togglePlay,
-    stageIndex,
-    jumpToStage,
-    engine,
-    speechSupported,
-    advanceNext,
-    advancePrev,
-  };
+  return { isPlaying, setIsPlaying, togglePlay, stageIndex, jumpToStage, advanceNext, advancePrev };
 }

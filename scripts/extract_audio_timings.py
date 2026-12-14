@@ -14,23 +14,18 @@ OUT_FILE = ROOT / "src" / "data" / "audioTimings.ts"
 
 def load_term_stage_weights() -> dict[str, list[float]]:
     """Return punctuation-weighted speaking weights for the 3 stages of every term."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from generate_audio import DATA_FILES, parse_terms
+
     weights: dict[str, list[float]] = {}
-    pattern = re.compile(r"\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*discipline:\s*'[^']+'", re.MULTILINE)
-    for ts_file in sorted((ROOT / "src" / "data").glob("*.ts")):
-        if ts_file.name in ("index.ts", "audioTimings.ts"):
+    for _, ts_file in DATA_FILES:
+        if not ts_file.exists():
             continue
-        txt = ts_file.read_text(encoding="utf-8")
-        matches = list(pattern.finditer(txt))
-        for i, m in enumerate(matches):
-            tid = m.group(1)
-            start = m.start()
-            end = matches[i + 1].start() if i + 1 < len(matches) else len(txt)
-            block = txt[start:end]
-            spoken = re.findall(r"spoken:\s*'([^']+)'", block)
+        for tid, _, spoken in parse_terms(ts_file.read_text(encoding="utf-8")):
             if len(spoken) == 3:
                 w = []
                 for s in spoken:
-                    # Chinese chars + weighted punctuation pauses
                     pauses = (
                         s.count("。") * 2.5
                         + s.count("；") * 2.2

@@ -1,523 +1,68 @@
-import type { DiagramKind, HighlightPart } from '../../types';
-
-interface Props {
-  kind: DiagramKind;
-  active: HighlightPart;
-  accent: string;
-}
-
-export function BusinessDiagram({ kind, active, accent }: Props) {
-  const c = (part: HighlightPart) => (active === part ? accent : 'var(--svg-muted)');
-  const o = (part: HighlightPart) => (active === part ? 1 : 0.45);
-  const w = (part: HighlightPart) => (active === part ? 2.6 : 1.5);
-  const anim = (part: HighlightPart) => (active === part ? 'svg-flow' : '');
-
-  switch (kind) {
-    case 'biz-value-chain':
-      return (
-        <g>
-          {/* Profit pool bars & key nodes */}
-          <g opacity={o('core')}>
-            <rect x="24" y="30" width="64" height="26" rx="6" fill={c('core')} fillOpacity="0.16" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="56" y="47" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">核心研发</text>
-
-            <rect x="106" y="30" width="64" height="26" rx="6" fill="#0d1320" stroke="var(--border)" strokeWidth="1.4" />
-            <text x="138" y="47" textAnchor="middle" fill="var(--text-primary)" fontSize="11">制造组装</text>
-
-            <rect x="190" y="30" width="64" height="26" rx="6" fill="#0d1320" stroke="var(--border)" strokeWidth="1.4" />
-            <text x="222" y="47" textAnchor="middle" fill="var(--text-primary)" fontSize="11">物流履约</text>
-
-            <rect x="272" y="30" width="64" height="26" rx="6" fill={c('core')} fillOpacity="0.16" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="304" y="47" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">品牌渠道</text>
-
-            {/* Profit bars */}
-            <rect x="40" y="76" width="32" height="62" rx="4" fill={c('core')} fillOpacity="0.28" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="56" y="110" textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="700">高利</text>
-
-            <rect x="122" y="114" width="32" height="24" rx="4" fill="var(--svg-muted)" fillOpacity="0.2" stroke="var(--border)" strokeWidth="1.3" />
-            <text x="138" y="130" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">微利</text>
-
-            <rect x="206" y="116" width="32" height="22" rx="4" fill="var(--svg-muted)" fillOpacity="0.2" stroke="var(--border)" strokeWidth="1.3" />
-            <text x="222" y="131" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">微利</text>
-
-            <rect x="288" y="72" width="32" height="66" rx="4" fill={c('core')} fillOpacity="0.28" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="304" y="108" textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="700">暴利</text>
-          </g>
-
-          {/* Value flow & smiling curve */}
-          <g opacity={o('flow')}>
-            <path d="M88 43 H102" fill="none" stroke={c('flow')} strokeWidth={w('flow')} />
-            <polygon points="106,43 99,39 99,47" fill={c('flow')} />
-            <path d="M170 43 H186" fill="none" stroke={c('flow')} strokeWidth={w('flow')} />
-            <polygon points="190,43 183,39 183,47" fill={c('flow')} />
-            <path d="M254 43 H268" fill="none" stroke={c('flow')} strokeWidth={w('flow')} />
-            <polygon points="272,43 265,39 265,47" fill={c('flow')} />
-
-            <path d="M56 72 Q180 144 304 68" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : '4 3'} />
-            <text x="180" y="96" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">微笑曲线利润分布</text>
-          </g>
-
-          {/* System summary */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">利润集中于卡脖子环节 · 选对站位再筑壁垒</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-unit-economics':
-      return (
-        <g>
-          {/* CAC vs LTV bars */}
-          <g opacity={o('core')}>
-            <line x1="26" y1="136" x2="188" y2="136" stroke="var(--border)" strokeWidth="1.4" />
-            <rect x="42" y="92" width="52" height="44" rx="5" fill={c('core')} fillOpacity="0.14" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="68" y="118" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="700">获客成本</text>
-            <text x="68" y="84" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">先掏本钱</text>
-
-            <rect x="116" y="42" width="52" height="94" rx="5" fill={c('core')} fillOpacity="0.26" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="142" y="88" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="700">终身毛利</text>
-            <text x="142" y="34" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">持续回报</text>
-          </g>
-
-          {/* Payback curve */}
-          <g opacity={o('flow')}>
-            <path d="M206 136 H338 M206 136 V34" fill="none" stroke="var(--border)" strokeWidth="1.4" />
-            <line x1="206" y1="92" x2="336" y2="92" stroke="var(--svg-muted)" strokeWidth="1.2" strokeDasharray="3 3" />
-            <text x="334" y="87" textAnchor="end" fill="var(--svg-muted)" fontSize="10">回本线</text>
-
-            <path d="M210 128 Q248 110 274 88 T332 42" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : 'none'} />
-            <circle cx="270" cy="92" r="4" fill={c('flow')} />
-            <text x="272" y="114" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="700">复购回本点</text>
-            <text x="272" y="34" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">单客现金流曲线</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">单笔账算得过才配扩张 · 亏本放量只会加速烧死</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-scale-scope':
-      return (
-        <g>
-          {/* Economies of Scale */}
-          <g opacity={o('core')}>
-            <rect x="20" y="24" width="150" height="118" rx="8" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="95" y="42" textAnchor="middle" fill={c('core')} fontSize="12" fontWeight="700">规模经济</text>
-            <path d="M36 124 H156 M36 124 V54" fill="none" stroke="var(--border)" strokeWidth="1.3" />
-            <path d="M42 60 Q76 112 150 118" fill="none" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="108" y="82" textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="600">单件成本暴跌</text>
-            <text x="96" y="136" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">同款放量摊薄固定投入</text>
-          </g>
-
-          {/* Economies of Scope */}
-          <g opacity={o('flow')}>
-            <rect x="190" y="24" width="150" height="118" rx="8" fill="#0d1320" stroke={c('flow')} strokeWidth={w('flow')} />
-            <text x="265" y="42" textAnchor="middle" fill={c('flow')} fontSize="12" fontWeight="700">范围经济</text>
-
-            <rect x="202" y="54" width="36" height="22" rx="4" fill={c('flow')} fillOpacity="0.18" stroke={c('flow')} strokeWidth="1.4" />
-            <text x="220" y="69" textAnchor="middle" fill="var(--text-primary)" fontSize="10">品A</text>
-            <rect x="247" y="54" width="36" height="22" rx="4" fill={c('flow')} fillOpacity="0.18" stroke={c('flow')} strokeWidth="1.4" />
-            <text x="265" y="69" textAnchor="middle" fill="var(--text-primary)" fontSize="10">品B</text>
-            <rect x="292" y="54" width="36" height="22" rx="4" fill={c('flow')} fillOpacity="0.18" stroke={c('flow')} strokeWidth="1.4" />
-            <text x="310" y="69" textAnchor="middle" fill="var(--text-primary)" fontSize="10">品C</text>
-
-            <path d="M265 104 L220 78 M265 104 V78 M265 104 L310 78" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-
-            <rect x="206" y="104" width="118" height="26" rx="5" fill={c('flow')} fillOpacity="0.14" stroke={c('flow')} strokeWidth="1.6" />
-            <text x="265" y="121" textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="600">共用品牌 / 渠道 / 物流</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">低成本优势赋能价格战与研发，化作护城河与飞轮燃料</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-positioning':
-      return (
-        <g>
-          {/* Narrow mind shelf */}
-          <g opacity={o('core')}>
-            <rect x="176" y="26" width="160" height="114" rx="10" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="256" y="44" textAnchor="middle" fill={c('core')} fontSize="12" fontWeight="700">顾客心智货架（极窄）</text>
-
-            <rect x="190" y="54" width="132" height="24" rx="5" fill={c('core')} fillOpacity="0.26" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="256" y="70" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="700">第一联想：心智钉子</text>
-
-            <rect x="190" y="84" width="132" height="20" rx="4" fill="var(--svg-muted)" fillOpacity="0.12" stroke="var(--border)" strokeWidth="1.2" />
-            <text x="256" y="98" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">第二顺位：备选品牌</text>
-
-            <rect x="190" y="110" width="132" height="20" rx="4" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="256" y="124" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">其余全被大脑自动过滤</text>
-          </g>
-
-          {/* Sharp wedge vs noisy pitches */}
-          <g opacity={o('flow')}>
-            <path d="M24 66 H166" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '8 4' : 'none'} />
-            <polygon points="174,66 162,59 162,73" fill={c('flow')} />
-            <text x="94" y="54" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">聚焦单一尖锐卖点</text>
-
-            <path d="M26 102 L146 96" fill="none" stroke="var(--svg-muted)" strokeWidth="1.3" strokeDasharray="3 3" />
-            <path d="M26 116 L146 118" fill="none" stroke="var(--svg-muted)" strokeWidth="1.3" strokeDasharray="3 3" />
-            <path d="M150 92 L162 104 M162 92 L150 104" stroke="var(--svg-muted)" strokeWidth="1.6" />
-            <text x="86" y="134" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">什么都想卖 = 谁都记不住</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">钉死第一联想：大幅降获客费，成为品牌护城河前哨</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-moat-switching':
-      return (
-        <g>
-          {/* Castle & moat */}
-          <g opacity={o('core')}>
-            <rect x="116" y="34" width="96" height="58" rx="7" fill={c('core')} fillOpacity="0.18" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="164" y="59" textAnchor="middle" fill={c('core')} fontSize="12" fontWeight="700">核心利润城</text>
-            <text x="164" y="77" textAnchor="middle" fill="var(--text-primary)" fontSize="10">长期超额回报</text>
-
-            <path d="M98 62 V114 Q164 134 230 114 V62" fill="none" stroke={c('core')} strokeWidth={w('core')} strokeDasharray="5 3" />
-            <text x="164" y="114" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">结构性护城河</text>
-
-            {/* Blocked competitor */}
-            <path d="M24 68 H84" fill="none" stroke="var(--svg-muted)" strokeWidth="1.6" />
-            <path d="M84 60 L94 76 M94 60 L84 76" stroke={c('core')} strokeWidth="2.2" />
-            <text x="54" y="54" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">低价抄袭</text>
-            <text x="54" y="88" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">被挡在门外</text>
-          </g>
-
-          {/* Switching cost tethers */}
-          <g opacity={o('flow')}>
-            <rect x="272" y="48" width="66" height="44" rx="8" fill="#0d1320" stroke={c('flow')} strokeWidth={w('flow')} />
-            <text x="305" y="67" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">老客户</text>
-            <text x="305" y="83" textAnchor="middle" fill="var(--text-primary)" fontSize="10">懒得搬家</text>
-
-            <path d="M214 54 H270" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <path d="M214 70 H270" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <path d="M214 86 H270" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <text x="242" y="46" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="600">数据</text>
-            <text x="242" y="67" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="600">习惯</text>
-            <text x="242" y="100" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="600">接口锁定</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">外防对手抄家 + 内锁迁移代价 = 长期定价权</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-network-effect':
-      return (
-        <g>
-          {/* Sparse vs Dense mesh */}
-          <g opacity={o('core')}>
-            <line x1="40" y1="76" x2="90" y2="76" stroke="var(--svg-muted)" strokeWidth="1.6" />
-            <circle cx="40" cy="76" r="8" fill="#0d1320" stroke="var(--svg-muted)" strokeWidth="1.6" />
-            <circle cx="90" cy="76" r="8" fill="#0d1320" stroke="var(--svg-muted)" strokeWidth="1.6" />
-            <text x="65" y="106" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">2人 = 1条线</text>
-            <text x="65" y="122" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">冷清低价值</text>
-
-            {/* 5-node full mesh */}
-            <path
-              d="M174 36 L220 68 L202 120 L146 120 L128 68 Z M174 36 L202 120 M174 36 L146 120 M220 68 L146 120 M220 68 L128 68 M202 120 L128 68"
-              fill="none"
-              stroke={c('core')}
-              strokeWidth={active === 'core' ? 1.8 : 1.1}
-              opacity="0.75"
-            />
-            <circle cx="174" cy="36" r="7" fill={c('core')} />
-            <circle cx="220" cy="68" r="7" fill={c('core')} />
-            <circle cx="202" cy="120" r="7" fill={c('core')} />
-            <circle cx="146" cy="120" r="7" fill={c('core')} />
-            <circle cx="128" cy="68" r="7" fill={c('core')} />
-            <text x="174" y="140" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">5人 = 10条线（越多人越香）</text>
-          </g>
-
-          {/* Exponential value curve */}
-          <g opacity={o('flow')}>
-            <path d="M254 128 H340 M254 128 V38" fill="none" stroke="var(--border)" strokeWidth="1.4" />
-            <path d="M258 124 Q298 118 318 82 T336 42" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <polygon points="338,38 330,45 340,48" fill={c('flow')} />
-            <text x="296" y="34" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">连接数暴涨</text>
-            <text x="296" y="140" textAnchor="middle" fill={c('flow')} fontSize="10">新人抬高全网价值</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">跨过临界规模后强者恒强，极易走向赢家通吃</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-two-sided-market':
-      return (
-        <g>
-          {/* Two sides & platform */}
-          <g opacity={o('core')}>
-            <rect x="22" y="54" width="84" height="50" rx="8" fill={c('core')} fillOpacity="0.16" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="64" y="75" textAnchor="middle" fill={c('core')} fontSize="12" fontWeight="700">供给端</text>
-            <text x="64" y="92" textAnchor="middle" fill="var(--text-primary)" fontSize="10">商家 / 司机</text>
-
-            <rect x="138" y="58" width="84" height="42" rx="8" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="180" y="83" textAnchor="middle" fill="var(--text-primary)" fontSize="12" fontWeight="700">撮合平台</text>
-
-            <rect x="254" y="54" width="84" height="50" rx="8" fill={c('core')} fillOpacity="0.16" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="296" y="75" textAnchor="middle" fill={c('core')} fontSize="12" fontWeight="700">需求端</text>
-            <text x="296" y="92" textAnchor="middle" fill="var(--text-primary)" fontSize="10">买家 / 乘客</text>
-          </g>
-
-          {/* Cross-side loops & cold start */}
-          <g opacity={o('flow')}>
-            <path d="M96 50 Q180 18 264 50" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : 'none'} />
-            <polygon points="268,52 258,44 256,54" fill={c('flow')} />
-            <text x="180" y="28" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">供给越全 → 吸来更多买家</text>
-
-            <path d="M264 108 Q180 140 96 108" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : 'none'} />
-            <polygon points="92,106 102,114 104,104" fill={c('flow')} />
-            <text x="180" y="136" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">客流越旺 → 引来更多商家</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">冷启动破局：先砸穿单边或局部高密度，再点燃双边</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-flywheel':
-      return (
-        <g>
-          {/* 4-node closed flywheel */}
-          <g opacity={o('core')}>
-            <circle cx="180" cy="84" r="24" fill={c('core')} fillOpacity="0.16" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="180" y="88" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">惯性</text>
-
-            <rect x="130" y="20" width="100" height="24" rx="6" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="180" y="36" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="600">更低价与好体验</text>
-
-            <rect x="246" y="72" width="94" height="24" rx="6" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="293" y="88" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="600">客流暴涨</text>
-
-            <rect x="130" y="124" width="100" height="24" rx="6" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="180" y="140" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="600">更多商家与品类</text>
-
-            <rect x="20" y="72" width="94" height="24" rx="6" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="67" y="88" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="600">摊薄物流成本</text>
-          </g>
-
-          {/* Clockwise reinforcing arrows */}
-          <g opacity={o('flow')}>
-            <path d="M234 34 Q282 40 290 66" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <polygon points="291,70 284,61 295,60" fill={c('flow')} />
-
-            <path d="M290 100 Q282 128 236 134" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <polygon points="232,135 241,129 242,139" fill={c('flow')} />
-
-            <path d="M126 134 Q78 128 70 102" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <polygon points="69,98 76,107 65,108" fill={c('flow')} />
-
-            <path d="M70 68 Q78 40 124 34" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '6 3' : 'none'} />
-            <polygon points="128,33 119,39 118,29" fill={c('flow')} />
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="156" width="312" height="24" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="172" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">每步输出喂给下一步：前期极费力，转顺后自加速</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-pmf':
-      return (
-        <g>
-          {/* Before PMF: hard push */}
-          <g opacity={o('core')}>
-            <rect x="20" y="26" width="144" height="114" rx="8" fill="#0d1320" stroke="var(--border)" strokeWidth="1.5" />
-            <text x="92" y="44" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontWeight="700">匹配前：费力硬推</text>
-
-            <rect x="34" y="66" width="52" height="34" rx="5" fill="var(--svg-muted)" fillOpacity="0.16" stroke="var(--svg-muted)" strokeWidth="1.4" />
-            <text x="60" y="87" textAnchor="middle" fill="var(--text-primary)" fontSize="10">产品</text>
-
-            <path d="M90 83 H118" fill="none" stroke={c('core')} strokeWidth={w('core')} strokeDasharray="3 3" />
-            <polygon points="122,83 114,78 114,88" fill={c('core')} />
-            <circle cx="140" cy="83" r="12" fill="none" stroke="var(--svg-muted)" strokeWidth="1.4" />
-            <text x="140" y="87" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">客</text>
-
-            <text x="92" y="124" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">停广告就凉 · 留存见底</text>
-          </g>
-
-          {/* After PMF: market pull */}
-          <g opacity={o('flow')}>
-            <rect x="196" y="26" width="144" height="114" rx="8" fill="#0d1320" stroke={c('flow')} strokeWidth={w('flow')} />
-            <text x="268" y="44" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">匹配后：市场狂抢</text>
-
-            <rect x="242" y="66" width="52" height="34" rx="6" fill={c('flow')} fillOpacity="0.24" stroke={c('flow')} strokeWidth={w('flow')} />
-            <text x="268" y="87" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="700">产品</text>
-
-            <path d="M206 66 L236 76" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-            <path d="M206 100 L236 90" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-            <path d="M330 66 L300 76" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-            <path d="M330 100 L300 90" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-
-            <text x="268" y="124" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="600">自然留存 + 口碑拉新</text>
-          </g>
-
-          {/* Divider arrow */}
-          <path d="M168 83 H190" fill="none" stroke={c('core')} strokeWidth="1.8" />
-          <polygon points="194,83 186,78 186,88" fill={c('core')} />
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">增长分水岭：先踩中真需求，再放手砸钱推飞轮</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-mvp-iteration':
-      return (
-        <g>
-          {/* Big waterfall gamble */}
-          <g opacity={o('core')}>
-            <rect x="20" y="28" width="116" height="112" rx="8" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} strokeDasharray="4 3" />
-            <text x="78" y="48" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">闭门憋大招</text>
-            <rect x="34" y="60" width="88" height="32" rx="5" fill="var(--svg-muted)" fillOpacity="0.14" stroke="var(--border)" strokeWidth="1.3" />
-            <text x="78" y="80" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">耗时三年造航母</text>
-            <text x="78" y="114" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">下水无人买单</text>
-            <text x="78" y="130" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">一次豪赌归零</text>
-          </g>
-
-          {/* Lean MVP loop */}
-          <g opacity={o('flow')}>
-            <rect x="154" y="24" width="186" height="118" rx="8" fill="#0d1320" stroke={c('flow')} strokeWidth={w('flow')} />
-            <text x="247" y="42" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">极简试错闭环</text>
-
-            <rect x="206" y="50" width="82" height="24" rx="5" fill={c('flow')} fillOpacity="0.2" stroke={c('flow')} strokeWidth="1.5" />
-            <text x="247" y="66" textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="700">极简版本下水</text>
-
-            <rect x="256" y="106" width="74" height="24" rx="5" fill={c('flow')} fillOpacity="0.14" stroke={c('flow')} strokeWidth="1.4" />
-            <text x="293" y="122" textAnchor="middle" fill="var(--text-primary)" fontSize="10">测真实数据</text>
-
-            <rect x="164" y="106" width="74" height="24" rx="5" fill={c('flow')} fillOpacity="0.14" stroke={c('flow')} strokeWidth="1.4" />
-            <text x="201" y="122" textAnchor="middle" fill="var(--text-primary)" fontSize="10">加码或掉头</text>
-
-            <path d="M290 66 Q308 82 298 102" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-            <polygon points="296,105 294,96 303,99" fill={c('flow')} />
-
-            <path d="M254 118 H242" fill="none" stroke={c('flow')} strokeWidth={w('flow')} />
-            <polygon points="238,118 245,114 245,122" fill={c('flow')} />
-
-            <path d="M196 104 Q186 82 204 66" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '5 3' : 'none'} />
-            <polygon points="207,63 198,65 204,72" fill={c('flow')} />
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">用最小试错成本买最贵认知，在烧光子弹前撞上匹配</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-disruptive-innovation':
-      return (
-        <g>
-          {/* Axes & Incumbent trajectory */}
-          <g opacity={o('core')}>
-            <path d="M44 138 H334 M44 138 V26" fill="none" stroke="var(--border)" strokeWidth="1.5" />
-            <text x="34" y="36" textAnchor="end" fill="var(--svg-muted)" fontSize="10">性能</text>
-            <text x="334" y="132" textAnchor="end" fill="var(--svg-muted)" fontSize="10">时间</text>
-
-            {/* Mainstream demand band */}
-            <path d="M48 92 L326 62" fill="none" stroke="var(--svg-muted)" strokeWidth="1.4" strokeDasharray="4 3" />
-            <text x="128" y="78" textAnchor="middle" fill="var(--svg-muted)" fontSize="10">主流用户够用线</text>
-
-            {/* Incumbent overshooting */}
-            <path d="M52 68 L318 32" fill="none" stroke={c('core')} strokeWidth={w('core')} />
-            <polygon points="324,31 314,28 316,37" fill={c('core')} />
-            <text x="234" y="34" textAnchor="middle" fill={c('core')} fontSize="11" fontWeight="700">老巨头追逐高端溢价</text>
-          </g>
-
-          {/* Disruptor climbing from low end */}
-          <g opacity={o('flow')}>
-            <path d="M56 130 Q162 122 296 48" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : 'none'} />
-            <polygon points="302,45 291,45 296,54" fill={c('flow')} />
-
-            <circle cx="232" cy="72" r="5" fill={c('flow')} />
-            <text x="272" y="88" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">跨过够用线洗牌</text>
-            <text x="112" y="128" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="600">低端/空白切入（便宜省事）</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="152" width="312" height="26" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="169" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">现有高利润包袱绑住巨头手脚，新物种从脚底完成抄家</text>
-          </g>
-        </g>
-      );
-
-    case 'biz-ecosystem-lockin':
-      return (
-        <g>
-          {/* Ecosystem web */}
-          <g opacity={o('core')}>
-            <circle cx="118" cy="84" r="54" fill={c('core')} fillOpacity="0.08" stroke={c('core')} strokeWidth={w('core')} strokeDasharray="5 3" />
-            <circle cx="118" cy="84" r="24" fill="#0d1320" stroke={c('core')} strokeWidth={w('core')} />
-            <text x="118" y="82" textAnchor="middle" fill={c('core')} fontSize="10" fontWeight="700">底层</text>
-            <text x="118" y="94" textAnchor="middle" fill={c('core')} fontSize="10" fontWeight="700">平台</text>
-
-            <rect x="96" y="20" width="44" height="20" rx="4" fill="#0d1320" stroke={c('core')} strokeWidth="1.4" />
-            <text x="118" y="34" textAnchor="middle" fill="var(--text-primary)" fontSize="10">硬件</text>
-
-            <rect x="154" y="74" width="44" height="20" rx="4" fill="#0d1320" stroke={c('core')} strokeWidth="1.4" />
-            <text x="176" y="88" textAnchor="middle" fill="var(--text-primary)" fontSize="10">开发者</text>
-
-            <rect x="96" y="128" width="44" height="20" rx="4" fill="#0d1320" stroke={c('core')} strokeWidth="1.4" />
-            <text x="118" y="142" textAnchor="middle" fill="var(--text-primary)" fontSize="10">服务</text>
-
-            <rect x="38" y="74" width="44" height="20" rx="4" fill="#0d1320" stroke={c('core')} strokeWidth="1.4" />
-            <text x="60" y="88" textAnchor="middle" fill="var(--text-primary)" fontSize="10">用户</text>
-          </g>
-
-          {/* Toll / Take rate pipe */}
-          <g opacity={o('flow')}>
-            <path d="M214 68 H332" fill="none" stroke={c('flow')} strokeWidth={w('flow')} className={anim('flow')} strokeDasharray={active === 'flow' ? '7 4' : 'none'} />
-            <polygon points="338,68 329,63 329,73" fill={c('flow')} />
-            <text x="276" y="56" textAnchor="middle" fill={c('flow')} fontSize="11" fontWeight="700">全生态交易流水</text>
-
-            <rect x="254" y="58" width="44" height="20" rx="4" fill="#0d1320" stroke={c('flow')} strokeWidth="1.6" />
-            <text x="276" y="72" textAnchor="middle" fill="var(--text-primary)" fontSize="10">关卡</text>
-
-            <path d="M276 78 V116" fill="none" stroke={c('flow')} strokeWidth={w('flow')} />
-            <polygon points="276,122 271,113 281,113" fill={c('flow')} />
-            <rect x="228" y="122" width="96" height="22" rx="5" fill={c('flow')} fillOpacity="0.2" stroke={c('flow')} strokeWidth="1.5" />
-            <text x="276" y="137" textAnchor="middle" fill={c('flow')} fontSize="10" fontWeight="700">按比例抽成过路费</text>
-          </g>
-
-          {/* System */}
-          <g opacity={o('system')}>
-            <rect x="24" y="154" width="312" height="24" rx="6" fill={c('system')} fillOpacity="0.1" stroke={c('system')} strokeWidth={w('system')} strokeDasharray="4 3" />
-            <text x="180" y="170" textAnchor="middle" fill={c('system')} fontSize="11" fontWeight="600">顶级利润池 · 但抽水过狠会逼反伙伴并引来监管</text>
-          </g>
-        </g>
-      );
-
-    default:
-      return null;
-  }
-}
+import { createDisciplineDiagrams, type SceneSpec } from './svgDsl';
+
+const SCENES: Record<string, SceneSpec> = {
+  'biz-value-chain': [
+    ['g', { p: "core" }, [['rect', { x: 24, y: 30, w: 64, h: 26, rx: 6, f: "$", fo: 0.16, s: "$", sw: "$" }], ['text', { x: 56, y: 47, ta: "m", f: "$", fs: 11, fw: 700 }, "核心研发"], ['rect', { x: 106, y: 30, w: 64, h: 26, rx: 6, f: "#0d1320", s: "b", sw: 1.4 }], ['text', { x: 138, y: 47, ta: "m", f: "p", fs: 11 }, "制造组装"], ['rect', { x: 190, y: 30, w: 64, h: 26, rx: 6, f: "#0d1320", s: "b", sw: 1.4 }], ['text', { x: 222, y: 47, ta: "m", f: "p", fs: 11 }, "物流履约"], ['rect', { x: 272, y: 30, w: 64, h: 26, rx: 6, f: "$", fo: 0.16, s: "$", sw: "$" }], ['text', { x: 304, y: 47, ta: "m", f: "$", fs: 11, fw: 700 }, "品牌渠道"], ['rect', { x: 40, y: 76, w: 32, h: 62, rx: 4, f: "$", fo: 0.28, s: "$", sw: "$" }], ['text', { x: 56, y: 110, ta: "m", f: "p", fs: 10, fw: 700 }, "高利"], ['rect', { x: 122, y: 114, w: 32, h: 24, rx: 4, f: "m", fo: 0.2, s: "b", sw: 1.3 }], ['text', { x: 138, y: 130, ta: "m", f: "m", fs: 10 }, "微利"], ['rect', { x: 206, y: 116, w: 32, h: 22, rx: 4, f: "m", fo: 0.2, s: "b", sw: 1.3 }], ['text', { x: 222, y: 131, ta: "m", f: "m", fs: 10 }, "微利"], ['rect', { x: 288, y: 72, w: 32, h: 66, rx: 4, f: "$", fo: 0.28, s: "$", sw: "$" }], ['text', { x: 304, y: 108, ta: "m", f: "p", fs: 10, fw: 700 }, "暴利"]]],
+    ['g', { p: "flow" }, [['path', { d: "M88 43 H102", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "106,43 99,39 99,47", f: "$" }], ['path', { d: "M170 43 H186", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "190,43 183,39 183,47", f: "$" }], ['path', { d: "M254 43 H268", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "272,43 265,39 265,47", f: "$" }], ['path', { d: "M56 72 Q180 144 304 68", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4|4 3" }], ['text', { x: 180, y: 96, ta: "m", f: "$", fs: 11, fw: 700 }, "微笑曲线利润分布"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "利润集中于卡脖子环节 · 选对站位再筑壁垒"]]],
+  ],
+  'biz-unit-economics': [
+    ['g', { p: "core" }, [['line', { x1: 26, y1: 136, x2: 188, y2: 136, s: "b", sw: 1.4 }], ['rect', { x: 42, y: 92, w: 52, h: 44, rx: 5, f: "$", fo: 0.14, s: "$", sw: "$" }], ['text', { x: 68, y: 118, ta: "m", f: "p", fs: 11, fw: 700 }, "获客成本"], ['text', { x: 68, y: 84, ta: "m", f: "$", fs: 11, fw: 700 }, "先掏本钱"], ['rect', { x: 116, y: 42, w: 52, h: 94, rx: 5, f: "$", fo: 0.26, s: "$", sw: "$" }], ['text', { x: 142, y: 88, ta: "m", f: "p", fs: 11, fw: 700 }, "终身毛利"], ['text', { x: 142, y: 34, ta: "m", f: "$", fs: 11, fw: 700 }, "持续回报"]]],
+    ['g', { p: "flow" }, [['path', { d: "M206 136 H338 M206 136 V34", f: "n", s: "b", sw: 1.4 }], ['line', { x1: 206, y1: 92, x2: 336, y2: 92, s: "m", sw: 1.2, sd: "3 3" }], ['text', { x: 334, y: 87, ta: "e", f: "m", fs: 10 }, "回本线"], ['path', { d: "M210 128 Q248 110 274 88 T332 42", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4" }], ['circle', { cx: 270, cy: 92, r: 4, f: "$" }], ['text', { x: 272, y: 114, ta: "m", f: "$", fs: 10, fw: 700 }, "复购回本点"], ['text', { x: 272, y: 34, ta: "m", f: "$", fs: 11, fw: 700 }, "单客现金流曲线"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "单笔账算得过才配扩张 · 亏本放量只会加速烧死"]]],
+  ],
+  'biz-scale-scope': [
+    ['g', { p: "core" }, [['rect', { x: 20, y: 24, w: 150, h: 118, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 95, y: 42, ta: "m", f: "$", fs: 12, fw: 700 }, "规模经济"], ['path', { d: "M36 124 H156 M36 124 V54", f: "n", s: "b", sw: 1.3 }], ['path', { d: "M42 60 Q76 112 150 118", f: "n", s: "$", sw: "$" }], ['text', { x: 108, y: 82, ta: "m", f: "p", fs: 10, fw: 600 }, "单件成本暴跌"], ['text', { x: 96, y: 136, ta: "m", f: "m", fs: 10 }, "同款放量摊薄固定投入"]]],
+    ['g', { p: "flow" }, [['rect', { x: 190, y: 24, w: 150, h: 118, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 265, y: 42, ta: "m", f: "$", fs: 12, fw: 700 }, "范围经济"], ['rect', { x: 202, y: 54, w: 36, h: 22, rx: 4, f: "$", fo: 0.18, s: "$", sw: 1.4 }], ['text', { x: 220, y: 69, ta: "m", f: "p", fs: 10 }, "品A"], ['rect', { x: 247, y: 54, w: 36, h: 22, rx: 4, f: "$", fo: 0.18, s: "$", sw: 1.4 }], ['text', { x: 265, y: 69, ta: "m", f: "p", fs: 10 }, "品B"], ['rect', { x: 292, y: 54, w: 36, h: 22, rx: 4, f: "$", fo: 0.18, s: "$", sw: 1.4 }], ['text', { x: 310, y: 69, ta: "m", f: "p", fs: 10 }, "品C"], ['path', { d: "M265 104 L220 78 M265 104 V78 M265 104 L310 78", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['rect', { x: 206, y: 104, w: 118, h: 26, rx: 5, f: "$", fo: 0.14, s: "$", sw: 1.6 }], ['text', { x: 265, y: 121, ta: "m", f: "p", fs: 10, fw: 600 }, "共用品牌 / 渠道 / 物流"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "低成本优势赋能价格战与研发，化作护城河与飞轮燃料"]]],
+  ],
+  'biz-positioning': [
+    ['g', { p: "core" }, [['rect', { x: 176, y: 26, w: 160, h: 114, rx: 10, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 256, y: 44, ta: "m", f: "$", fs: 12, fw: 700 }, "顾客心智货架（极窄）"], ['rect', { x: 190, y: 54, w: 132, h: 24, rx: 5, f: "$", fo: 0.26, s: "$", sw: "$" }], ['text', { x: 256, y: 70, ta: "m", f: "p", fs: 11, fw: 700 }, "第一联想：心智钉子"], ['rect', { x: 190, y: 84, w: 132, h: 20, rx: 4, f: "m", fo: 0.12, s: "b", sw: 1.2 }], ['text', { x: 256, y: 98, ta: "m", f: "m", fs: 10 }, "第二顺位：备选品牌"], ['rect', { x: 190, y: 110, w: 132, h: 20, rx: 4, f: "n", s: "b", sw: 1, sd: "3 3" }], ['text', { x: 256, y: 124, ta: "m", f: "m", fs: 10 }, "其余全被大脑自动过滤"]]],
+    ['g', { p: "flow" }, [['path', { d: "M24 66 H166", f: "n", s: "$", sw: "$", anim: 1, sd: "$8 4" }], ['polygon', { pts: "174,66 162,59 162,73", f: "$" }], ['text', { x: 94, y: 54, ta: "m", f: "$", fs: 11, fw: 700 }, "聚焦单一尖锐卖点"], ['path', { d: "M26 102 L146 96", f: "n", s: "m", sw: 1.3, sd: "3 3" }], ['path', { d: "M26 116 L146 118", f: "n", s: "m", sw: 1.3, sd: "3 3" }], ['path', { d: "M150 92 L162 104 M162 92 L150 104", s: "m", sw: 1.6 }], ['text', { x: 86, y: 134, ta: "m", f: "m", fs: 10 }, "什么都想卖 = 谁都记不住"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "钉死第一联想：大幅降获客费，成为品牌护城河前哨"]]],
+  ],
+  'biz-moat-switching': [
+    ['g', { p: "core" }, [['rect', { x: 116, y: 34, w: 96, h: 58, rx: 7, f: "$", fo: 0.18, s: "$", sw: "$" }], ['text', { x: 164, y: 59, ta: "m", f: "$", fs: 12, fw: 700 }, "核心利润城"], ['text', { x: 164, y: 77, ta: "m", f: "p", fs: 10 }, "长期超额回报"], ['path', { d: "M98 62 V114 Q164 134 230 114 V62", f: "n", s: "$", sw: "$", sd: "5 3" }], ['text', { x: 164, y: 114, ta: "m", f: "$", fs: 11, fw: 700 }, "结构性护城河"], ['path', { d: "M24 68 H84", f: "n", s: "m", sw: 1.6 }], ['path', { d: "M84 60 L94 76 M94 60 L84 76", s: "$", sw: 2.2 }], ['text', { x: 54, y: 54, ta: "m", f: "m", fs: 10 }, "低价抄袭"], ['text', { x: 54, y: 88, ta: "m", f: "m", fs: 10 }, "被挡在门外"]]],
+    ['g', { p: "flow" }, [['rect', { x: 272, y: 48, w: 66, h: 44, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 305, y: 67, ta: "m", f: "$", fs: 11, fw: 700 }, "老客户"], ['text', { x: 305, y: 83, ta: "m", f: "p", fs: 10 }, "懒得搬家"], ['path', { d: "M214 54 H270", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['path', { d: "M214 70 H270", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['path', { d: "M214 86 H270", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['text', { x: 242, y: 46, ta: "m", f: "$", fs: 10, fw: 600 }, "数据"], ['text', { x: 242, y: 67, ta: "m", f: "$", fs: 10, fw: 600 }, "习惯"], ['text', { x: 242, y: 100, ta: "m", f: "$", fs: 10, fw: 600 }, "接口锁定"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "外防对手抄家 + 内锁迁移代价 = 长期定价权"]]],
+  ],
+  'biz-network-effect': [
+    ['g', { p: "core" }, [['line', { x1: 40, y1: 76, x2: 90, y2: 76, s: "m", sw: 1.6 }], ['circle', { cx: 40, cy: 76, r: 8, f: "#0d1320", s: "m", sw: 1.6 }], ['circle', { cx: 90, cy: 76, r: 8, f: "#0d1320", s: "m", sw: 1.6 }], ['text', { x: 65, y: 106, ta: "m", f: "m", fs: 10 }, "2人 = 1条线"], ['text', { x: 65, y: 122, ta: "m", f: "m", fs: 10 }, "冷清低价值"], ['path', { o: 0.75, d: "M174 36 L220 68 L202 120 L146 120 L128 68 Z M174 36 L202 120 M174 36 L146 120 M220 68 L146 120 M220 68 L128 68 M202 120 L128 68", f: "n", s: "$", sw: "$1.8|1.1" }], ['circle', { cx: 174, cy: 36, r: 7, f: "$" }], ['circle', { cx: 220, cy: 68, r: 7, f: "$" }], ['circle', { cx: 202, cy: 120, r: 7, f: "$" }], ['circle', { cx: 146, cy: 120, r: 7, f: "$" }], ['circle', { cx: 128, cy: 68, r: 7, f: "$" }], ['text', { x: 174, y: 140, ta: "m", f: "$", fs: 11, fw: 700 }, "5人 = 10条线（越多人越香）"]]],
+    ['g', { p: "flow" }, [['path', { d: "M254 128 H340 M254 128 V38", f: "n", s: "b", sw: 1.4 }], ['path', { d: "M258 124 Q298 118 318 82 T336 42", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['polygon', { pts: "338,38 330,45 340,48", f: "$" }], ['text', { x: 296, y: 34, ta: "m", f: "$", fs: 11, fw: 700 }, "连接数暴涨"], ['text', { x: 296, y: 140, ta: "m", f: "$", fs: 10 }, "新人抬高全网价值"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "跨过临界规模后强者恒强，极易走向赢家通吃"]]],
+  ],
+  'biz-two-sided-market': [
+    ['g', { p: "core" }, [['rect', { x: 22, y: 54, w: 84, h: 50, rx: 8, f: "$", fo: 0.16, s: "$", sw: "$" }], ['text', { x: 64, y: 75, ta: "m", f: "$", fs: 12, fw: 700 }, "供给端"], ['text', { x: 64, y: 92, ta: "m", f: "p", fs: 10 }, "商家 / 司机"], ['rect', { x: 138, y: 58, w: 84, h: 42, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 180, y: 83, ta: "m", f: "p", fs: 12, fw: 700 }, "撮合平台"], ['rect', { x: 254, y: 54, w: 84, h: 50, rx: 8, f: "$", fo: 0.16, s: "$", sw: "$" }], ['text', { x: 296, y: 75, ta: "m", f: "$", fs: 12, fw: 700 }, "需求端"], ['text', { x: 296, y: 92, ta: "m", f: "p", fs: 10 }, "买家 / 乘客"]]],
+    ['g', { p: "flow" }, [['path', { d: "M96 50 Q180 18 264 50", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4" }], ['polygon', { pts: "268,52 258,44 256,54", f: "$" }], ['text', { x: 180, y: 28, ta: "m", f: "$", fs: 11, fw: 700 }, "供给越全 → 吸来更多买家"], ['path', { d: "M264 108 Q180 140 96 108", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4" }], ['polygon', { pts: "92,106 102,114 104,104", f: "$" }], ['text', { x: 180, y: 136, ta: "m", f: "$", fs: 11, fw: 700 }, "客流越旺 → 引来更多商家"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "冷启动破局：先砸穿单边或局部高密度，再点燃双边"]]],
+  ],
+  'biz-flywheel': [
+    ['g', { p: "core" }, [['circle', { cx: 180, cy: 84, r: 24, f: "$", fo: 0.16, s: "$", sw: "$" }], ['text', { x: 180, y: 88, ta: "m", f: "$", fs: 11, fw: 700 }, "惯性"], ['rect', { x: 130, y: 20, w: 100, h: 24, rx: 6, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 180, y: 36, ta: "m", f: "p", fs: 11, fw: 600 }, "更低价与好体验"], ['rect', { x: 246, y: 72, w: 94, h: 24, rx: 6, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 293, y: 88, ta: "m", f: "p", fs: 11, fw: 600 }, "客流暴涨"], ['rect', { x: 130, y: 124, w: 100, h: 24, rx: 6, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 180, y: 140, ta: "m", f: "p", fs: 11, fw: 600 }, "更多商家与品类"], ['rect', { x: 20, y: 72, w: 94, h: 24, rx: 6, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 67, y: 88, ta: "m", f: "p", fs: 11, fw: 600 }, "摊薄物流成本"]]],
+    ['g', { p: "flow" }, [['path', { d: "M234 34 Q282 40 290 66", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['polygon', { pts: "291,70 284,61 295,60", f: "$" }], ['path', { d: "M290 100 Q282 128 236 134", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['polygon', { pts: "232,135 241,129 242,139", f: "$" }], ['path', { d: "M126 134 Q78 128 70 102", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['polygon', { pts: "69,98 76,107 65,108", f: "$" }], ['path', { d: "M70 68 Q78 40 124 34", f: "n", s: "$", sw: "$", anim: 1, sd: "$6 3" }], ['polygon', { pts: "128,33 119,39 118,29", f: "$" }]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 156, w: 312, h: 24, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 172, ta: "m", f: "$", fs: 11, fw: 600 }, "每步输出喂给下一步：前期极费力，转顺后自加速"]]],
+  ],
+  'biz-pmf': [
+    ['g', { p: "core" }, [['rect', { x: 20, y: 26, w: 144, h: 114, rx: 8, f: "#0d1320", s: "b", sw: 1.5 }], ['text', { x: 92, y: 44, ta: "m", f: "m", fs: 11, fw: 700 }, "匹配前：费力硬推"], ['rect', { x: 34, y: 66, w: 52, h: 34, rx: 5, f: "m", fo: 0.16, s: "m", sw: 1.4 }], ['text', { x: 60, y: 87, ta: "m", f: "p", fs: 10 }, "产品"], ['path', { d: "M90 83 H118", f: "n", s: "$", sw: "$", sd: "3 3" }], ['polygon', { pts: "122,83 114,78 114,88", f: "$" }], ['circle', { cx: 140, cy: 83, r: 12, f: "n", s: "m", sw: 1.4 }], ['text', { x: 140, y: 87, ta: "m", f: "m", fs: 10 }, "客"], ['text', { x: 92, y: 124, ta: "m", f: "m", fs: 10 }, "停广告就凉 · 留存见底"]]],
+    ['g', { p: "flow" }, [['rect', { x: 196, y: 26, w: 144, h: 114, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 268, y: 44, ta: "m", f: "$", fs: 11, fw: 700 }, "匹配后：市场狂抢"], ['rect', { x: 242, y: 66, w: 52, h: 34, rx: 6, f: "$", fo: 0.24, s: "$", sw: "$" }], ['text', { x: 268, y: 87, ta: "m", f: "p", fs: 11, fw: 700 }, "产品"], ['path', { d: "M206 66 L236 76", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['path', { d: "M206 100 L236 90", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['path', { d: "M330 66 L300 76", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['path', { d: "M330 100 L300 90", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['text', { x: 268, y: 124, ta: "m", f: "$", fs: 10, fw: 600 }, "自然留存 + 口碑拉新"]]],
+    ['path', { d: "M168 83 H190", f: "n", s: "$core", sw: 1.8 }],
+    ['polygon', { pts: "194,83 186,78 186,88", f: "$core" }],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "增长分水岭：先踩中真需求，再放手砸钱推飞轮"]]],
+  ],
+  'biz-mvp-iteration': [
+    ['g', { p: "core" }, [['rect', { x: 20, y: 28, w: 116, h: 112, rx: 8, f: "#0d1320", s: "$", sw: "$", sd: "4 3" }], ['text', { x: 78, y: 48, ta: "m", f: "$", fs: 11, fw: 700 }, "闭门憋大招"], ['rect', { x: 34, y: 60, w: 88, h: 32, rx: 5, f: "m", fo: 0.14, s: "b", sw: 1.3 }], ['text', { x: 78, y: 80, ta: "m", f: "m", fs: 10 }, "耗时三年造航母"], ['text', { x: 78, y: 114, ta: "m", f: "$", fs: 11, fw: 700 }, "下水无人买单"], ['text', { x: 78, y: 130, ta: "m", f: "m", fs: 10 }, "一次豪赌归零"]]],
+    ['g', { p: "flow" }, [['rect', { x: 154, y: 24, w: 186, h: 118, rx: 8, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 247, y: 42, ta: "m", f: "$", fs: 11, fw: 700 }, "极简试错闭环"], ['rect', { x: 206, y: 50, w: 82, h: 24, rx: 5, f: "$", fo: 0.2, s: "$", sw: 1.5 }], ['text', { x: 247, y: 66, ta: "m", f: "p", fs: 10, fw: 700 }, "极简版本下水"], ['rect', { x: 256, y: 106, w: 74, h: 24, rx: 5, f: "$", fo: 0.14, s: "$", sw: 1.4 }], ['text', { x: 293, y: 122, ta: "m", f: "p", fs: 10 }, "测真实数据"], ['rect', { x: 164, y: 106, w: 74, h: 24, rx: 5, f: "$", fo: 0.14, s: "$", sw: 1.4 }], ['text', { x: 201, y: 122, ta: "m", f: "p", fs: 10 }, "加码或掉头"], ['path', { d: "M290 66 Q308 82 298 102", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['polygon', { pts: "296,105 294,96 303,99", f: "$" }], ['path', { d: "M254 118 H242", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "238,118 245,114 245,122", f: "$" }], ['path', { d: "M196 104 Q186 82 204 66", f: "n", s: "$", sw: "$", anim: 1, sd: "$5 3" }], ['polygon', { pts: "207,63 198,65 204,72", f: "$" }]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "用最小试错成本买最贵认知，在烧光子弹前撞上匹配"]]],
+  ],
+  'biz-disruptive-innovation': [
+    ['g', { p: "core" }, [['path', { d: "M44 138 H334 M44 138 V26", f: "n", s: "b", sw: 1.5 }], ['text', { x: 34, y: 36, ta: "e", f: "m", fs: 10 }, "性能"], ['text', { x: 334, y: 132, ta: "e", f: "m", fs: 10 }, "时间"], ['path', { d: "M48 92 L326 62", f: "n", s: "m", sw: 1.4, sd: "4 3" }], ['text', { x: 128, y: 78, ta: "m", f: "m", fs: 10 }, "主流用户够用线"], ['path', { d: "M52 68 L318 32", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "324,31 314,28 316,37", f: "$" }], ['text', { x: 234, y: 34, ta: "m", f: "$", fs: 11, fw: 700 }, "老巨头追逐高端溢价"]]],
+    ['g', { p: "flow" }, [['path', { d: "M56 130 Q162 122 296 48", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4" }], ['polygon', { pts: "302,45 291,45 296,54", f: "$" }], ['circle', { cx: 232, cy: 72, r: 5, f: "$" }], ['text', { x: 272, y: 88, ta: "m", f: "$", fs: 11, fw: 700 }, "跨过够用线洗牌"], ['text', { x: 112, y: 128, ta: "m", f: "$", fs: 10, fw: 600 }, "低端/空白切入（便宜省事）"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 152, w: 312, h: 26, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 169, ta: "m", f: "$", fs: 11, fw: 600 }, "现有高利润包袱绑住巨头手脚，新物种从脚底完成抄家"]]],
+  ],
+  'biz-ecosystem-lockin': [
+    ['g', { p: "core" }, [['circle', { cx: 118, cy: 84, r: 54, f: "$", fo: 0.08, s: "$", sw: "$", sd: "5 3" }], ['circle', { cx: 118, cy: 84, r: 24, f: "#0d1320", s: "$", sw: "$" }], ['text', { x: 118, y: 82, ta: "m", f: "$", fs: 10, fw: 700 }, "底层"], ['text', { x: 118, y: 94, ta: "m", f: "$", fs: 10, fw: 700 }, "平台"], ['rect', { x: 96, y: 20, w: 44, h: 20, rx: 4, f: "#0d1320", s: "$", sw: 1.4 }], ['text', { x: 118, y: 34, ta: "m", f: "p", fs: 10 }, "硬件"], ['rect', { x: 154, y: 74, w: 44, h: 20, rx: 4, f: "#0d1320", s: "$", sw: 1.4 }], ['text', { x: 176, y: 88, ta: "m", f: "p", fs: 10 }, "开发者"], ['rect', { x: 96, y: 128, w: 44, h: 20, rx: 4, f: "#0d1320", s: "$", sw: 1.4 }], ['text', { x: 118, y: 142, ta: "m", f: "p", fs: 10 }, "服务"], ['rect', { x: 38, y: 74, w: 44, h: 20, rx: 4, f: "#0d1320", s: "$", sw: 1.4 }], ['text', { x: 60, y: 88, ta: "m", f: "p", fs: 10 }, "用户"]]],
+    ['g', { p: "flow" }, [['path', { d: "M214 68 H332", f: "n", s: "$", sw: "$", anim: 1, sd: "$7 4" }], ['polygon', { pts: "338,68 329,63 329,73", f: "$" }], ['text', { x: 276, y: 56, ta: "m", f: "$", fs: 11, fw: 700 }, "全生态交易流水"], ['rect', { x: 254, y: 58, w: 44, h: 20, rx: 4, f: "#0d1320", s: "$", sw: 1.6 }], ['text', { x: 276, y: 72, ta: "m", f: "p", fs: 10 }, "关卡"], ['path', { d: "M276 78 V116", f: "n", s: "$", sw: "$" }], ['polygon', { pts: "276,122 271,113 281,113", f: "$" }], ['rect', { x: 228, y: 122, w: 96, h: 22, rx: 5, f: "$", fo: 0.2, s: "$", sw: 1.5 }], ['text', { x: 276, y: 137, ta: "m", f: "$", fs: 10, fw: 700 }, "按比例抽成过路费"]]],
+    ['g', { p: "system" }, [['rect', { x: 24, y: 154, w: 312, h: 24, rx: 6, f: "$", fo: 0.1, s: "$", sw: "$", sd: "4 3" }], ['text', { x: 180, y: 170, ta: "m", f: "$", fs: 11, fw: 600 }, "顶级利润池 · 但抽水过狠会逼反伙伴并引来监管"]]],
+  ],
+};
+
+export const BusinessDiagram = createDisciplineDiagrams(SCENES);
