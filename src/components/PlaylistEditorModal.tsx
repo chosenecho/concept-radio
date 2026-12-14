@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Upload, X } from 'lucide-react';
 import { DISCIPLINE_CATEGORIES, disciplineByIdMap, disciplines } from '../data';
 import {
@@ -25,10 +25,12 @@ function PlaylistEditorForm({
   editingPlaylist,
   onClose,
   onSave,
+  onDirtyChange,
 }: {
   editingPlaylist: CustomPlaylist | null;
   onClose: () => void;
   onSave: (draft: CustomPlaylistDraft, editingId: string | null) => void;
+  onDirtyChange: (dirty: boolean) => void;
 }) {
   const [name, setName] = useState(() => editingPlaylist?.name ?? '');
   const [selectedDisciplines, setSelectedDisciplines] = useState<DisciplineId[]>(
@@ -38,6 +40,16 @@ function PlaylistEditorForm({
     () => (editingPlaylist ? [...editingPlaylist.levels] : [...ALL_TERM_LEVELS])
   );
   const [order, setOrder] = useState<PlaylistSortOrder>(() => editingPlaylist?.order ?? 'discipline');
+
+  const isDirty =
+    name.trim() !== (editingPlaylist?.name ?? '') ||
+    selectedDisciplines.join(',') !== (editingPlaylist?.disciplines.join(',') ?? '') ||
+    selectedLevels.join(',') !== (editingPlaylist ? editingPlaylist.levels.join(',') : ALL_TERM_LEVELS.join(',')) ||
+    order !== (editingPlaylist?.order ?? 'discipline');
+
+  useEffect(() => {
+    onDirtyChange(isDirty);
+  }, [isDirty, onDirtyChange]);
 
   const selectedDiscSet = useMemo(() => new Set(selectedDisciplines), [selectedDisciplines]);
   const selectedLevelSet = useMemo(() => new Set(selectedLevels), [selectedLevels]);
@@ -87,6 +99,14 @@ function PlaylistEditorForm({
     setSelectedDisciplines([]);
   };
 
+  const activeOrderOption = PLAYLIST_ORDER_OPTIONS.find((o) => o.value === order) ?? PLAYLIST_ORDER_OPTIONS[0];
+  const validationHint = !name.trim()
+    ? '请先填写歌单名称'
+    : selectedLevels.length === 0
+      ? '请至少选择 1 个难度'
+      : selectedDisciplines.length === 0
+        ? '请至少选择 1 个学科'
+        : '当前条件下没有匹配的词条';
   const canSave = name.trim().length > 0 && selectedDisciplines.length > 0 && selectedLevels.length > 0 && matchedCount > 0;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -145,7 +165,10 @@ function PlaylistEditorForm({
           </div>
 
           <div className="editor-field">
-            <span className="meta-label">播放顺序</span>
+            <div className="editor-field-head">
+              <span className="meta-label">播放顺序</span>
+              <span className="editor-hint">{activeOrderOption.desc}</span>
+            </div>
             <div className="order-radio-grid" role="radiogroup" aria-label="选择播放顺序">
               {PLAYLIST_ORDER_OPTIONS.map((opt) => {
                 const selected = order === opt.value;
@@ -159,7 +182,6 @@ function PlaylistEditorForm({
                     onClick={() => setOrder(opt.value)}
                   >
                     <span className="order-radio-title">{opt.label}</span>
-                    <span className="order-radio-desc">{opt.desc}</span>
                   </button>
                 );
               })}
@@ -218,7 +240,7 @@ function PlaylistEditorForm({
             </div>
           </div>
 
-          {selectedDisciplines.length > 1 && order !== 'random' && (
+          {selectedDisciplines.length > 1 && order === 'discipline' && (
             <div className="editor-field">
               <div className="editor-field-head">
                 <span className="meta-label">已选学科播放顺序</span>
@@ -274,10 +296,10 @@ function PlaylistEditorForm({
 
         <div className="editor-footer">
           <div className="editor-summary">
-            {matchedCount > 0 ? (
+            {canSave ? (
               <span>已选 {selectedDisciplines.length} 科，共 <strong>{matchedCount}</strong> 个词条</span>
             ) : (
-              <span className="editor-summary-warn">请填写名称，并至少选择 1 个学科和 1 个难度</span>
+              <span className="editor-summary-warn">{validationHint}</span>
             )}
           </div>
           <div className="editor-footer-btns">
@@ -302,10 +324,13 @@ export function PlaylistEditorModal({
   onClose: () => void;
   onSave: (draft: CustomPlaylistDraft, editingId: string | null) => void;
 }) {
+  const [isDirty, setIsDirty] = useState(false);
+
   return (
     <ModalDialog
       open={open}
       onClose={onClose}
+      closeOnBackdrop={!isDirty}
       labelledBy="playlist-editor-title"
       className="modal-sheet editor-sheet"
     >
@@ -325,6 +350,7 @@ export function PlaylistEditorModal({
         editingPlaylist={editingPlaylist}
         onClose={onClose}
         onSave={onSave}
+        onDirtyChange={setIsDirty}
       />
     </ModalDialog>
   );

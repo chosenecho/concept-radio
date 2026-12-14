@@ -1,8 +1,8 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUp, ArrowUpRight, Bell, BellOff, Check, ChevronDown, Compass, Copy,
-  Download, Gauge, Layers, ListMusic, MoreHorizontal, Pause, Pencil, Play, Plus, Radio,
-  Repeat, Repeat1, RotateCcw, Search, Shuffle, SkipBack, SkipForward, SlidersHorizontal,
+  Download, Gauge, Layers, ListMusic, MoreHorizontal, Palette, Pause, Pencil, Play, Plus, Radio,
+  Repeat, Repeat1, RotateCcw, Search, Shuffle, SkipBack, SkipForward,
   Sparkles, Star, Trash2, Upload, X,
 } from 'lucide-react';
 import {
@@ -25,6 +25,13 @@ import {
   type CustomPlaylist,
   type CustomPlaylistDraft,
 } from './playlists';
+import {
+  HORIZON_THEMES,
+  parseThemePreference,
+  resolveHorizonTheme,
+  THEME_STORAGE_KEY,
+  type ThemePreference,
+} from './themes';
 import type { DisciplineId, DisciplineMeta, TermEntry } from './types';
 
 export type SourceId =
@@ -273,6 +280,11 @@ export function App() {
     () => loadBool(CHIME_KEY, true),
     String
   );
+  const [themePref, setThemePref] = usePersistedState<ThemePreference>(
+    THEME_STORAGE_KEY,
+    () => parseThemePreference(readStorage(THEME_STORAGE_KEY)),
+    String
+  );
 
   const [pinnedTermId, setPinnedTermId] = useState<string | null>(null);
   const [isSlashing, setIsSlashing] = useState(false);
@@ -282,10 +294,13 @@ export function App() {
   const [randomOrder, setRandomOrder] = useState<string[]>(() => shuffleIds(allTerms));
   const [scrubIndex, setScrubIndex] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [confirmResetMastered, setConfirmResetMastered] = useState(false);
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const toastRef = useRef<HTMLDivElement | null>(null);
+  const subtitleRef = useRef<HTMLDivElement | null>(null);
+  const resetConfirmTimerRef = useRef<number | null>(null);
   const slashTimerRef = useRef<number | null>(null);
   const slashEndTimerRef = useRef<number | null>(null);
   const sessionMountedRef = useRef(false);
@@ -307,6 +322,7 @@ export function App() {
   useEffect(() => () => {
     clearSlashTimers();
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    if (resetConfirmTimerRef.current !== null) window.clearTimeout(resetConfirmTimerRef.current);
   }, [clearSlashTimers]);
 
   const showToast = (msg: string, action?: { label: string; onAction: () => void }, durationMs = 2200) => {
@@ -393,10 +409,24 @@ export function App() {
   }, [currentTerm, currentTermId]);
 
   const activeDiscipline = disciplineByIdMap.get(currentTerm.discipline) ?? disciplines[0];
+  const activeHorizon = useMemo(
+    () => resolveHorizonTheme(themePref, activeDiscipline.id),
+    [themePref, activeDiscipline.id]
+  );
+
   useEffect(() => {
-    document.documentElement.style.setProperty('--accent', activeDiscipline.accent);
-    document.documentElement.style.setProperty('--accent-soft', `color-mix(in oklab, ${activeDiscipline.accent} 16%, transparent)`);
-  }, [activeDiscipline.accent]);
+    const root = document.documentElement;
+    root.style.setProperty('--horizon-base', activeHorizon.base);
+    root.style.setProperty('--horizon-light', activeHorizon.light);
+    root.style.setProperty('--horizon-mid', activeHorizon.mid);
+    root.style.setProperty('--horizon-deep', activeHorizon.deep);
+    root.style.setProperty('--accent', activeHorizon.light);
+    root.style.setProperty('--accent-mid', activeHorizon.mid);
+    root.style.setProperty('--accent-soft', `color-mix(in oklab, ${activeHorizon.light} 14%, transparent)`);
+    root.style.setProperty('--disc-accent', activeDiscipline.accent);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', activeHorizon.base);
+  }, [activeHorizon, activeDiscipline.accent]);
 
   const handleIndexChange = useCallback(
     (nextIdx: number) => {
@@ -674,6 +704,10 @@ export function App() {
   };
 
   const activeStage = currentTerm.stages[stageIndex] ?? currentTerm.stages[0];
+
+  useEffect(() => {
+    if (subtitleRef.current) subtitleRef.current.scrollTop = 0;
+  }, [currentTerm.id, stageIndex]);
   const activeSentences = useMemo(() => splitSentences(activeStage.spoken), [activeStage.spoken]);
   const isStarred = starredSet.has(currentTerm.id);
   const isMastered = masteredSet.has(currentTerm.id);
@@ -752,7 +786,17 @@ export function App() {
               <ChevronDown size={15} className="muted-icon" aria-hidden="true" />
             </button>
             <div className="calm-top-right">
-              <span className="brand-badge" aria-hidden="true">概念电台</span>
+              <button
+                type="button"
+                className={`calm-icon-btn ${isStarred ? 'is-starred' : ''}`}
+                disabled={isSourceCleared}
+                onClick={() => toggleStar(currentTerm.id)}
+                aria-label={isStarred ? '取消收藏当前词条' : '收藏当前词条'}
+                aria-pressed={isStarred}
+                title={isStarred ? '取消收藏' : '加入收藏'}
+              >
+                <Star size={18} fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 className="calm-icon-btn"
@@ -764,71 +808,6 @@ export function App() {
               </button>
             </div>
           </header>
-
-          <nav className="playlist-strip" aria-label="快捷切换歌单">
-            {customPlaylists.map((pl) => {
-              const sid: SourceId = `custom:${pl.id}`;
-              const active = sourceId === sid;
-              return (
-                <button
-                  key={pl.id}
-                  type="button"
-                  className={`playlist-chip custom ${active ? 'active' : ''}`}
-                  aria-current={active ? 'true' : undefined}
-                  onClick={() => selectSource(sid)}
-                  title={summarizePlaylistScope(pl)}
-                >
-                  <ListMusic size={12} aria-hidden="true" />
-                  <span>{pl.name}</span>
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              className={`playlist-chip ${sourceId === 'preset:l1-core' ? 'active' : ''}`}
-              aria-current={sourceId === 'preset:l1-core' ? 'true' : undefined}
-              onClick={() => selectSource('preset:l1-core')}
-            >
-              <Compass size={12} aria-hidden="true" />
-              <span>全学科基础</span>
-            </button>
-            <button
-              type="button"
-              className={`playlist-chip ${sourceId === 'preset:random' ? 'active' : ''}`}
-              aria-current={sourceId === 'preset:random' ? 'true' : undefined}
-              onClick={() => selectSource('preset:random')}
-            >
-              <Shuffle size={12} aria-hidden="true" />
-              <span>随机播放</span>
-            </button>
-            <button
-              type="button"
-              className={`playlist-chip ${sourceId === 'preset:stars' ? 'active' : ''}`}
-              aria-current={sourceId === 'preset:stars' ? 'true' : undefined}
-              onClick={() => selectSource('preset:stars')}
-            >
-              <Star size={12} aria-hidden="true" />
-              <span>我的收藏 ({starredIds.length})</span>
-            </button>
-            <button
-              type="button"
-              className="playlist-chip create"
-              onClick={openCreatePlaylist}
-              title="按学科、分类与难度创建新歌单"
-            >
-              <Plus size={12} aria-hidden="true" />
-              <span>新建歌单</span>
-            </button>
-            <button
-              type="button"
-              className="playlist-chip manage"
-              onClick={() => setShowPicker(true)}
-              title="查看全部歌单与学科"
-            >
-              <SlidersHorizontal size={12} aria-hidden="true" />
-              <span>全部歌单</span>
-            </button>
-          </nav>
 
           <main
             className={`calm-stage ${isSlashing ? 'slashing' : ''}`}
@@ -850,10 +829,13 @@ export function App() {
                 </div>
               </div>
             ) : (
-              <div className="calm-stage-grid">
+              <div key={currentTerm.id} className="calm-stage-grid">
                 <div className="calm-visual-col">
                   <div className="calm-heading">
-                    <div className="calm-kicker">{activeDiscipline.name} · 第 {currentIndex + 1} / {playlist.length} 条</div>
+                    <div className="calm-kicker">
+                      <span>{activeDiscipline.name} · 第 {currentIndex + 1} / {playlist.length} 条</span>
+                      {isMastered && <span className="review-badge">已掌握 · 复习</span>}
+                    </div>
                     <h1 className="calm-title">{currentTerm.term}</h1>
                   </div>
                   <div className="calm-diagram-wrap">
@@ -903,10 +885,11 @@ export function App() {
                       title={sentenceLoop ? '关闭单句循环' : '循环朗读当前句子'}
                     >
                       <Repeat1 size={13} aria-hidden="true" />
-                      <span>{sentenceLoop ? '单句循环中' : '循环本句'}</span>
+                      <span>{sentenceLoop ? '单句中' : '循环'}</span>
                     </button>
                   </div>
                   <div
+                    ref={subtitleRef}
                     id="calm-subtitle-panel"
                     role="tabpanel"
                     aria-labelledby={`beat-tab-${activeStage.id}`}
@@ -939,28 +922,41 @@ export function App() {
           </main>
 
           <footer className="calm-controls" aria-label="播放控制栏">
-            <div className="scrubber-wrap">
-              {scrubTerm && (
-                <div className="scrubber-preview">{(scrubIndex ?? 0) + 1}/{playlist.length} · {scrubTerm.term}</div>
+            <div className="scrubber-block">
+              <div className="scrubber-wrap">
+                {scrubTerm && (
+                  <div className="scrubber-preview">{(scrubIndex ?? 0) + 1}/{playlist.length} · {scrubTerm.term}</div>
+                )}
+                <input
+                  type="range"
+                  className="scrubber-range"
+                  min={0}
+                  max={Math.max(0, playlist.length - 1)}
+                  value={isSourceCleared ? 0 : (scrubIndex ?? currentIndex)}
+                  disabled={isSourceCleared}
+                  style={{
+                    '--scrub-pct': `${playlist.length > 1 ? (((isSourceCleared ? 0 : (scrubIndex ?? currentIndex)) / (playlist.length - 1)) * 100) : 100}%`,
+                  } as React.CSSProperties}
+                  aria-label="拖动切换词条"
+                  aria-valuetext={
+                    isSourceCleared
+                      ? '当前歌单已全部掌握'
+                      : `第 ${(scrubIndex ?? currentIndex) + 1} / ${playlist.length} 条：${(scrubTerm ?? currentTerm).term}`
+                  }
+                  onChange={(e) => setScrubIndex(Number(e.target.value))}
+                  onPointerUp={() => commitScrub(scrubIndex)}
+                  onBlur={() => commitScrub(scrubIndex)}
+                  onKeyUp={(e) => { if (SCRUB_COMMIT_KEYS.has(e.key)) commitScrub(scrubIndex); }}
+                />
+              </div>
+              {!isSourceCleared && (
+                <div className="scrubber-meta" aria-hidden="true">
+                  <span className="scrubber-pos">
+                    {String((scrubIndex ?? currentIndex) + 1).padStart(2, '0')} / {String(playlist.length).padStart(2, '0')}
+                  </span>
+                  <span className="scrubber-en">{(scrubTerm ?? currentTerm).enTerm}</span>
+                </div>
               )}
-              <input
-                type="range"
-                className="scrubber-range"
-                min={0}
-                max={Math.max(0, playlist.length - 1)}
-                value={isSourceCleared ? 0 : (scrubIndex ?? currentIndex)}
-                disabled={isSourceCleared}
-                aria-label="拖动切换词条"
-                aria-valuetext={
-                  isSourceCleared
-                    ? '当前歌单已全部掌握'
-                    : `第 ${(scrubIndex ?? currentIndex) + 1} / ${playlist.length} 条：${(scrubTerm ?? currentTerm).term}`
-                }
-                onChange={(e) => setScrubIndex(Number(e.target.value))}
-                onPointerUp={() => commitScrub(scrubIndex)}
-                onBlur={() => commitScrub(scrubIndex)}
-                onKeyUp={(e) => { if (SCRUB_COMMIT_KEYS.has(e.key)) commitScrub(scrubIndex); }}
-              />
             </div>
             <div className="transport-row">
               <button
@@ -1006,25 +1002,25 @@ export function App() {
         </div>
       ) : (
         <div className="glossary-shell">
-          <header className="calm-top">
-            <button
-              type="button" className="calm-channel-btn"
-              onClick={() => { setSearchQuery(''); setView('radio'); }}
-              title="返回播放页"
-            >
-              <Radio size={15} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-              <span>返回播放</span>
-            </button>
-            <h1 className="glossary-page-title">搜索与词表</h1>
-            <button
-              type="button" className="calm-icon-btn" onClick={() => setShowPicker(true)}
-              aria-label="选择歌单" aria-expanded={showPicker} aria-haspopup="dialog" title="选择歌单或学科"
-            >
-              <Layers size={17} aria-hidden="true" />
-            </button>
-          </header>
+          <div className="glossary-sticky-head">
+            <header className="calm-top">
+              <button
+                type="button" className="calm-channel-btn"
+                onClick={() => { setSearchQuery(''); setConfirmResetMastered(false); setView('radio'); }}
+                title="返回播放页"
+              >
+                <Radio size={15} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                <span>返回播放</span>
+              </button>
+              <h1 className="glossary-page-title">搜索与词表</h1>
+              <button
+                type="button" className="calm-icon-btn" onClick={() => setShowPicker(true)}
+                aria-label="选择歌单" aria-expanded={showPicker} aria-haspopup="dialog" title="选择歌单或学科"
+              >
+                <Layers size={17} aria-hidden="true" />
+              </button>
+            </header>
 
-          <main className="glossary-view">
             <div className="search-box">
               <Search size={15} className="muted-icon" aria-hidden="true" />
               <input
@@ -1043,38 +1039,68 @@ export function App() {
                 type="button"
                 className={`pill-btn ${glossaryFilter === 'all' ? 'active' : ''}`}
                 aria-pressed={glossaryFilter === 'all'}
-                onClick={() => setGlossaryFilter('all')}
+                onClick={() => { setGlossaryFilter('all'); setConfirmResetMastered(false); }}
               >
-                {trimmedQuery ? '全部词条' : `${sourceName} (${rawSourceTerms.length})`}
+                {trimmedQuery ? `全部词条(${allTerms.length})` : `${sourceName}(${rawSourceTerms.length})`}
               </button>
               <button
                 type="button"
                 className={`pill-btn ${glossaryFilter === 'starred' ? 'active' : ''}`}
                 aria-pressed={glossaryFilter === 'starred'}
-                onClick={() => setGlossaryFilter('starred')}
+                onClick={() => { setGlossaryFilter('starred'); setConfirmResetMastered(false); }}
               >
                 <Star size={12} fill={glossaryFilter === 'starred' ? 'currentColor' : 'none'} aria-hidden="true" />
-                <span>我的收藏 ({starredIds.length})</span>
+                <span>收藏({starredIds.length})</span>
               </button>
               <button
                 type="button"
                 className={`pill-btn ${glossaryFilter === 'mastered' ? 'active' : ''}`}
                 aria-pressed={glossaryFilter === 'mastered'}
-                onClick={() => setGlossaryFilter('mastered')}
+                onClick={() => { setGlossaryFilter('mastered'); setConfirmResetMastered(false); }}
               >
                 <Check size={12} aria-hidden="true" />
-                <span>已掌握 ({masteredIds.length})</span>
+                <span>已掌握({masteredIds.length})</span>
               </button>
               {!trimmedQuery && glossaryFilter === 'mastered' && masteredIds.length > 0 && (
-                <button type="button" className="pill-btn restore-all-btn" onClick={restoreAllMastered}>
-                  <RotateCcw size={12} aria-hidden="true" /><span>全部重置</span>
+                <button
+                  type="button"
+                  className={`pill-btn restore-all-btn ${confirmResetMastered ? 'danger-confirm' : ''}`}
+                  onClick={() => {
+                    if (!confirmResetMastered) {
+                      setConfirmResetMastered(true);
+                      if (resetConfirmTimerRef.current !== null) window.clearTimeout(resetConfirmTimerRef.current);
+                      resetConfirmTimerRef.current = window.setTimeout(() => setConfirmResetMastered(false), 3500);
+                      return;
+                    }
+                    setConfirmResetMastered(false);
+                    restoreAllMastered();
+                  }}
+                >
+                  <RotateCcw size={12} aria-hidden="true" />
+                  <span>{confirmResetMastered ? '再次点击确认重置' : '全部重置'}</span>
                 </button>
               )}
             </div>
+          </div>
 
+          <main className="glossary-view">
             {groupedGlossary.length === 0 ? (
               <div className="empty-note">
-                {trimmedQuery ? `没有找到包含「${trimmedQuery}」的词条` : '当前筛选下暂无词条'}
+                <p className="empty-note-text">
+                  {trimmedQuery ? `没有找到包含「${trimmedQuery}」的词条` : '当前筛选下暂无词条'}
+                </p>
+                <div className="empty-note-actions">
+                  {trimmedQuery && (
+                    <button type="button" className="pill-btn active" onClick={() => setSearchQuery('')}>
+                      清空搜索
+                    </button>
+                  )}
+                  {glossaryFilter !== 'all' && (
+                    <button type="button" className="pill-btn" onClick={() => setGlossaryFilter('all')}>
+                      查看全部词条
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               groupedGlossary.map((group) => (
@@ -1167,6 +1193,51 @@ export function App() {
               {chimeEnabled ? <Bell size={16} aria-hidden="true" /> : <BellOff size={16} aria-hidden="true" />}
               <span>{chimeEnabled ? '提示音：开' : '提示音：关'}</span>
             </button>
+          </div>
+
+          <div className="detail-section">
+            <h3 className="meta-label">
+              <Palette size={12} aria-hidden="true" />
+              <span>
+                氛围主题 · {themePref === 'auto' ? `随学科（${activeHorizon.name}）` : `${activeHorizon.name} ${activeHorizon.code}`}
+              </span>
+            </h3>
+            <div className="horizon-swatch-grid" role="radiogroup" aria-label="选择氛围主题">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={themePref === 'auto'}
+                className={`horizon-swatch-pill ${themePref === 'auto' ? 'active' : ''}`}
+                onClick={() => setThemePref('auto')}
+                title="每个学科自动切换专属 Dark Horizon 氛围配色"
+              >
+                <span className="horizon-swatch-dot is-auto" aria-hidden="true" />
+                <span className="horizon-swatch-name">随学科</span>
+              </button>
+              {HORIZON_THEMES.map((theme) => {
+                const selected = themePref === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className={`horizon-swatch-pill ${selected ? 'active' : ''}`}
+                    onClick={() => setThemePref(theme.id)}
+                    title={`${theme.enName} (${theme.code}) — ${theme.tagline}`}
+                  >
+                    <span
+                      className="horizon-swatch-dot"
+                      style={{
+                        background: `linear-gradient(135deg, ${theme.light} 0%, ${theme.mid} 55%, ${theme.deep} 100%)`,
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span className="horizon-swatch-name">{theme.name}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="detail-section">
@@ -1295,19 +1366,21 @@ export function App() {
                       <span>导入</span>
                     </button>
                     {customPlaylists.length > 0 && (
-                      <button
-                        type="button"
-                        className="text-action-btn"
-                        onClick={() => void handleSharePlaylists(customPlaylists, '全部自定义歌单')}
-                      >
-                        <Download size={12} aria-hidden="true" />
-                        <span>导出全部</span>
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          className="text-action-btn"
+                          onClick={() => void handleSharePlaylists(customPlaylists, '全部自定义歌单')}
+                        >
+                          <Download size={12} aria-hidden="true" />
+                          <span>导出全部</span>
+                        </button>
+                        <button type="button" className="text-action-btn primary" onClick={openCreatePlaylist}>
+                          <Plus size={12} aria-hidden="true" />
+                          <span>新建歌单</span>
+                        </button>
+                      </>
                     )}
-                    <button type="button" className="text-action-btn primary" onClick={openCreatePlaylist}>
-                      <Plus size={12} aria-hidden="true" />
-                      <span>新建歌单</span>
-                    </button>
                   </div>
                 </div>
 
@@ -1510,7 +1583,7 @@ export function App() {
         <div
           ref={toastRef}
           popover="manual"
-          className={`snackbar-pill ${showDetails || showPicker || showEditor || showImport ? 'is-top' : ''}`}
+          className="snackbar-pill is-top"
           role="status"
           aria-live="polite"
         >
