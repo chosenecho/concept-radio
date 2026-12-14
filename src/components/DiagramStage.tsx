@@ -59,6 +59,9 @@ const DesignDiagram = lazy(() =>
 const GeopoliticsDiagram = lazy(() =>
   import('./diagrams/GeopoliticsDiagrams').then((m) => ({ default: m.GeopoliticsDiagram }))
 );
+const VibeCodingDiagram = lazy(() =>
+  import('./diagrams/VibeCodingDiagrams').then((m) => ({ default: m.VibeCodingDiagram }))
+);
 
 interface DiagramStageProps {
   discipline: DisciplineId;
@@ -122,6 +125,8 @@ export function DiagramStage({
         return <DesignDiagram kind={diagram} active={activePart} accent={accent} />;
       case 'geopolitics':
         return <GeopoliticsDiagram kind={diagram} active={activePart} accent={accent} />;
+      case 'vibecoding':
+        return <VibeCodingDiagram kind={diagram} active={activePart} accent={accent} />;
     }
   };
 

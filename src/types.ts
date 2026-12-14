@@ -16,7 +16,8 @@ export type DisciplineId =
   | 'sociology'
   | 'business'
   | 'design'
-  | 'geopolitics';
+  | 'geopolitics'
+  | 'vibecoding';
 
 export type DiagramKind = string;
 
@@ -40,6 +41,8 @@ export interface TermEntry {
   level: 1 | 2 | 3;
   levelLabel: string;
   term: string;
+  /** Optional radio-friendly spoken title without parentheses/symbols for separate title track */
+  spokenTitle?: string;
   enTerm: string;
   tagline: string;
   formula?: string;
@@ -47,6 +50,8 @@ export interface TermEntry {
   realWorld?: string;
   diagram: DiagramKind;
   audioUrl: string;
+  /** Optional separate short MP3 for the term title announcement (split from body audio) */
+  titleAudioUrl?: string;
   stages: TermStage[];
   deconstruct: string[];
   relatedIds: string[];

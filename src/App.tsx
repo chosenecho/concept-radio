@@ -48,6 +48,7 @@ const RATES = RATE_OPTIONS.map((r) => r.value);
 const STAR_STORAGE_KEY = 'concept-radio-stars-v1';
 const MASTERED_STORAGE_KEY = 'concept-radio-mastered-v1';
 const SKIP_MASTERED_STORAGE_KEY = 'concept-radio-skip-mastered-v1';
+const ANNOUNCE_TITLE_STORAGE_KEY = 'concept-radio-announce-title-v1';
 const SESSION_STORAGE_KEY = 'concept-radio-session-v2';
 const RATE_STORAGE_KEY = 'concept-radio-rate-v1';
 
@@ -65,6 +66,15 @@ function loadSkipMastered(): boolean {
     // ignore
   }
   return true;
+}
+
+function loadAnnounceTitle(): boolean {
+  try {
+    return localStorage.getItem(ANNOUNCE_TITLE_STORAGE_KEY) === 'true';
+  } catch {
+    // ignore
+  }
+  return false;
 }
 
 function loadRate(): number {
@@ -141,6 +151,7 @@ export function App() {
     loadStringArray(MASTERED_STORAGE_KEY)
   );
   const [skipMastered, setSkipMastered] = useState<boolean>(loadSkipMastered);
+  const [announceTitle, setAnnounceTitle] = useState<boolean>(loadAnnounceTitle);
   const [pinnedTermId, setPinnedTermId] = useState<string | null>(null);
   const [isSlashing, setIsSlashing] = useState<boolean>(false);
   const [loopMode, setLoopMode] = useState<LoopMode>('all');
@@ -161,6 +172,14 @@ export function App() {
       // ignore
     }
   }, [skipMastered]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ANNOUNCE_TITLE_STORAGE_KEY, String(announceTitle));
+    } catch {
+      // ignore
+    }
+  }, [announceTitle]);
 
   const [chimeEnabled, setChimeEnabled] = useState<boolean>(true);
   const [glossaryFilter, setGlossaryFilter] = useState<'all' | 'starred' | 'mastered'>('all');
@@ -349,6 +368,7 @@ export function App() {
     loopMode,
     rate,
     chimeEnabled,
+    announceTitle,
     disciplineName: activeDiscipline.name,
   });
 
@@ -1042,6 +1062,18 @@ export function App() {
                   checked={skipMastered}
                   disabled={usingFocusPool}
                   onChange={(e) => setSkipMastered(e.target.checked)}
+                />
+              </label>
+
+              <label className="skip-toggle-row">
+                <span>
+                  开场报幕词条名
+                  <em className="skip-note">（独立音轨，关闭直奔正文）</em>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={announceTitle}
+                  onChange={(e) => setAnnounceTitle(e.target.checked)}
                 />
               </label>
 
