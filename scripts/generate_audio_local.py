@@ -54,6 +54,7 @@ DATA_FILES = [
     ("business", ROOT / "src" / "data" / "business.ts"),
     ("design", ROOT / "src" / "data" / "design.ts"),
     ("geopolitics", ROOT / "src" / "data" / "geopolitics.ts"),
+    ("vibecoding", ROOT / "src" / "data" / "vibecoding.ts"),
 ]
 
 # IndexTTS-2.5 native inline Pinyin overrides for notorious polyphones
@@ -69,8 +70,9 @@ def apply_overrides(text: str) -> str:
     return text
 
 
-def parse_terms(ts_text: str) -> list[tuple[str, str]]:
-    results: list[tuple[str, str]] = []
+def parse_terms(ts_text: str) -> list[tuple[str, str, str]]:
+    """Extract (term_id, spoken_title, body_narration) tuples for split title/body tracks."""
+    results: list[tuple[str, str, str]] = []
     pattern = re.compile(
         r"\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*discipline:\s*'[^']+'",
         re.MULTILINE,
@@ -81,10 +83,24 @@ def parse_terms(ts_text: str) -> list[tuple[str, str]]:
         start = m.start()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(ts_text)
         block = ts_text[start:end]
+        spoken_title_match = re.search(r"spokenTitle:\s*'([^']+)'", block)
+        term_match = re.search(r"term:\s*'([^']+)'", block)
         spoken_parts = re.findall(r"spoken:\s*'([^']+)'", block)
         if term_id and spoken_parts:
-            full_text = "。".join(p.strip().rstrip("。") for p in spoken_parts) + "。"
-            results.append((term_id, apply_overrides(full_text)))
+            raw_title = (
+                spoken_title_match.group(1)
+                if spoken_title_match
+                else (term_match.group(1) if term_match else "")
+            )
+            clean_title = (
+                re.sub(r"[（(][^）)]*[）)]", "", raw_title)
+                .replace("·", "、")
+                .replace("：", "，")
+                .strip()
+            )
+            title_text = apply_overrides(f"{clean_title}。") if clean_title else ""
+            body_text = apply_overrides("。".join(p.strip().rstrip("。") for p in spoken_parts) + "。")
+            results.append((term_id, title_text, body_text))
     return results
 
 
@@ -144,6 +160,8 @@ def main() -> None:
     parser.add_argument("--prompt", type=str, default=str(ROOT / "local-tts" / "prompt_radio_host.wav"))
     parser.add_argument("--duration-factor", type=float, default=0.92)
     parser.add_argument("--force", action="store_true", help="Overwrite existing MP3 files")
+    parser.add_argument("--only-body", action="store_true", help="Only generate main body MP3 files")
+    parser.add_argument("--only-title", action="store_true", help="Only generate separate *.title.mp3 files")
     args = parser.parse_args()
 
     prompt_wav = ensure_prompt_wav(Path(args.prompt))
@@ -202,17 +220,24 @@ def main() -> None:
         print(f"本地试听生成完成: {out_mp3.relative_to(ROOT)} ({kb:.1f} KB, 耗时 {time.time() - t1:.1f}s)", flush=True)
         return
 
+    want_title = not args.only_body
+    want_body = not args.only_title
+
     jobs: list[tuple[str, str, Path]] = []
     for discipline, file_path in DATA_FILES:
         if args.discipline and discipline != args.discipline:
             continue
         out_dir = ROOT / "public" / "audio" / discipline
         out_dir.mkdir(parents=True, exist_ok=True)
-        for term_id, text in parse_terms(file_path.read_text(encoding="utf-8")):
-            out_mp3 = out_dir / f"{term_id}.mp3"
-            if out_mp3.exists() and not args.force:
-                continue
-            jobs.append((term_id, text, out_mp3))
+        for term_id, title_text, body_text in parse_terms(file_path.read_text(encoding="utf-8")):
+            if want_title and title_text:
+                title_mp3 = out_dir / f"{term_id}.title.mp3"
+                if args.force or not title_mp3.exists():
+                    jobs.append((f"{term_id}_title", title_text, title_mp3))
+            if want_body:
+                out_mp3 = out_dir / f"{term_id}.mp3"
+                if args.force or not out_mp3.exists():
+                    jobs.append((term_id, body_text, out_mp3))
 
     print(f"共待合成 {len(jobs)} 条本地 MP3...", flush=True)
     for idx, (term_id, text, out_mp3) in enumerate(jobs, 1):

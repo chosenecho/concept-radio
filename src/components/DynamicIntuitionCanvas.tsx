@@ -133,6 +133,19 @@ export const DYNAMIC_INTUITION_DIAGRAMS = new Set<string>([
   'geo-thucydides-trap',
   'geo-deterrence-mad',
   'geo-triffin-currency',
+  // vibecoding (12 — 100% full dynamic coverage)
+  'vc-vibe-coding',
+  'vc-context-engineering',
+  'vc-rules-memory',
+  'vc-spec-driven',
+  'vc-agentic-loop',
+  'vc-mcp-protocol',
+  'vc-skills-progressive',
+  'vc-harness-eval',
+  'vc-multi-agent-swarm',
+  'vc-context-rot',
+  'vc-ai-slop-debt',
+  'vc-english-compiler',
 ]);
 
 const moduleCache = new Map<DisciplineId, DisciplineDynamicMap>();
@@ -196,6 +209,9 @@ async function loadDisciplineDynamic(id: DisciplineId): Promise<DisciplineDynami
       break;
     case 'geopolitics':
       mod = (await import('./dynamic/geopolitics')).geopoliticsDynamic;
+      break;
+    case 'vibecoding':
+      mod = (await import('./dynamic/vibecoding')).vibecodingDynamic;
       break;
   }
   moduleCache.set(id, mod);

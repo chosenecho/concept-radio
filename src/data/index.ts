@@ -17,6 +17,7 @@ import { sociologyTerms } from './sociology';
 import { businessTerms } from './business';
 import { designTerms } from './design';
 import { geopoliticsTerms } from './geopolitics';
+import { vibecodingTerms } from './vibecoding';
 
 export const DISCIPLINE_CATEGORIES: DisciplineMeta['category'][] = [
   '工程与硬件',
@@ -74,6 +75,14 @@ export const disciplines: DisciplineMeta[] = [
     category: '工程与硬件',
     accent: '#60a5fa',
     description: '从逻辑门、栈堆、哈希缓存出发，一路贯通网络握手、分布式 CAP 到反向传播与 Transformer。',
+  },
+  {
+    id: 'vibecoding',
+    name: 'Vibe Coding',
+    subtitle: 'AI 原生编程与 Agent 工程',
+    category: '工程与硬件',
+    accent: '#00e5a0',
+    description: '从氛围编程、上下文工程与规格驱动出发，直击 Agentic Loop、MCP、Skills、验证护栏与并行蜂群。',
   },
 
   // === 其余 12 科全量扩展 ===
@@ -194,6 +203,7 @@ export const allTerms: TermEntry[] = [
   ...businessTerms,
   ...designTerms,
   ...geopoliticsTerms,
+  ...vibecodingTerms,
 ];
 
 export function getTermsByDiscipline(id: DisciplineId): TermEntry[] {
