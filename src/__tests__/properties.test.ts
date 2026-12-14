@@ -28,6 +28,7 @@ import {
   classifyStage,
   computeJumpTargetSec,
   computeReadingTimerMs,
+  computeSpeechRate,
   computeStageThresholds,
   LEGACY_MERGED_TITLE_DISCIPLINES,
   resolveSpokenTitle,
@@ -219,6 +220,33 @@ describe('useConceptPlayer pure state-machine & timing properties', () => {
           expect(msSlow).toBeGreaterThanOrEqual(msFast);
         }
       ),
+      FC_OPTS
+    );
+  });
+
+  it('computeSpeechRate boosts Web Speech rate safely, monotonically, and clamps remote voices <= 2.0', () => {
+    expect(computeSpeechRate(1, { localService: false })).toBe(1.3);
+    expect(computeSpeechRate(1.2, { localService: false })).toBe(1.56);
+    expect(computeSpeechRate(1.5, { localService: false })).toBe(1.95);
+    expect(computeSpeechRate(2, { localService: false })).toBe(2.0);
+    expect(computeSpeechRate(2, { localService: true })).toBe(2.6);
+    expect(computeSpeechRate(Number.NaN, null)).toBe(1.3);
+
+    const positiveRateArb = fc.double({ min: 0.1, max: 5, noNaN: true });
+    fc.assert(
+      fc.property(positiveRateArb, positiveRateArb, fc.boolean(), (rA, rB, localService) => {
+        const r1 = Math.min(rA, rB);
+        const r2 = Math.max(rA, rB);
+        const voice = { localService };
+        const s1 = computeSpeechRate(r1, voice);
+        const s2 = computeSpeechRate(r2, voice);
+        const maxAllowed = localService ? 2.6 : 2.0;
+        expect(Number.isFinite(s1)).toBe(true);
+        expect(Number.isFinite(s2)).toBe(true);
+        expect(s1).toBeGreaterThanOrEqual(0.5);
+        expect(s2).toBeLessThanOrEqual(maxAllowed);
+        expect(s1).toBeLessThanOrEqual(s2);
+      }),
       FC_OPTS
     );
   });

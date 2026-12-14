@@ -9,7 +9,7 @@ import {
   disciplineByIdMap, disciplines, getTermsByDiscipline, searchTerms, termByIdMap,
 } from './data';
 import { DiagramStage } from './components/DiagramStage';
-import { MP3_READY_DISCIPLINES, useConceptPlayer, type LoopMode } from './hooks/useConceptPlayer';
+import { MP3_READY_DISCIPLINES, splitSentences, useConceptPlayer, type LoopMode } from './hooks/useConceptPlayer';
 import type { DisciplineId, DisciplineMeta, TermEntry } from './types';
 
 export type SourceId =
@@ -397,7 +397,10 @@ export function App() {
     [clearSlashTimers, pinnedTermId, playlist]
   );
 
-  const { isPlaying, setIsPlaying, togglePlay, stageIndex, jumpToStage, advanceNext, advancePrev } = useConceptPlayer({
+  const {
+    isPlaying, setIsPlaying, togglePlay, stageIndex, sentenceIndex, sentenceLoop,
+    toggleSentenceLoop, jumpToStage, jumpToSentence, advanceNext, advancePrev,
+  } = useConceptPlayer({
     playlist,
     currentIndex,
     onIndexChange: handleIndexChange,
@@ -569,6 +572,7 @@ export function App() {
   };
 
   const activeStage = currentTerm.stages[stageIndex] ?? currentTerm.stages[0];
+  const activeSentences = useMemo(() => splitSentences(activeStage.spoken), [activeStage.spoken]);
   const isStarred = starredSet.has(currentTerm.id);
   const isMastered = masteredSet.has(currentTerm.id);
   const scrubTerm = scrubIndex !== null ? playlist[scrubIndex] : null;
@@ -696,34 +700,69 @@ export function App() {
                   </div>
                 </div>
                 <div className="calm-narrative-col">
-                  <div className="beat-dots" role="tablist" aria-label="播报节拍">
-                    {currentTerm.stages.map((st, idx) => (
-                      <button
-                        key={st.id}
-                        id={`beat-tab-${st.id}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === stageIndex}
-                        aria-controls="calm-subtitle-panel"
-                        tabIndex={idx === stageIndex ? 0 : -1}
-                        className={`beat-pill ${idx === stageIndex ? 'active' : ''}`}
-                        onClick={() => jumpToStage(idx)}
-                        onKeyDown={(e) => handleBeatKeyDown(e, idx)}
-                        title={`切换到「${st.label}」讲解`}
-                      >
-                        {st.label}
-                      </button>
-                    ))}
+                  <div className="narrative-bar">
+                    <div className="beat-dots" role="tablist" aria-label="播报节拍">
+                      {currentTerm.stages.map((st, idx) => (
+                        <button
+                          key={st.id}
+                          id={`beat-tab-${st.id}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={idx === stageIndex}
+                          aria-controls="calm-subtitle-panel"
+                          tabIndex={idx === stageIndex ? 0 : -1}
+                          className={`beat-pill ${idx === stageIndex ? 'active' : ''}`}
+                          onClick={() => jumpToStage(idx)}
+                          onKeyDown={(e) => handleBeatKeyDown(e, idx)}
+                          title={`切换到「${st.label}」讲解`}
+                        >
+                          {st.label}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className={`sentence-loop-btn ${sentenceLoop ? 'active' : ''}`}
+                      aria-pressed={sentenceLoop}
+                      onClick={() => {
+                        const next = !sentenceLoop;
+                        toggleSentenceLoop();
+                        if (next && !isPlaying) jumpToSentence(stageIndex, sentenceIndex, true);
+                        showToast(next ? '已开启单句复读（点其他句可切换复读句）' : '已关闭单句复读');
+                      }}
+                      title={sentenceLoop ? '关闭单句循环复读' : '循环复读当前高亮这一句'}
+                    >
+                      <Repeat1 size={13} aria-hidden="true" />
+                      <span>{sentenceLoop ? '复读中' : '复读本句'}</span>
+                    </button>
                   </div>
-                  <p
+                  <div
                     id="calm-subtitle-panel"
                     role="tabpanel"
                     aria-labelledby={`beat-tab-${activeStage.id}`}
-                    className="calm-subtitle"
+                    className={`calm-subtitle ${isPlaying || sentenceLoop ? 'is-live' : ''}`}
                     aria-live={isPlaying ? 'off' : 'polite'}
                   >
-                    {activeStage.spoken}
-                  </p>
+                    {activeSentences.map((sentence, sIdx) => {
+                      const isCurrentSent = sIdx === sentenceIndex;
+                      return (
+                        <button
+                          key={`${activeStage.id}-${sIdx}`}
+                          type="button"
+                          className={`sentence-btn ${isCurrentSent ? 'is-active' : ''}`}
+                          aria-current={isCurrentSent && (isPlaying || sentenceLoop) ? 'true' : undefined}
+                          onClick={() => jumpToSentence(stageIndex, sIdx, true)}
+                          title={
+                            isCurrentSent && isPlaying
+                              ? '点击重读这一句'
+                              : '点击从这一句开始读'
+                          }
+                        >
+                          {sentence}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
@@ -988,14 +1027,11 @@ export function App() {
           </label>
 
           <label className="skip-toggle-row">
-            <span>
-              开场报幕词条名
-              <em className="skip-note">（独立音轨，关闭直奔正文）</em>
-            </span>
+            <span>关闭词条播报</span>
             <input
               type="checkbox"
-              checked={announceTitle}
-              onChange={(e) => setAnnounceTitle(e.target.checked)}
+              checked={!announceTitle}
+              onChange={(e) => setAnnounceTitle(!e.target.checked)}
             />
           </label>
 

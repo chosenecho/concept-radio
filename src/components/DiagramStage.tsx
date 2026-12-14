@@ -1,4 +1,4 @@
-import { lazy, memo, Suspense, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, memo, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import type { DiagramKind, DisciplineId, HighlightPart } from '../types';
 import type { DisciplineDiagramProps } from './diagrams/svgDsl';
 import { DYNAMIC_INTUITION_DIAGRAMS, DynamicIntuitionCanvas } from './DynamicIntuitionCanvas';
@@ -26,16 +26,6 @@ const DISCIPLINE_DIAGRAMS: Record<DisciplineId, LazyDiagram> = {
   geopolitics: lazy(() => import('./diagrams/GeopoliticsDiagrams').then((m) => ({ default: m.GeopoliticsDiagram }))),
   vibecoding: lazy(() => import('./diagrams/VibeCodingDiagrams').then((m) => ({ default: m.VibeCodingDiagram }))),
 };
-
-const DIAGRAM_MODE_KEY = 'concept-radio-diagram-mode-v1';
-
-function loadPreferStatic(): boolean {
-  try {
-    return localStorage.getItem(DIAGRAM_MODE_KEY) === 'static';
-  } catch {
-    return false;
-  }
-}
 
 export interface DiagramStageProps {
   discipline: DisciplineId;
@@ -70,51 +60,22 @@ export const DiagramStage = memo(function DiagramStage({
   accent,
   termName = '',
 }: DiagramStageProps) {
-  const hasDynamic = DYNAMIC_INTUITION_DIAGRAMS.has(diagram);
-  const [preferStatic, setPreferStatic] = useState<boolean>(loadPreferStatic);
-  const showDynamic = hasDynamic && !preferStatic;
+  const showDynamic = DYNAMIC_INTUITION_DIAGRAMS.has(diagram);
   const Diagram = DISCIPLINE_DIAGRAMS[discipline];
 
-  const toggleMode = () => {
-    setPreferStatic((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(DIAGRAM_MODE_KEY, next ? 'static' : 'dynamic');
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  };
-
   return (
-    <div className="diagram-stage-shell">
-      {hasDynamic && (
-        <div className="diagram-stage-toolbar">
-          <button
-            type="button"
-            className="stage-mode-pill"
-            onClick={toggleMode}
-            aria-pressed={!showDynamic}
-            title="切换精密动态直观与静态结构图"
-          >
-            {showDynamic ? '✦ 动态直观 · 切骨架' : '◇ 静态骨架 · 切动态'}
-          </button>
-        </div>
+    <div
+      className={`diagram-stage ${showDynamic ? 'is-dynamic' : ''}`}
+      role="img"
+      aria-label={`${termName} ${showDynamic ? '动态直观演进图' : '结构示意图'}`.trim()}
+    >
+      {showDynamic ? (
+        <DynamicIntuitionCanvas discipline={discipline} diagram={diagram} activePart={activePart} accent={accent} />
+      ) : (
+        <Suspense fallback={<div className="diagram-svg-fallback" aria-hidden="true" />}>
+          <StaticDiagramSvg Diagram={Diagram} diagram={diagram} activePart={activePart} accent={accent} />
+        </Suspense>
       )}
-      <div
-        className={`diagram-stage ${showDynamic ? 'is-dynamic' : ''}`}
-        role="img"
-        aria-label={`${termName} ${showDynamic ? '动态直观演进图' : '结构示意图'}`.trim()}
-      >
-        {showDynamic ? (
-          <DynamicIntuitionCanvas discipline={discipline} diagram={diagram} activePart={activePart} accent={accent} />
-        ) : (
-          <Suspense fallback={<div className="diagram-svg-fallback" aria-hidden="true" />}>
-            <StaticDiagramSvg Diagram={Diagram} diagram={diagram} activePart={activePart} accent={accent} />
-          </Suspense>
-        )}
-      </div>
     </div>
   );
 });
