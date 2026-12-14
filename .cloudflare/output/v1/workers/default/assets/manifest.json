@@ -1,0 +1,9 @@
+{
+  "name": "黑话电台 · 视听概念词典",
+  "short_name": "黑话电台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "description": "按学科划分的视听同步专业术语灌输电台与结构图谱"
+}

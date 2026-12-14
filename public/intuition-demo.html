@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>摄图直观场 · 交互 Demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050811;
+        --panel: rgba(14, 20, 34, 0.82);
+        --border: rgba(148, 163, 184, 0.22);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active { cursor: grabbing; }
+      .hud-top {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(94vw, 620px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        z-index: 10;
+      }
+      .modes {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .mode-btn {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .mode-btn.active {
+        color: #050811;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .back-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .back-link:hover { color: var(--text); }
+      .hud-bottom {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(94vw, 620px);
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .caption-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .caption-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .caption-hint {
+        font-size: 11.5px;
+        color: var(--accent);
+      }
+      .caption-desc {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .slider-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .slider-row input {
+        flex: 1;
+        accent-color: var(--accent);
+      }
+      .scale-pill {
+        min-width: 84px;
+        text-align: right;
+        font-weight: 700;
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <div class="hud-top">
+      <div class="modes">
+        <button class="mode-btn active" data-mode="manifold">1. 非欧流形 · 理智直观</button>
+        <button class="mode-btn" data-mode="paper">2. 一张纸 · 三重尺度</button>
+        <button class="mode-btn" data-mode="field">3. 电磁感应 · 时空力场</button>
+      </div>
+      <a class="back-link" href="/">← 回电台</a>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="caption-row">
+        <div class="caption-title" id="title">非欧流形 · 理智直观</div>
+        <div class="caption-hint">按住画面拖动 = 意志施加外力弯曲时空</div>
+      </div>
+      <p class="caption-desc" id="desc">
+        绕过线性文字歧义：一个概念展开为高维旋转环面与测地线，拖动鼠标感受外力如何改变整个拓扑的曲率与共振。
+      </p>
+      <div class="slider-row">
+        <span>观测维度</span>
+        <input id="scaleSlider" type="range" min="0" max="100" value="50" />
+        <span class="scale-pill" id="scaleLabel">纤维 / 结构层</span>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const titleEl = document.getElementById('title');
+      const descEl = document.getElementById('desc');
+      const scaleSlider = document.getElementById('scaleSlider');
+      const scaleLabel = document.getElementById('scaleLabel');
+
+      let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let mode = 'manifold';
+      let scale = 0.5;
+      let t = 0;
+      const pointer = { x: 0.5, y: 0.5, down: false, energy: 0 };
+
+      const META = {
+        manifold: {
+          title: '非欧流形 · 理智直观',
+          accent: '#38bdf8',
+          desc: '绕过线性文字歧义：一个概念展开为高维旋转环面与测地线，拖动画面感受外力如何改变整个拓扑的曲率与共振。',
+        },
+        paper: {
+          title: '一张纸 · 宏观 / 纤维 / 分子三重尺度',
+          accent: '#a78bfa',
+          desc: '拖动下方「观测维度」滑块：同一张纸从宏观平滑曲面 → 交错纤维受力网 → 发光分子晶格实时透视切换。',
+        },
+        field: {
+          title: '电磁感应 · 时空网络里的运动',
+          accent: '#fbbf24',
+          desc: '所有黑话底层都是在时空网络里做运动：按住拖动充当移动磁极，观察闭合磁感线与能量粒子如何被实时激发。',
+        },
+      };
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          mode = btn.dataset.mode;
+          const m = META[mode];
+          titleEl.textContent = m.title;
+          descEl.textContent = m.desc;
+          document.documentElement.style.setProperty('--accent', m.accent);
+        });
+      });
+
+      scaleSlider.addEventListener('input', () => {
+        scale = Number(scaleSlider.value) / 100;
+        if (scale < 0.33) scaleLabel.textContent = '宏观 / 表象层';
+        else if (scale < 0.68) scaleLabel.textContent = '纤维 / 结构层';
+        else scaleLabel.textContent = '分子 / 底层编码';
+      });
+
+      function updatePointer(e) {
+        const pt = e.touches ? e.touches[0] : e;
+        pointer.x = pt.clientX / W;
+        pointer.y = pt.clientY / H;
+      }
+      canvas.addEventListener('pointerdown', (e) => { pointer.down = true; updatePointer(e); });
+      window.addEventListener('pointerup', () => { pointer.down = false; });
+      canvas.addEventListener('pointermove', (e) => { updatePointer(e); });
+
+      function drawManifold() {
+        const cx = W / 2;
+        const cy = H / 2 - 12;
+        const R = Math.min(W, H) * (0.22 + scale * 0.06);
+        const r = R * (0.38 + scale * 0.25);
+        const tiltX = (pointer.y - 0.5) * 1.4 + Math.sin(t * 0.4) * 0.25;
+        const tiltY = (pointer.x - 0.5) * 1.8 + t * 0.35;
+        const uSteps = Math.floor(22 + scale * 26);
+        const vSteps = Math.floor(14 + scale * 14);
+        const warp = 1 + pointer.energy * 0.45;
+
+        // Subtle geodesic background rings
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 5; i++) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, i * Math.min(W, H) * 0.095, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const project = (u, v) => {
+          const wave = Math.sin(u * 3 + t * 2) * (8 + pointer.energy * 22);
+          const x0 = (R + (r + wave) * Math.cos(v)) * Math.cos(u);
+          const y0 = (R + (r + wave) * Math.cos(v)) * Math.sin(u);
+          const z0 = (r + wave) * Math.sin(v) * warp;
+
+          // Rotate Y then X
+          const x1 = x0 * Math.cos(tiltY) + z0 * Math.sin(tiltY);
+          const z1 = -x0 * Math.sin(tiltY) + z0 * Math.cos(tiltY);
+          const y2 = y0 * Math.cos(tiltX) - z1 * Math.sin(tiltX);
+          const z2 = y0 * Math.sin(tiltX) + z1 * Math.cos(tiltX);
+          const persp = 640 / (640 - z2);
+          return { x: cx + x1 * persp, y: cy + y2 * persp, z: z2 };
+        };
+
+        for (let i = 0; i < uSteps; i++) {
+          const u = (i / uSteps) * Math.PI * 2;
+          ctx.beginPath();
+          for (let j = 0; j <= vSteps; j++) {
+            const v = (j / vSteps) * Math.PI * 2;
+            const p = project(u, v);
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          const alpha = 0.14 + 0.24 * Math.sin(u * 2 + t);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${Math.max(0.06, alpha)})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+
+        // Glowing golden harmonic geodesic curve wrapping the torus
+        ctx.beginPath();
+        const steps = 260;
+        for (let k = 0; k <= steps; k++) {
+          const a = (k / steps) * Math.PI * 2;
+          const p = project(a * 3 + t * 0.5, a * 7 - t * 0.9);
+          if (k === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      function drawPaper() {
+        const cx = W / 2;
+        const cy = H / 2 - 14;
+        const cols = Math.floor(14 + scale * 18);
+        const rows = Math.floor(10 + scale * 12);
+        const spanX = Math.min(W * 0.72, 540);
+        const spanY = Math.min(H * 0.42, 260);
+        const px = pointer.x * W;
+        const py = pointer.y * H;
+
+        const pts = [];
+        for (let r = 0; r <= rows; r++) {
+          const row = [];
+          for (let c = 0; c <= cols; c++) {
+            const nx = c / cols - 0.5;
+            const ny = r / rows - 0.5;
+            // Isometric tilt
+            let x = cx + nx * spanX - ny * spanX * 0.24;
+            let y = cy + ny * spanY + nx * spanY * 0.14;
+            // Wave deformation
+            const z = Math.sin(nx * 5 + t * 1.4) * Math.cos(ny * 4 - t) * (14 + scale * 16);
+            // Pointer force depression
+            const dx = x - px, dy = y - py;
+            const dist = Math.hypot(dx, dy);
+            const force = Math.exp(-dist / 130) * (34 + pointer.energy * 55);
+            y += z + force * (pointer.down ? 1.4 : 0.45);
+            row.push({ x, y, force });
+          }
+          pts.push(row);
+        }
+
+        // Layer 1: Macro smooth contour lines (strong when scale low)
+        const macroAlpha = Math.max(0.12, 1 - scale * 1.25);
+        ctx.strokeStyle = `rgba(226, 232, 240, ${macroAlpha * 0.48})`;
+        ctx.lineWidth = 1.2;
+        for (let r = 0; r <= rows; r++) {
+          ctx.beginPath();
+          for (let c = 0; c <= cols; c++) {
+            const p = pts[r][c];
+            if (c === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+
+        // Layer 2: Interwoven cellulose fibers (strong at mid scale)
+        const fiberAlpha = Math.max(0, 1 - Math.abs(scale - 0.5) * 2.1);
+        if (fiberAlpha > 0.05) {
+          ctx.strokeStyle = `rgba(56, 189, 248, ${fiberAlpha * 0.55})`;
+          ctx.lineWidth = 1.1;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const a = pts[r][c], b = pts[r + 1][c + 1];
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Layer 3: Glowing molecular lattice nodes & energy bonds (strong at high scale)
+        const molAlpha = Math.max(0, (scale - 0.35) / 0.65);
+        if (molAlpha > 0.05) {
+          ctx.strokeStyle = `rgba(167, 139, 250, ${molAlpha * 0.45})`;
+          ctx.lineWidth = 1;
+          for (let c = 0; c <= cols; c++) {
+            ctx.beginPath();
+            for (let r = 0; r <= rows; r++) {
+              const p = pts[r][c];
+              if (r === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          }
+          for (let r = 0; r <= rows; r++) {
+            for (let c = 0; c <= cols; c++) {
+              const p = pts[r][c];
+              const rad = 1.8 + molAlpha * 2.2 + (p.force / 55) * 2.4;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+              ctx.fillStyle = p.force > 18
+                ? `rgba(251, 191, 36, ${molAlpha})`
+                : `rgba(167, 139, 250, ${molAlpha * 0.9})`;
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      function drawField() {
+        const cx = W / 2;
+        const cy = H / 2 - 14;
+        const px = pointer.down ? pointer.x * W : cx + Math.cos(t * 0.9) * 110;
+        const py = pointer.down ? pointer.y * H : cy + Math.sin(t * 0.9) * 40;
+        const poleA = { x: cx - 110, y: cy };
+        const poleB = { x: px, y: py };
+
+        // Spacetime dipole vector lattice
+        const step = Math.floor(38 - scale * 16);
+        for (let y = 60; y < H - 100; y += step) {
+          for (let x = 40; x < W - 40; x += step) {
+            const dx1 = x - poleA.x, dy1 = y - poleA.y;
+            const d1 = Math.hypot(dx1, dy1) + 28;
+            const dx2 = x - poleB.x, dy2 = y - poleB.y;
+            const d2 = Math.hypot(dx2, dy2) + 28;
+            const fx = dx1 / (d1 * d1) - dx2 / (d2 * d2);
+            const fy = dy1 / (d1 * d1) - dy2 / (d2 * d2);
+            const angle = Math.atan2(fy, fx);
+            const mag = Math.min(1, Math.hypot(fx, fy) * 1800);
+            const len = 10 + mag * 14;
+
+            ctx.beginPath();
+            ctx.moveTo(x - Math.cos(angle) * len * 0.5, y - Math.sin(angle) * len * 0.5);
+            ctx.lineTo(x + Math.cos(angle) * len * 0.5, y + Math.sin(angle) * len * 0.5);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.14 + mag * 0.65})`;
+            ctx.lineWidth = 1 + mag * 1.2;
+            ctx.stroke();
+          }
+        }
+
+        // Spiraling induced flux particles
+        const count = Math.floor(40 + scale * 50);
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + t * 1.6;
+          const rad = 42 + (i % 5) * 28 + Math.sin(t * 2 + i) * 10;
+          const mx = (poleA.x + poleB.x) / 2 + Math.cos(ang) * rad * 1.4;
+          const my = (poleA.y + poleB.y) / 2 + Math.sin(ang) * rad * 0.72;
+          ctx.beginPath();
+          ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+          ctx.fill();
+        }
+
+        // Glowing poles
+        [
+          [poleA, '#38bdf8', 'N'],
+          [poleB, '#fbbf24', 'S'],
+        ].forEach(([p, col, label]) => {
+          ctx.save();
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 24;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 16, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#050811';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, p.x, p.y);
+        });
+      }
+
+      function tick() {
+        t += 0.016;
+        pointer.energy += ((pointer.down ? 1 : 0) - pointer.energy) * 0.08;
+
+        // Soft motion trail in obsidian void
+        ctx.fillStyle = 'rgba(5, 8, 17, 0.28)';
+        ctx.fillRect(0, 0, W, H);
+
+        if (mode === 'manifold') drawManifold();
+        else if (mode === 'paper') drawPaper();
+        else drawField();
+
+        requestAnimationFrame(tick);
+      }
+      tick();
+    </script>
+  </body>
+</html>
