@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "test": "vitest run",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy && wrangler pages deploy dist --project-name concept-radio --branch main"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
