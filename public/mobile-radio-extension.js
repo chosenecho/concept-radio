@@ -55,7 +55,7 @@ let category=0, moreFav=false
 function allowed(i){return !category||category===library[i].group}
 function filters(){return '<div class=filters>'+['全部','科技','自然','社会','人文'].map((x,i)=>'<button aria-pressed="'+(i===category)+'" onclick="category='+i+';draw(0)">'+x+'</button>').join('')+'</div>'}
 function poster(i){
- const color=['#214e41','#a45639','#344c74','#6a5783','#346367','#896239'][(i+Math.floor(i/6))%6]
+ const color=['#214e41','#a45639','#344c74','#6a5783','#346367','#896239','#315b62','#73513b','#3d5279','#52643a','#7a465c','#3e6b5c','#66513e','#4b4d78','#7a5d3b','#3d665f','#59466f','#6a593f','#3d5c78','#6b4b59'][i%20]
  const lines=repeat(22,k=>{
  const a=k*3+i*4
  return ['<ellipse cx="90" cy="55" rx="59" ry="23" transform="rotate('+a+' 90 55)"/>','<path d="M-5 '+(30+k*3)+' Q50 '+(155-k*7)+' 90 55 T190 '+(70-k*3)+'"/>','<rect x="40" y="5" width="100" height="100" transform="rotate('+a+' 90 55)"/>','<ellipse cx="'+(36+k*5)+'" cy="55" rx="27" ry="'+(25+18*Math.sin(k/5+i))+'" transform="rotate(-18 90 55)"/>','<circle cx="'+(70+k)+'" cy="60" r="'+(8+k*3)+'"/>'][i%5]})
