@@ -16,7 +16,7 @@ function createFromSheet(i,j){let name=prompt('给歌单取个名字');if(name&&
 
 let mode='列表循环', positions={}, searchText='';
 try { let s=JSON.parse(localStorage.getItem('concept-radio-v1')||'{}'); custom=s.custom||[];saved=new Set(s.saved||[]);positions=s.positions||{}; } catch(e) {}
-function persist(){try{localStorage.setItem('concept-radio-v1',JSON.stringify({custom,saved:[...saved],recent,positions,q,n,pos,speed,playIds,mode}))}catch(e){}}
+function persist(){try{localStorage.setItem('concept-radio-v1',JSON.stringify({catalogVersion:2,voice,custom,saved:[...saved],recent,positions,q,n,pos,speed,playIds,mode}))}catch(e){}}
 function restoreDemo(){try{let s=JSON.parse(localStorage.getItem('concept-radio-v1')||'{}');recent=s.recent||[];q=s.q??0;n=s.n??0;pos=s.pos??0;speed=s.speed??1;playIds=s.playIds||null;mode=s.mode||'列表循环'}catch(e){}}
 function openSheet(html){if(sheet.open)sheet.close();sheet.innerHTML='<header><h2>'+html.title+'</h2>'+btn('关闭','close','sheet.close()')+'</header>'+html.body;sheet.showModal()}
 function moveId(arr,index,delta){let target=index+delta;if(target<0||target>=arr.length)return;[arr[index],arr[target]]=[arr[target],arr[index]]}
@@ -115,3 +115,33 @@ audio.onended=()=>{
 };
 setInterval(()=>{if(on)persist()},3000);
 window.addEventListener('pagehide',()=>{if(library)persist()});
+
+// Keep the existing UI and migrate positional IDs by topic/name before loading the new catalog.
+let voice='lingxiaorou';
+function migrateLibrary(data,legacy){
+ const raw=localStorage.getItem('concept-radio-v1');
+ if(!raw)return;
+ try{
+  const s=JSON.parse(raw);voice=s.voice==='lingkai'?'lingkai':'lingxiaorou';
+  if(s.catalogVersion===2)return;
+  localStorage.setItem('concept-radio-v1-backup',raw);
+  const topic=i=>data.findIndex(x=>x.id===legacy[i]?.id);
+  const map=id=>{const [i,j]=String(id).split(',').map(Number),a=topic(i);const b=data[a]?.entries.findIndex(e=>e.term===legacy[i]?.terms[j]);return a>=0&&b>=0?a+','+b:null};
+  const ids=xs=>(xs||[]).map(map).filter(Boolean);
+  s.custom=(s.custom||[]).map(x=>({...x,ids:ids(x.ids)}));
+  s.saved=(s.saved||[]).map(topic).filter(i=>i>=0);
+  s.recent=ids(s.recent);s.playIds=s.playIds?ids(s.playIds):null;
+  s.positions=Object.fromEntries(Object.entries(s.positions||{}).flatMap(([id,pos])=>{const k=map(id);return k?[[k,pos]]:[]}));
+  const current=map((s.q||0)+','+(s.n||0));[s.q,s.n]=current?current.split(',').map(Number):[0,0];if(!current)s.pos=0;
+  s.catalogVersion=2;custom=s.custom;saved=new Set(s.saved);positions=s.positions;
+  localStorage.setItem('concept-radio-v1',JSON.stringify(s));
+ }catch(error){console.warn('Library migration failed',error)}
+}
+function applyVoice(){for(const topic of library)for(const e of topic.entries)Object.assign(e,e.voices.find(v=>v.voice===voice)||e.voices[0])}
+function playerMenu(){openSheet({title:'播放设置',body:'<button class="track" onclick="voiceMenu()">人声 <small>'+(voice==='lingkai'?'男声':'女声')+'</small></button><button class="track" onclick="modeMenu()">播放顺序 <small>'+mode+'</small></button>'})}
+function voiceMenu(){openSheet({title:'选择人声',body:[['lingxiaorou','女声'],['lingkai','男声']].map(([id,name])=>'<button class="track" onclick="setVoice(&quot;'+id+'&quot;)">'+name+(voice===id?' ✓':'')+'</button>').join('')})}
+function setVoice(value){
+ const ratio=pos/duration(q,n),playing=on;
+ voice=value;applyVoice();pos=positions[key()]=Math.min(duration(q,n)-.1,ratio*duration(q,n));
+ sheet.close();loadTrack();audio.currentTime=pos;if(playing)audio.play().catch(playFailed);draw();
+}

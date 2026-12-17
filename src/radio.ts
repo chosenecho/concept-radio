@@ -1,26 +1,24 @@
-import { disciplines, getTermsByDiscipline } from './data';
-import { AUDIO_SENTENCE_TIMINGS, AUDIO_STAGE_STARTS } from './data/audioTimings';
-import { splitSentences } from './hooks/useConceptPlayer';
-import audioManifest from './radio-audio.json';
-const audioFiles = new Set(audioManifest);
-
-const groups = {'工程与硬件':1,'数理与自然':2,'商业与法政':3,'人文与认知':4};
-const topics = disciplines.map(({id,name,category}) => ({
-  id,name,group:groups[category],
-  entries:getTermsByDiscipline(id).filter(t=>AUDIO_SENTENCE_TIMINGS[t.id] && AUDIO_STAGE_STARTS[t.id] && audioFiles.has(t.audioUrl)).map(t=>{
-    const spans = AUDIO_SENTENCE_TIMINGS[t.id];
-    const lines: {text:string;start:number;end:number}[] = [];
-    t.stages.forEach((stage,i)=>{
-      const sentences = splitSentences(stage.spoken);
-      if (sentences.length !== spans[i].length) {
-        lines.push({text:stage.spoken,start:AUDIO_STAGE_STARTS[t.id][i],end:AUDIO_STAGE_STARTS[t.id][i+1]??spans[i].at(-1)![1]});
-        return;
-      }
-      sentences.forEach((text,j)=>lines.push({text,start:spans[i][j][0],end:spans[i][j][1]}));
+import catalog from './radio-catalog.json';
+import recordings from './radio-recordings.json';
+import legacy from './radio-legacy.json';
+const groups: Record<string,number>={'工程与硬件':1,'数理与自然':2,'商业与法政':3,'人文与认知':4};
+const recordingMap=recordings as Record<string,{voice:string;audioUrl:string;ends:number[][];lengths:number[]}[]>;
+const topics=catalog.disciplines.map(topic=>({
+ id:topic.id,name:topic.name,group:groups[topic.category],
+ entries:catalog.allTerms.filter(t=>t.discipline===topic.id).map(t=>{
+  const voices=recordingMap[t.id].map(track=>{
+   let cursor=0,last=0;
+   const lines=t.stages.flatMap((stage,i)=>{
+    const chars=Array.from(stage.spoken);
+    return track.ends[i].map(end=>{
+     const text=chars.splice(0,track.lengths[cursor++]).join('');
+     const line={text,start:last,end};last=end;return line;
     });
-    return {id:t.id,term:t.term,url:t.audioUrl,lines,duration:spans.flat().at(-1)![1]};
-  })
-})).filter(topic=>topic.entries.length);
-
-declare function initRadio(data:typeof topics): void;
-initRadio(topics);
+   });
+   return {voice:track.voice,url:'https://audio.radio.chosenecho.dpdns.org'+track.audioUrl,lines,duration:last};
+  });
+  return {id:t.id,term:t.term,...voices[0],voices};
+ })
+})).filter(t=>t.entries.length);
+declare function initRadio(data:typeof topics,legacyData:typeof legacy):void;
+initRadio(topics,legacy);
