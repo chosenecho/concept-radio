@@ -13,11 +13,11 @@ function addToList(i=q,j=n){let id=i+','+j;sheet.innerHTML='<header><h2>加入�
 function addItem(k,i,j){let id=i+','+j;if(!custom[k].ids.includes(id))custom[k].ids.push(id);sheet.close();draw()}
 function createFromSheet(i,j){let name=prompt('给歌单取个名字');if(name&&name.trim()){custom.push({name:name.trim().slice(0,30),ids:[i+','+j]});sheet.close();draw()}}
 
-// Demo-only state. No application data or audio services are modified.
+
 let mode='列表循环', positions={}, searchText='';
-try { let s=JSON.parse(localStorage.getItem('concept-demo-v2')||'{}'); custom=s.custom||[];saved=new Set(s.saved||[]);positions=s.positions||{}; } catch(e) {}
-function persist(){try{localStorage.setItem('concept-demo-v2',JSON.stringify({custom,saved:[...saved],recent,positions,q,n,pos,speed,playIds,mode}))}catch(e){}}
-function restoreDemo(){try{let s=JSON.parse(localStorage.getItem('concept-demo-v2')||'{}');recent=s.recent||[];q=s.q??0;n=s.n??0;pos=s.pos??0;speed=s.speed??1;playIds=s.playIds||null;mode=s.mode||'列表循环'}catch(e){}}
+try { let s=JSON.parse(localStorage.getItem('concept-radio-v1')||'{}'); custom=s.custom||[];saved=new Set(s.saved||[]);positions=s.positions||{}; } catch(e) {}
+function persist(){try{localStorage.setItem('concept-radio-v1',JSON.stringify({custom,saved:[...saved],recent,positions,q,n,pos,speed,playIds,mode}))}catch(e){}}
+function restoreDemo(){try{let s=JSON.parse(localStorage.getItem('concept-radio-v1')||'{}');recent=s.recent||[];q=s.q??0;n=s.n??0;pos=s.pos??0;speed=s.speed??1;playIds=s.playIds||null;mode=s.mode||'列表循环'}catch(e){}}
 function openSheet(html){if(sheet.open)sheet.close();sheet.innerHTML='<header><h2>'+html.title+'</h2>'+btn('关闭','close','sheet.close()')+'</header>'+html.body;sheet.showModal()}
 function moveId(arr,index,delta){let target=index+delta;if(target<0||target>=arr.length)return;[arr[index],arr[target]]=[arr[target],arr[index]]}
 function options(i,j,index){let id=i+','+j;let own=album===-2;openSheet({title:tracks[i][j],body:'<button class="track" onclick="addToList('+i+','+j+')">加入我的歌单</button><button class="track" onclick="enqueue('+i+','+j+',true)">下一条播放</button><button class="track" onclick="enqueue('+i+','+j+',false)">添加到队列末尾</button>'+(own?'<button class="track" onclick="listMove('+index+',-1)">在歌单中上移</button><button class="track" onclick="listMove('+index+',1)">在歌单中下移</button><button class="track" onclick="removeFromList('+index+')">从歌单移除</button>':'')})}
@@ -39,15 +39,10 @@ function addToList(i=q,j=n){let id=i+','+j;openSheet({title:'加入歌单',body:
 function searchUpdate(){searchText=document.querySelector('#search').value;document.querySelector('#results').innerHTML=filtered()}
 function clearSearch(){searchText='';document.querySelector('#search').value='';document.querySelector('#results').innerHTML=filtered()}
 function detail(){let ids=listIds(),name=album===-2?custom[selected].name:album===-3?'最近收听':lists[album];return '<header>'+btn('返回','back','album=-1;draw(0)')+'<b>'+(album>=0?'主题':album===-2?'歌单':'最近收听')+'</b>'+(album>=0?'<button aria-label="'+(saved.has(album)?'取消收藏主题':'收藏主题')+'" onclick="saveList('+album+')">'+icon('heart',saved.has(album))+'</button>':album===-2?'<button aria-label="管理歌单" onclick="playlistMenu()">⋯</button>':'<span></span>')+'</header><div class="row hero">'+art((album>=0?album:0)%6)+'<div><h2>'+escapeHtml(name)+'</h2><small>'+ids.length+' 个概念</small></div></div>'+(ids.length?'<button onclick="playList()"><span class="round">'+icon('play')+'</span><b>播放全部</b></button>'+rows(ids):'<p class="empty">这里还没有概念，到首页选择并加入歌单吧</p>')}
-function subtitleParts(){let text=subtitles[q]?.[n]?.text||'';return text.match(/[^。！？]+[。！？]?/g)||['暂无字幕']}
-function subtitleIndex(){return Math.min(subtitleParts().length-1,Math.floor(pos/duration(q,n)*subtitleParts().length))}
-function updateSubtitle(){let line=document.querySelector('#subtitle-line');if(line)line.textContent=subtitleParts()[subtitleIndex()]}
-function openSubtitles(){let parts=subtitleParts(),current=subtitleIndex();openSheet({title:'完整字幕 · '+tracks[q][n],body:'<div class="subtitle-body"><small>演示字幕随模拟进度估算，仅供查看布局</small>'+parts.map((x,i)=>'<p class="'+(i===current?'subtitle-current':'')+'">'+escapeHtml(x)+'</p>').join('')+'</div>'});sheet.querySelector('.subtitle-current')?.scrollIntoView({block:'center'})}
+function subtitleParts(){return library[q].entries[n].lines.map(x=>x.text)}
+function subtitleIndex(){return Math.max(0,library[q].entries[n].lines.findLastIndex(x=>x.start<=pos && pos<x.end))}
 let playerPanel=0, subtitleFollow=true;
-function playerCenter(){let parts=subtitleParts(),current=subtitleIndex();return '<div class="player-center">'+(playerPanel===0?stage+'<button class="subtitle-preview" onclick="setPanel(1)"><span id="subtitle-line">'+escapeHtml(parts[current])+'</span><small>左滑查看完整字幕</small></button>':'<div class="full-subtitles" onscroll="subtitleFollow=false">'+parts.map((x,i)=>'<button class="'+(i===current?'current':'')+'" data-subtitle="'+i+'" onclick="seekSubtitle('+i+')">'+escapeHtml(x)+'</button>').join('')+'</div><button class="return-current" onclick="followSubtitle()">回到当前</button>')+'<div class="panel-dots"><button aria-label="概念画面" class="'+(playerPanel===0?'active':'')+'" onclick="setPanel(0)"></button><button aria-label="完整字幕" class="'+(playerPanel===1?'active':'')+'" onclick="setPanel(1)"></button></div></div>'}
-function setPanel(p){if(playerPanel===p)return;playerPanel=p;subtitleFollow=true;draw();if(p===1)followSubtitle()}
-function followSubtitle(){let box=document.querySelector('.full-subtitles'),el=box?.querySelector('.current');if(box&&el){box.scrollTop=el.offsetTop-box.offsetTop-box.clientHeight/2+el.clientHeight/2;setTimeout(()=>subtitleFollow=true,50)}}
-function seekSubtitle(i){pos=duration(q,n)*i/subtitleParts().length;positions[key()]=pos;subtitleFollow=true;persist();sync();followSubtitle()}
+function seekSubtitle(i){seek(library[q].entries[n].lines[i].start);followSubtitle()}
 function updateSubtitle(){let index=subtitleIndex(),line=document.querySelector('#subtitle-line');if(line)line.textContent=subtitleParts()[index];let box=document.querySelector('.full-subtitles');if(box){let old=box.querySelector('.current'),next=box.querySelector('[data-subtitle="'+index+'"]');if(old!==next){old?.classList.remove('current');next?.classList.add('current');if(subtitleFollow)followSubtitle()}}}
 
 function playerCenter(){let parts=subtitleParts(),current=subtitleIndex();return '<div class="player-center"><div class="panel-track" style="transform:translateX(-'+playerPanel*50+'%)"><div class="visual-panel">'+stage+'<div class="concept-info"><div><h1>'+escapeHtml(tracks[q][n])+'</h1><small>'+escapeHtml(lists[q])+'</small></div><button aria-label="加入歌单" onclick="addToList()">＋</button></div><button class="subtitle-preview" onclick="setPanel(1)"><span id="subtitle-line">'+escapeHtml(parts[current])+'</span><small>左滑查看完整字幕</small></button></div><div class="reading-panel"><div class="reading-heading"><h1>'+escapeHtml(tracks[q][n])+'</h1><small>'+escapeHtml(lists[q])+'</small></div><div class="subtitle-window"><div class="full-subtitles" onscroll="subtitleScrolled()">'+parts.map((x,i)=>'<button class="'+(i===current?'current':'')+'" data-subtitle="'+i+'" onclick="seekSubtitle('+i+')">'+escapeHtml(x)+'</button>').join('')+'</div></div><button class="return-current" onclick="followSubtitle()">回到当前</button></div></div></div>'}
@@ -57,7 +52,7 @@ function subtitleScrolled(){if(!programmaticScroll){subtitleFollow=false;documen
 function setPanel(p){if(playerPanel===p)return;playerPanel=p;let track=document.querySelector('.panel-track');if(!track)return;track.style.transform='translateX(-'+p*50+'%)';document.querySelectorAll('.panel-dots button').forEach((b,i)=>{b.classList.toggle('active',i===p);b.setAttribute('aria-pressed',String(i===p))});if(p===1){subtitleFollow=true;followSubtitle()}}
 function followSubtitle(){let box=document.querySelector('.full-subtitles'),el=box?.querySelector('.current');if(box&&el){programmaticScroll=true;box.scrollTo({top:el.offsetTop-box.offsetTop-box.clientHeight/2+el.clientHeight/2,behavior:'smooth'});subtitleFollow=true;document.querySelector('.return-current')?.classList.remove('visible');setTimeout(()=>programmaticScroll=false,500)}}
 let category=0, moreFav=false
-function allowed(i){return !category||category===[1,1,1,1,1,1,2,2,2,2,2,2,2,3,3,3,4,4,4,4][i]}
+function allowed(i){return !category||category===library[i].group}
 function filters(){return '<div class=filters>'+['全部','科技','自然','社会','人文'].map((x,i)=>'<button aria-pressed="'+(i===category)+'" onclick="category='+i+';draw(0)">'+x+'</button>').join('')+'</div>'}
 function poster(i){
  const color=['#214e41','#a45639','#344c74','#6a5783','#346367','#896239'][(i+Math.floor(i/6))%6]
@@ -73,3 +68,50 @@ function tile(i){
 function home(){return '<div class=library><header><h1>概念电台</h1><strong>Concept Radio</strong></header><div class="search-wrap"><input id="search" placeholder="搜索主题或概念" value="'+escapeHtml(searchText).replaceAll('"','&quot;')+'" oninput="searchUpdate()"><button aria-label="清空搜索" onclick="clearSearch()">×</button></div><div id="results"></div></div>'}
 function filtered(){let v=searchText.trim().toLowerCase();let topics=lists.map((name,i)=>({name,i})).filter(x=>allowed(x.i)&&(!v||x.name.toLowerCase().includes(v)));let ids=v?lists.flatMap((_,i)=>items(i)).filter(id=>{let [i,j]=id.split(',');return allowed(+i)&&tracks[i][j].toLowerCase().includes(v)}):[];return filters()+'<div class=tiles>'+topics.map(x=>tile(x.i)).join('')+'</div>'+(v?'<header><h2>概念</h2><small>'+ids.length+' 个</small></header>'+ids.map(id=>{let [i,j]=id.split(',').map(Number);return '<div class="row"><button class="grow" onclick="playFrom('+id+')">'+art(i)+'<span>'+tracks[i][j]+'<small>'+lists[i]+'</small></span></button><button aria-label="更多操作 '+tracks[i][j]+'" onclick="options('+id+',-1)">⋯</button></div>'}).join(''):'')+(!topics.length&&!ids.length?'<p class="empty">没有找到相关内容</p>':'')}
 function mine(){const [ri,rj]=recent[0]?recent[0].split(',').map(Number):[q,n];return '<div class=library><header><h1>我的</h1><button onclick="showCollection(&quot;recent&quot;)">最近收听 ›</button></header>'+(recent.length?'<button class=resume onclick="start('+ri+','+rj+')">'+poster(ri)+'<span><small>继续收听</small><b>'+tracks[ri][rj]+'</b><small>'+lists[ri]+'</small></span>'+icon('play')+'</button>':'')+'<header><h2>收藏的主题</h2>'+(saved.size>2?'<button onclick="moreFav=!moreFav;draw()">'+(moreFav?'收起':'全部 '+saved.size+' ›')+'</button>':'')+'</header>'+(saved.size?'<div class=tiles>'+[...saved].reverse().slice(0,moreFav?saved.size:2).map(tile).join('')+'</div>':'<button class=blank onclick="category=0;searchText=&quot;&quot;;switchTab(&quot;home&quot;)">'+icon('heart')+'去首页收藏感兴趣的主题 ›</button>')+'<header><h2>我的歌单</h2><button class="create-list" onclick="createList()">＋ 新建</button></header>'+(custom.length?custom.map((x,i)=>'<button class="track own-list" onclick="selected='+i+';album=-2;draw(0)"><span class="playlist-icon">♫</span><span>'+escapeHtml(x.name)+'<small>'+x.ids.length+' 个概念</small></span><span class="chevron">›</span></button>').join(''):'<p class="empty">创建歌单，把想听的概念放在一起。</p>')+'</div>'}
+const audio=document.querySelector('audio');
+function loadTrack(){
+  const entry=library[q].entries[n];
+  if(audio.getAttribute('src')!==entry.url || audio.error){
+    audio.src=entry.url;
+    audio.currentTime=pos;
+  }
+  audio.playbackRate=speed;
+}
+function playAudio(){
+  loadTrack();
+  on=true;
+  audio.play().catch(error=>{if(error.name!=='AbortError')playFailed()});
+}
+function playFailed(){
+  if(!on)return;
+  on=false;draw();
+  openSheet({title:'音频加载失败',body:'<button onclick="sheet.close();togglePlayback()">重新播放</button>'});
+}
+function togglePlayback(){
+  if(!on)return start(q,n,false);
+  audio.pause();on=false;draw();
+}
+function seek(seconds){
+  loadTrack();audio.currentTime=seconds;
+  pos=positions[key()]=seconds;sync();persist();
+}
+audio.onerror=playFailed;
+audio.onloadedmetadata=()=>{
+  if(Number.isFinite(audio.duration))library[q].entries[n].duration=audio.duration;
+  sync();
+};
+audio.ontimeupdate=()=>{
+  if(audio.readyState && !audio.seeking){pos=positions[key()]=audio.currentTime;sync()}
+};
+audio.onpause=()=>{if(on&&audio.paused&&!audio.ended&&!audio.error){on=false;draw()}};
+audio.onplay=()=>{if(!on&&!audio.paused){on=true;draw()}};
+audio.onended=()=>{
+  pos=positions[key()]=0;
+  audio.currentTime=0;
+  const ids=playIds||items(q);
+  if(mode==='单个循环')playAudio();
+  else if(mode==='顺序播放'&&ids.at(-1)===key()){on=false;draw()}
+  else step(1);
+};
+setInterval(()=>{if(on)persist()},3000);
+window.addEventListener('pagehide',()=>{if(library)persist()});

@@ -139,7 +139,6 @@ export const DISCIPLINE_HORIZON_MAP: Readonly<Record<DisciplineId, HorizonThemeI
   biology: 'emerald-nocturne',
   medicine: 'emerald-nocturne',
   vibecoding: 'emerald-nocturne',
-  backend: 'emerald-nocturne',
   // 极光青岩 — 电力、前端与安全精密工程
   electrical: 'aurora-slate',
   frontend: 'aurora-slate',
@@ -147,7 +146,6 @@ export const DISCIPLINE_HORIZON_MAP: Readonly<Record<DisciplineId, HorizonThemeI
   // 冰川鸢尾 — 哲学与现代物理的深邃思辨
   philosophy: 'glacier-violet',
   physics: 'glacier-violet',
-  algorithms: 'glacier-violet',
   // 曜金破晓 — 经济与商业的周期与价值
   economics: 'keynote-solar',
   business: 'keynote-solar',
@@ -162,10 +160,8 @@ export const DISCIPLINE_HORIZON_MAP: Readonly<Record<DisciplineId, HorizonThemeI
   chemistry: 'kyoto-dusk',
   // 幻铜暖沙 — 机械结构的工业金属与热力
   mechanics: 'copper-mirage',
-  swe: 'copper-mirage',
   // 液态钛雾 — 计算机与数学的极简理性
   computing: 'titanium-mist',
-  'cs-systems': 'titanium-mist',
   math: 'titanium-mist',
 };
 
