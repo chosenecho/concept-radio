@@ -1,0 +1,39 @@
+/* Shared surfaces across browsing, library, playback and sheets. */
+:root{color-scheme:light;--page:#fff;--surface:#f6f7f5;--raised:#fff;--ink:#242c27;--muted:#68746c;--faint:#818b84;--line:#e3e8e3;--accent:#356b4d;--on-accent:#fff;--soft:#eef4ef;--track:#dde4de;--shadow:#26392b0a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#151917;--surface:#1e2420;--raised:#242c26;--ink:#e8ede7;--muted:#abb7ac;--faint:#8f9e92;--line:#354038;--accent:#a6cdb0;--on-accent:#16261b;--soft:#28392d;--track:#3d4b40;--shadow:#0002}}
+html body{background:var(--surface);color:var(--ink);color-scheme:inherit}
+body main,body main:not(:has(.player)),body main>section,body main:not(:has(.player))>section,body section:has(>.library),body main>.player{background:var(--page);color:var(--ink)}
+body .library h1,body .library h2,body .library .topicLink b,body .library strong{color:var(--ink)}
+body small,body section:not(.player) small,body .player small,body .library header small,body .library .topicLink small,body .eyebrow,body .intro{color:var(--muted)!important}
+body .library header button,body .filters button,body .player-top button,body .player nav button:not(.go),body .concept-info button{color:var(--muted)}
+body .filters [aria-pressed=true],body .bottomnav button.active,body .create-list{color:var(--accent)}
+body .filters [aria-pressed=true]:after,body footer i{background:var(--accent)}
+body .library .search-wrap{background:var(--surface);border-color:var(--line);color:var(--muted);box-shadow:none}
+body .library #search{background:transparent;color:var(--ink)}
+body .library #search::placeholder{color:var(--faint)}
+body .resume,body .blank,body .mix,body .own-list,body .play-all,body section:not(.player) .hero,body section:not(.player) .empty,body #results>.row{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+body section:not(.player) .trackrow,body .own-list{border-color:var(--line)}
+body section:not(.player) .trackrow .track,body #results>.row .grow{color:var(--ink)}
+body #results>.row button:not(.grow),body .blank,body section:has(>.library) .empty{color:var(--muted)}
+body .play-all .round,body section:not(.player) .round,body .player nav .go,body .resume>svg:last-child{background:var(--accent);color:var(--on-accent)}
+body .player nav .go{box-shadow:0 6px 18px var(--shadow)}
+body .mix svg,body .playlist-icon,body .quick-icon{background:var(--soft);color:var(--accent)}
+body footer,body .bottomnav{background:var(--page);color:var(--ink);border-color:var(--line);box-shadow:0 -4px 18px var(--shadow)}
+body .bottomnav button{color:var(--faint)}
+body .player-top .panel-dots button:after{background:var(--track)}
+body .player-top .panel-dots button.active:after{background:var(--accent)}
+body .subtitle-preview{color:var(--muted)}
+body .full-subtitles button{color:var(--faint)}
+body .full-subtitles button.current{color:var(--ink)}
+body .return-current{background:var(--soft);color:var(--accent);border-color:var(--line)}
+body .player input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--progress,0%),var(--track) var(--progress,0%),var(--track) 100%)}
+body .player input[type=range]::-webkit-slider-thumb{background:var(--accent)}
+body .player input[type=range]::-moz-range-track{background:var(--track)}
+body .player input[type=range]::-moz-range-progress,body .player input[type=range]::-moz-range-thumb{background:var(--accent)}
+body .player button:focus-visible,body .player input:focus-visible{outline-color:var(--accent)}
+body .scene-frame button{background:var(--accent);color:var(--on-accent)}
+body dialog{background:var(--page);color:var(--ink);border-color:var(--line)}
+body dialog small,body dialog .playlist-create label,body dialog .playlist-create small{color:var(--muted)}
+body dialog .playlist-create input{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body dialog .playlist-create .create-confirm{background:var(--accent);color:var(--on-accent)}
+body dialog input:focus{outline-color:var(--accent)}
