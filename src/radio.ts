@@ -1,6 +1,7 @@
 import catalog from './radio-catalog.json';
 import recordings from './radio-recordings.json';
 import legacy from './radio-legacy.json';
+import { mountScene } from './radio-scene';
 const groups: Record<string,number>={'工程与硬件':1,'数理与自然':2,'商业与法政':3,'人文与认知':4};
 const recordingMap=recordings as Record<string,{voice:string;audioUrl:string;ends:number[][];lengths:number[]}[]>;
 const topics=catalog.disciplines.map(topic=>({
@@ -22,3 +23,4 @@ const topics=catalog.disciplines.map(topic=>({
 })).filter(t=>t.entries.length);
 declare function initRadio(data:typeof topics,legacyData:typeof legacy):void;
 initRadio(topics,legacy);
+(window as any).mountRadioScene=mountScene;
