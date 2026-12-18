@@ -114,12 +114,12 @@ setInterval(()=>{if(on)persist()},3000);
 window.addEventListener('pagehide',()=>{if(library)persist()});
 
 // Keep the existing UI and migrate positional IDs by topic/name before loading the new catalog.
-let voice='lingxiaorou';
+let voice='Serena';
 function migrateLibrary(data,legacy){
  const raw=localStorage.getItem('concept-radio-v1');
  if(!raw)return;
  try{
-  const s=JSON.parse(raw);voice=s.voice==='lingkai'?'lingkai':'lingxiaorou';
+  const s=JSON.parse(raw);voice=['Ryan','lingkai'].includes(s.voice)?'Ryan':'Serena';
   if(s.catalogVersion===2)return;
   localStorage.setItem('concept-radio-v1-backup',raw);
   const topic=i=>data.findIndex(x=>x.id===legacy[i]?.id);
@@ -135,8 +135,8 @@ function migrateLibrary(data,legacy){
  }catch(error){console.warn('Library migration failed',error)}
 }
 function applyVoice(){for(const topic of library)for(const e of topic.entries)Object.assign(e,e.voices.find(v=>v.voice===voice)||e.voices[0])}
-function playerMenu(){openSheet({title:'播放设置',body:'<button class="track" onclick="voiceMenu()">人声 <small>'+(voice==='lingkai'?'男声':'女声')+'</small></button><button class="track" onclick="modeMenu()">播放顺序 <small>'+mode+'</small></button>'})}
-function voiceMenu(){openSheet({title:'选择人声',body:[['lingxiaorou','女声'],['lingkai','男声']].map(([id,name])=>'<button class="track" onclick="setVoice(&quot;'+id+'&quot;)">'+name+(voice===id?' ✓':'')+'</button>').join('')})}
+function playerMenu(){openSheet({title:'播放设置',body:'<button class="track" onclick="voiceMenu()">人声 <small>'+(voice==='Ryan'?'男声':'女声')+'</small></button><button class="track" onclick="modeMenu()">播放顺序 <small>'+mode+'</small></button>'})}
+function voiceMenu(){openSheet({title:'选择人声',body:[['Serena','女声'],['Ryan','男声']].map(([id,name])=>'<button class="track" onclick="setVoice(&quot;'+id+'&quot;)">'+name+(voice===id?' ✓':'')+'</button>').join('')})}
 function setVoice(value){
  const ratio=pos/duration(q,n),playing=on;
  voice=value;applyVoice();pos=positions[key()]=Math.min(duration(q,n)-.1,ratio*duration(q,n));
