@@ -2,6 +2,7 @@
   "id": "CR-0029",
   "title": "带传动",
   "review": {
-    "script": "e2976b6014a1d30bd6b8e77c045d1e3433d22483bce2f422dc08df61dda7dc96"
+    "script": "e2976b6014a1d30bd6b8e77c045d1e3433d22483bce2f422dc08df61dda7dc96",
+    "final": "07597438e4c9ce031c4ab05f71780a15298661bf62b4c809259bbdbe3aec24ba"
   }
 }

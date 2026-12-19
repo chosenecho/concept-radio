@@ -2,6 +2,7 @@
   "id": "CR-0006",
   "title": "振幅",
   "review": {
-    "script": "ba1a146cbaca43ef8e94d2e5489cc14d415c2c8a9b90cb30f5e6165d4f66c912"
+    "script": "ba1a146cbaca43ef8e94d2e5489cc14d415c2c8a9b90cb30f5e6165d4f66c912",
+    "final": "e5b1675003aa7cfc0b893b44bcfd3fbc3256e28473900ca417b6aae09db84cbe"
   }
 }

@@ -2,6 +2,7 @@
   "id": "CR-0030",
   "title": "链传动",
   "review": {
-    "script": "49042b8c622c057fc552a5f5b172302401f190bcc2225b4be6171e7cc8991002"
+    "script": "49042b8c622c057fc552a5f5b172302401f190bcc2225b4be6171e7cc8991002",
+    "final": "61cbc4d21c1cc5a4504383adc8dd4eaa3e41382826907dc5b1fabd2497f51ade"
   }
 }

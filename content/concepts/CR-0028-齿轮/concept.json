@@ -2,6 +2,7 @@
   "id": "CR-0028",
   "title": "齿轮",
   "review": {
-    "script": "c7ea2a94ab2111a088ddad105e6742998dc8604e5ad870608f33a33b91eba198"
+    "script": "c7ea2a94ab2111a088ddad105e6742998dc8604e5ad870608f33a33b91eba198",
+    "final": "b30e304d69db2230debcc806a988a63483ec5ae576fc6a60e0bcb666a5dc4f55"
   }
 }

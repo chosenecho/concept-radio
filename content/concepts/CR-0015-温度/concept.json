@@ -2,6 +2,7 @@
   "id": "CR-0015",
   "title": "温度",
   "review": {
-    "script": "9ffde197018d2174dcc3c4ea984f486268bf75f68babd9e0d38234b96d2c9ecf"
+    "script": "9ffde197018d2174dcc3c4ea984f486268bf75f68babd9e0d38234b96d2c9ecf",
+    "final": "e09b1c3dfcb6711399995d3ed075d5bf201488a7b761ad3465d585ef9077161b"
   }
 }

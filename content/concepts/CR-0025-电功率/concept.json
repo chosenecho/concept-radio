@@ -2,6 +2,7 @@
   "id": "CR-0025",
   "title": "电功率",
   "review": {
-    "script": "287c128e438919434a1470b984bc84c734df6928ce991d3aaa3214dbcd186e68"
+    "script": "287c128e438919434a1470b984bc84c734df6928ce991d3aaa3214dbcd186e68",
+    "final": "de70f449b8f7603cb447d0b74d33c46edb0ccb486df6031a6f135054d2b1503b"
   }
 }

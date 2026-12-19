@@ -2,6 +2,7 @@
   "id": "CR-0020",
   "title": "电荷",
   "review": {
-    "script": "4f2a8a44b523969fb60ba707716c7ae39249b3032480b8ed74e129e74174717a"
+    "script": "4f2a8a44b523969fb60ba707716c7ae39249b3032480b8ed74e129e74174717a",
+    "final": "03b36a55df64734bf30fd29487b156ce5a96d30eabbcea811b6c985ba2166488"
   }
 }

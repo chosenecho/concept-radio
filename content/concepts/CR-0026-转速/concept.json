@@ -2,6 +2,7 @@
   "id": "CR-0026",
   "title": "转速",
   "review": {
-    "script": "ac1869d1ca2105075d3c1dcafe639420fc473e9f020b31be2db2237d685f30a8"
+    "script": "ac1869d1ca2105075d3c1dcafe639420fc473e9f020b31be2db2237d685f30a8",
+    "final": "770fcdf0c921a57e7c854b2c9bd97f5973c56efc86aa7b1c20b7a4316d342b8e"
   }
 }

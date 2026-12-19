@@ -2,6 +2,7 @@
   "id": "CR-0010",
   "title": "加速度",
   "review": {
-    "script": "a2bc77b0ce68a84cb3877a93ae103a5666565a4b7bdb4a59c4bd2f322241b3f2"
+    "script": "a2bc77b0ce68a84cb3877a93ae103a5666565a4b7bdb4a59c4bd2f322241b3f2",
+    "final": "455624fe0e9363538e7a0cddfc3c0b9874ebdab5d0c9ed5d1a6ea6fb02e77bbb"
   }
 }

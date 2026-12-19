@@ -2,6 +2,7 @@
   "id": "CR-0021",
   "title": "电流",
   "review": {
-    "script": "536c3a72f24164a7b322cbc35f1a5b6d0e70296d66a081982a3d83079fbd0a4a"
+    "script": "536c3a72f24164a7b322cbc35f1a5b6d0e70296d66a081982a3d83079fbd0a4a",
+    "final": "4284f3aa9861e05ee7f7aabbe26efcd3fb3d2ce91eb89d45364d440b418d8fda"
   }
 }

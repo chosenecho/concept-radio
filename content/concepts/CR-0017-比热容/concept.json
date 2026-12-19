@@ -2,6 +2,7 @@
   "id": "CR-0017",
   "title": "比热容",
   "review": {
-    "script": "de4d4f0dca4342ff1c0e87a906abe8877a466f3a0851b93c919766c78deaf93b"
+    "script": "de4d4f0dca4342ff1c0e87a906abe8877a466f3a0851b93c919766c78deaf93b",
+    "final": "859826c3aefcb6d0a740ea0fe04258bbf9183d593ede9ff3f632c21e35ccdb4c"
   }
 }
