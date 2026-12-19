@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# 概念电台
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+概念电台面向通勤、散步和做家务时想听懂一个现象的人。打开主题或搜索概念即可收听，也可以查看同步图解与逐句字幕。
 
-Currently, two official plugins are available:
+开发前先读 [PDR](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。本地 main 已合并远程 430e4da，当前整理尚未发布。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 开始开发
 
-## React Compiler
+在仓库根目录用 PowerShell 运行。已验证 Node.js 24 和 npm 11。首次检出包含约数百 MB 的录音，正常构建不需要 TTS 模型或云端凭据。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+~~~powershell
+npm.cmd ci
+npm.cmd run dev
+~~~
 
-## Expanding the Oxlint configuration
+打开终端给出的地址，首页应列出 20 个主题。选择主题，点击全部播放，确认能听到声音并看到图解。正式入口为 [index.html](index.html) 和 [src/radio.ts](src/radio.ts)。修改播放器前先看 [交互脚本](public/mobile-radio-extension.js) 和 [渲染脚本](public/radio-app.js)。
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+~~~powershell
+npm.cmd test
+npm.cmd run build
+npm.cmd run lint
+~~~
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+构建输出在 dist/。在本机预览可运行以下命令，再打开 [本地首页](http://127.0.0.1:4173/)。
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+~~~powershell
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+~~~
+
+发布涉及独立的音频源、Worker 和 Pages。当前本地 deploy 脚本不能复现线上发布流程，详见 PDR 的发布章节。

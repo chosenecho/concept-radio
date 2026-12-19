@@ -99,7 +99,7 @@ CORE = """
 tsconfig.app.json tsconfig.node.json vite.config.ts
 public/_headers public/favicon.svg public/icons.svg
 public/listen.svg public/manifest.json public/audio/manifest.json public/audio/manifest-v2.json
-docs/editorial/daily-listening.md docs/pilot/README.md
+PDR.md
 tools/catalog/export-catalog.mjs tools/catalog/catalog.mjs tools/chapters/build.mjs
 tests/integration/listen.mjs tools/archive/archive.py tools/archive/inputs.py
 tools/android-catalog/reference.mjs tools/short-series/build.mjs tools/short-series/check.mjs
@@ -115,7 +115,6 @@ content/daily/review.md content/daily/listening.json
 """.split()
 FOLDERS = {
     'src': {'.tsx', '.ts', '.css', '.mjs'}, 'android/pilot': {'.java', '.ps1', '.xml'},
-    'docs/pilot/p0': {'.md'},
     **{d: {'.py', '.mjs', '.js', '.ps1', '.ts', '.html', '.java', '.xml'}
        for d in ['tools/daily',
                  'tools/recovery',

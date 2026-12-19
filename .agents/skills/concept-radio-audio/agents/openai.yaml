@@ -1,0 +1,4 @@
+interface:
+  display_name: "概念电台 · 录音与校听"
+  short_description: "从审定口播稿制作录音、逐句时间轴和试听成片，由独立校听员复验"
+  default_prompt: "用 $concept-radio-audio 为审定稿制作录音与逐句时间轴，完成独立校听。"

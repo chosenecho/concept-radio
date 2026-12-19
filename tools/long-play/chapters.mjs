@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Compare the displayed heading with the independent inventory of legacy recordings.
-const inventory = readFileSync(new URL('../../docs/audit/listening-inventory.csv', import.meta.url), 'utf8');
+if (!process.env.M1B_INVENTORY) throw Error('Set M1B_INVENTORY to the legacy listening-inventory.csv for this pilot');
+const inventory = readFileSync(process.env.M1B_INVENTORY, 'utf8');
 const titles = new Map(Array.from(inventory.matchAll(/^"([^"]+)","[^"]*","((?:[^"]|"")*)",/gm),
   m => [m[1], m[2].replaceAll('""', '"')]));
 

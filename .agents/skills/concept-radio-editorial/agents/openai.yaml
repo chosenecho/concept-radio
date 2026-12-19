@@ -1,0 +1,4 @@
+interface:
+  display_name: "概念电台 · 写作与审稿"
+  short_description: "由写作员与独立审核员直接交稿、退修和复审，交付通过的知识文章或口播稿"
+  default_prompt: "用 $concept-radio-editorial 为概念电台撰写一篇知识稿，交给独立审核员复核，修改至通过或明确报告阻塞。"
