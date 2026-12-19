@@ -1,12 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { terms } from '../src/app/catalog';
 import catalog from '../content/catalog.json';
-import recordings from '../content/qwen.json';
+import { recordings } from '../src/app/catalog';
 describe('published radio catalog', () => {
-  it('includes 20 topics and every one of 224 concepts with two recordings', () => {
-    expect(catalog.disciplines).toHaveLength(20);
-    expect(terms).toHaveLength(224);
-    expect(new Set(terms.map((t) => t.id)).size).toBe(224);
+  it('matches the catalog and provides both voices for every concept', () => {
+    expect(Object.keys(recordings).sort()).toEqual(
+      terms.map((t) => t.id).sort(),
+    );
+    expect(terms).toHaveLength(catalog.totalEpisodes);
+    expect(new Set(terms.map((t) => t.id)).size).toBe(catalog.totalEpisodes);
     for (const t of terms) {
       const pair = recordings[t.id as keyof typeof recordings];
       expect(pair).toHaveLength(2);

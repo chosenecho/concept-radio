@@ -24,6 +24,8 @@ BASE = args.batch.resolve()
 terms = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf8"))[
     "episodes"
 ]
+if not terms:
+    sys.exit("Empty catalog. Add approved scripts and sentence boundaries first.")
 catalog = ROOT / "content/qwen.json"
 current = json.loads(catalog.read_text(encoding="utf8"))
 plan = {

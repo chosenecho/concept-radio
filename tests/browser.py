@@ -1,5 +1,6 @@
 """Run after npm run build. Requires Python Playwright and Chromium."""
 
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -29,6 +30,13 @@ def exercise(browser, url, width):
     )
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
+    if not catalog["episodes"]:
+        page.get_by_text("暂无节目", exact=True).wait_for()
+        assert not page.locator("footer,canvas,audio[src],.topicLink").count()
+        assert not errors, errors
+        page.close()
+        print("PASS empty catalog", width)
+        return
 
     def click(name):
         page.get_by_label(name, exact=True).first.click()
@@ -43,11 +51,13 @@ def exercise(browser, url, width):
         )
 
     page.locator(".topicLink").first.wait_for()
-    assert page.locator(".topicLink").count() == 20
+    assert page.locator(".topicLink").count() == len(
+        {e["discipline"] for e in catalog["episodes"]}
+    )
     for theme in ["dark", "light"]:
         page.emulate_media(color_scheme=theme)
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
-    page.locator("#search").fill("回归均值")
+    page.locator("#search").fill(catalog["episodes"][0]["title"])
     assert page.locator("#results .row").count() >= 1
     click("清空搜索")
     page.locator(".heart").first.click()
@@ -79,13 +89,15 @@ def exercise(browser, url, width):
     page.wait_for_function("document.querySelector('audio').currentTime>1")
     click("概念画面")
     click("播放队列")
-    assert page.locator(".queue-row").count() > 1
+    queue_size = page.locator(".queue-row").count()
+    assert queue_size >= 1
     click("关闭")
-    click("下一个")
-    playing("ryan")
-    assert page.locator("canvas").get_attribute("data-scene") != first
-    click("上一个")
-    playing("ryan")
+    if queue_size > 1:
+        click("下一个")
+        playing("ryan")
+        assert page.locator("canvas").get_attribute("data-scene") != first
+        click("上一个")
+        playing("ryan")
     click("暂停")
     page.reload()
     page.get_by_text("我的", exact=True).click()
@@ -104,6 +116,9 @@ def exercise(browser, url, width):
 
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "dist"
+    catalog = json.loads(
+        (dist.parent / "content/catalog.json").read_text(encoding="utf8")
+    )
     assert (dist / "index.html").exists()
     with (
         ThreadingHTTPServer(
@@ -118,7 +133,7 @@ if __name__ == "__main__":
         page = browser.new_page()
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         scenes = sorted("/assets/" + p.name for p in (dist / "assets").glob("cr-*.js"))
-        assert len(scenes) == 224
+        assert len(scenes) == len(catalog["episodes"])
         page.evaluate(
             """async files=>{
           const canvas=document.createElement('canvas')

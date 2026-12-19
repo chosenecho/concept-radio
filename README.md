@@ -1,8 +1,10 @@
 # 概念电台
 
-面向日常收听的跨学科概念短讲。20 个主题收录 224 篇内容，每篇提供两种人声、逐句字幕与同步图解。
+面向日常收听的跨学科概念短讲。内容库已清空，等待新一批审定稿。
 
 先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
+
+制作规范　[概念写作](sop/concept.md) · [音频制作](sop/audio.md) · [动态插画](sop/illustration.md)
 
 ## 本地运行
 
@@ -13,7 +15,7 @@ npm.cmd ci
 npm.cmd run dev
 ~~~
 
-打开终端给出的地址，从首页进入一个主题，点击“播放全部”。录音已随仓库提交，开发时无需制音或云端凭据。
+打开终端给出的地址，当前首页应显示“暂无节目”。
 
 ## 从哪里开始修改
 
@@ -23,9 +25,9 @@ npm.cmd run dev
 | 音频、队列、字幕与手势 | [播放器](src/player/) |
 | 用户数据迁移 | [本地存储](src/app/storage.js) |
 | 配色与布局 | [样式](src/styles/) |
-| 编辑稿件和目录 | [唯一原稿](content/scripts/) 与 [统一目录](content/catalog.json) |
+| 编辑稿件和目录 | [统一目录](content/catalog.json) |
 | 维护录音和字幕 | [音轨数据](content/qwen.json) 与 [音频工具](tools/) |
-| 维护图解 | [动画源码](src/illustrations/scenes/) 和 [静态图](public/stills/) |
+| 维护图解 | [动画渲染模块](src/illustrations/) |
 
 ## 验证
 

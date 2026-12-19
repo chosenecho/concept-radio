@@ -1,4 +1,4 @@
-const key = 'concept-radio-v1';
+const key = 'concept-radio-v2';
 export function save(state) {
   try {
     localStorage.setItem(key, JSON.stringify({ catalogVersion: 2, ...state }));
@@ -13,7 +13,7 @@ export function restore(data, legacy) {
     const s = JSON.parse(raw);
     s.voice = ['lingkai', 'Ryan'].includes(s.voice) ? 'Ryan' : 'Serena';
     if (s.catalogVersion === 2) return s;
-    localStorage.setItem('concept-radio-v1-backup', raw);
+    localStorage.setItem('concept-radio-v2-backup', raw);
     const topic = (i) => data.findIndex((x) => x.id === legacy[i]?.id);
     const map = (id) => {
       const [i, j] = String(id).split(',').map(Number),

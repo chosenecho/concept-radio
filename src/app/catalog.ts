@@ -1,7 +1,31 @@
-import catalog from '../../content/catalog.json';
-import recordings from '../../content/qwen.json';
-export const tracksFor = (id: string) =>
-  recordings[id as keyof typeof recordings] ?? [];
+import data from '../../content/catalog.json';
+import audio from '../../content/qwen.json';
+
+type Episode = {
+  id: string;
+  termId: string;
+  discipline: string;
+  title: string;
+  stageLengths: number[];
+  scriptSha256: string;
+};
+type Track = {
+  voice: string;
+  audioUrl: string;
+  sha256: string;
+  ends: number[][];
+  lengths: number[];
+};
+
+export const catalog: {
+  episodes: Episode[];
+  disciplines: { id: string; name: string; category: string }[];
+  topics: unknown[];
+  totalTopics: number;
+  totalEpisodes: number;
+} = data;
+export const recordings: Record<string, Track[]> = audio;
+export const tracksFor = (id: string) => recordings[id] ?? [];
 export { default as legacy } from '../../content/legacy.json';
 
 const scripts = import.meta.glob<string>('../../content/scripts/CR-*.txt', {

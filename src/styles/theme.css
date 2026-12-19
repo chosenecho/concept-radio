@@ -210,3 +210,11 @@ body dialog .playlist-create .create-confirm {
 body dialog input:focus {
   outline-color: var(--accent);
 }
+
+.empty-library {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  flex: 1;
+}
+.empty-library p { opacity: .7; }

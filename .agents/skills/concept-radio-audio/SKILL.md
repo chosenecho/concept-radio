@@ -5,7 +5,9 @@ description: 为概念电台制作、批量生成、修复和校验口播音频�
 
 # 概念电台音频制作
 
-遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 content/qwen.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。当前批次使用 Qwen3-TTS-12Hz-1.7B-CustomVoice，样音位于本机 .local/production/qwen3 下的 new-voices-neutral/CR-003-Ryan.wav 和 serena-again/CR-014-Serena.wav。正式音频已通过 atempo 处理至 1.3 倍速，避免二次加速。核对具体批次的元数据与授权后再制音。
+遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 content/qwen.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。当前批次使用 Qwen3-TTS-12Hz-1.7B-CustomVoice，样音位于本机 .local/production/qwen3 下的 new-voices-neutral/CR-003-Ryan.wav 和 serena-again/CR-014-Serena.wav。历史成片采用 1.3 倍速，制作前先核对输入音频是否已加速。核对具体批次的元数据与授权后再制音。
+
+常规制作按 [制作 SOP](../../../sop/audio.md) 执行。
 
 ## 成品要求
 

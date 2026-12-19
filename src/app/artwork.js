@@ -36,34 +36,6 @@ export function escapeHtml(s) {
   d.textContent = s;
   return d.innerHTML;
 }
-const covers = {
-  vibecoding: '012',
-  systems: '037',
-  'cs-systems': '062',
-  computing: '091',
-  algorithms: '128',
-  security: '155',
-  electrical: '086',
-  mechanics: '024',
-  physics: '124',
-  math: '032',
-  chemistry: '137',
-  biology: '065',
-  medicine: '177',
-  economics: '080',
-  business: '172',
-  law: '071',
-  philosophy: '005',
-  psychology: '044',
-  sociology: '113',
-  design: '146',
-};
 export function poster(i, cls = 'poster') {
-  return (
-    '<img loading="lazy" class="' +
-    cls +
-    '" src="/stills/cr-' +
-    covers[library[i].id] +
-    '.png" alt="">'
-  );
+  return conceptArt(i, 0, cls);
 }

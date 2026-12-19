@@ -3,22 +3,24 @@ import { adjacent, moveId } from '../src/player/queue';
 import { restore, save } from '../src/app/storage';
 import { progressAt } from '../src/illustrations/progress';
 import { topics } from '../src/app/catalog';
-import scripts from '../content/catalog.json';
+import { catalog as scripts } from '../src/app/catalog';
 import { createHash } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 afterEach(() => vi.unstubAllGlobals());
 
 it('keeps a single scene and matching script for every playable concept', () => {
   const entries = topics.flatMap((t) => t.entries);
-  expect(entries).toHaveLength(224);
-  expect(scripts.topics).toHaveLength(36);
+  expect(entries).toHaveLength(scripts.totalEpisodes);
+  expect(scripts.topics).toHaveLength(scripts.totalTopics);
   expect(entries.map((e) => e.id).sort()).toEqual(
     scripts.episodes.map((e) => e.termId).sort(),
   );
-  expect(readdirSync('src/illustrations/scenes').sort()).toEqual(
-    entries.map((e) => e.id + '.mjs').sort(),
-  );
+  expect(
+    existsSync('src/illustrations/scenes')
+      ? readdirSync('src/illustrations/scenes').sort()
+      : [],
+  ).toEqual(entries.map((e) => e.id + '.mjs').sort());
   for (const entry of entries) {
     const script = scripts.episodes.find((s) => s.termId === entry.id)!;
     expect(entry.term).toBe(script.title);
@@ -56,7 +58,7 @@ it('preserves playback position, favorites and playlists across a catalog migrat
     custom: [{ name: 'A', ids: ['0,0', '0,1'] }],
     playIds: ['0,0'],
   });
-  const store = new Map([['concept-radio-v1', raw]]);
+  const store = new Map([['concept-radio-v2', raw]]);
   vi.stubGlobal('localStorage', {
     getItem: store.get.bind(store),
     setItem: store.set.bind(store),
@@ -79,7 +81,7 @@ it('preserves playback position, favorites and playlists across a catalog migrat
     custom: [{ name: 'A', ids: ['1,1'] }],
   });
   expect(restore(data, legacy)).toEqual(state);
-  expect(store.get('concept-radio-v1-backup')).toBe(raw);
+  expect(store.get('concept-radio-v2-backup')).toBe(raw);
 });
 
 it('round trips current data without reindexing', () => {
