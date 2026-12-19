@@ -1,6 +1,6 @@
 # 概念电台
 
-面向日常收听的跨学科概念短讲。内容库已清空，等待新一批审定稿。
+面向日常收听的跨学科概念短讲。每篇概念的稿件、音频与插画放在一起，专题按编号引用。
 
 先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
 
@@ -15,7 +15,9 @@ npm.cmd ci
 npm.cmd run dev
 ~~~
 
-打开终端给出的地址，当前首页应显示“暂无节目”。
+打开终端给出的地址，空库时首页显示“暂无节目”。
+
+用 `npm.cmd run content` 盘点进度。用 `npm.cmd run review` 联调待验收成品。默认开发和构建只展示已验收且编入专题的内容。
 
 ## 从哪里开始修改
 
@@ -25,9 +27,9 @@ npm.cmd run dev
 | 音频、队列、字幕与手势 | [播放器](src/player/) |
 | 用户数据迁移 | [本地存储](src/app/storage.js) |
 | 配色与布局 | [样式](src/styles/) |
-| 编辑稿件和目录 | [统一目录](content/catalog.json) |
-| 维护录音和字幕 | [音轨数据](content/qwen.json) 与 [音频工具](tools/) |
-| 维护图解 | [动画渲染模块](src/illustrations/) |
+| 编辑稿件和目录 | [概念](content/concepts/) · [专题](content/topics/) |
+| 维护录音和字幕 | 单篇 audio 目录与 [导入工具](tools/import_qwen.py) |
+| 维护图解 | 单篇 illustration 目录与 [动画渲染模块](src/illustrations/) |
 
 ## 验证
 

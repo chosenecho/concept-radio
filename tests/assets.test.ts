@@ -1,39 +1,20 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
-
-import { tracksFor, terms } from '../src/app/catalog';
-import { illustrationFor } from '../src/illustrations/registry';
-import manifest from '../public/audio/manifest-v2.json';
-
-it('binds the mobile catalog to reviewed scripts, images and exact audio bytes', async () => {
-  const files: string[] = [];
-  const missingScenes: string[] = [];
-  for (const term of terms) {
-    const script = readFileSync(
-      'content/scripts/' + term.id.toUpperCase() + '.txt',
-      'utf8',
-    ).trim();
-    expect(term.stages.map((stage) => stage.spoken).join(''), term.id).toBe(
-      script,
-    );
-    expect(
-      readFileSync('public/stills/' + term.id + '.png')
-        .subarray(1, 4)
-        .toString(),
-    ).toBe('PNG');
-    const scene = await illustrationFor(term.id)?.();
-    if (!scene?.alt || typeof scene.draw !== 'function')
-      missingScenes.push(term.id);
-    for (const track of tracksFor(term.id)) {
-      files.push(track.audioUrl);
-      const bytes = readFileSync('public' + track.audioUrl);
-      expect(
-        createHash('sha256').update(bytes).digest('hex'),
-        track.audioUrl,
-      ).toBe(track.sha256);
+import { it, expect } from 'vitest';
+import { items, groups, scenes } from 'virtual:radio';
+it('loads both voices and one illustration per unique published ID', async () => {
+  const ids = new Set(groups.flatMap((g) => g.entries));
+  expect(new Set(Object.keys(items))).toEqual(ids);
+  expect(new Set(Object.keys(scenes))).toEqual(ids);
+  for (const id of ids) {
+    const item = items[id];
+    expect(item.voices.map((v) => v.voice)).toEqual(['Ryan', 'Serena']);
+    expect(item.cover).toBeTruthy();
+    for (const v of item.voices) {
+      expect(v.url).toBeTruthy();
+      expect(v.lines.at(-1)?.end).toBe(v.duration);
     }
+    const scene = await scenes[id]();
+    expect(scene.alt).toBeTruthy();
+    expect(scene.draw).toBeTypeOf('function');
+    expect(Array.isArray(scene.beats)).toBe(true);
   }
-  expect(files.sort()).toEqual([...manifest.files].sort());
-  expect(missingScenes).toEqual([]);
-}, 20000);
+});

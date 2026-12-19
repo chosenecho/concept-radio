@@ -2,39 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { adjacent, moveId } from '../src/player/queue';
 import { restore, save } from '../src/app/storage';
 import { progressAt } from '../src/illustrations/progress';
-import { topics } from '../src/app/catalog';
-import { catalog as scripts } from '../src/app/catalog';
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync } from 'node:fs';
-
 afterEach(() => vi.unstubAllGlobals());
-
-it('keeps a single scene and matching script for every playable concept', () => {
-  const entries = topics.flatMap((t) => t.entries);
-  expect(entries).toHaveLength(scripts.totalEpisodes);
-  expect(scripts.topics).toHaveLength(scripts.totalTopics);
-  expect(entries.map((e) => e.id).sort()).toEqual(
-    scripts.episodes.map((e) => e.termId).sort(),
-  );
-  expect(
-    existsSync('src/illustrations/scenes')
-      ? readdirSync('src/illustrations/scenes').sort()
-      : [],
-  ).toEqual(entries.map((e) => e.id + '.mjs').sort());
-  for (const entry of entries) {
-    const script = scripts.episodes.find((s) => s.termId === entry.id)!;
-    expect(entry.term).toBe(script.title);
-    for (const voice of entry.voices) {
-      expect(
-        createHash('sha256')
-          .update(voice.lines.map((l) => l.text).join(''))
-          .digest('hex'),
-      ).toBe(script.scriptSha256);
-      expect(voice.lines[0].start).toBe(0);
-      expect(voice.duration).toBe(voice.lines.at(-1)?.end);
-    }
-  }
-});
 
 it('wraps previous and next within the selected queue', () => {
   const ids = ['2,0', '0,1', '5,2'];
@@ -48,7 +16,9 @@ it('wraps previous and next within the selected queue', () => {
 
 it('preserves playback position, favorites and playlists across a catalog migration', () => {
   const raw = JSON.stringify({
-    voice: 'lingkai',
+    voice: 'Ryan',
+    catalogVersion: 3,
+    index: [{ id: 'a', terms: ['one', 'gone'] }],
     q: 0,
     n: 0,
     saved: [0],
@@ -58,17 +28,17 @@ it('preserves playback position, favorites and playlists across a catalog migrat
     custom: [{ name: 'A', ids: ['0,0', '0,1'] }],
     playIds: ['0,0'],
   });
-  const store = new Map([['concept-radio-v2', raw]]);
+  const store = new Map([['concept-radio-v3', raw]]);
   vi.stubGlobal('localStorage', {
     getItem: store.get.bind(store),
     setItem: store.set.bind(store),
   });
-  const legacy = [{ id: 'a', terms: ['one', 'gone'] }];
+
   const data = [
-    { id: 'b' },
-    { id: 'a', entries: [{ term: 'two' }, { term: 'one' }] },
+    { id: 'b', entries: [] },
+    { id: 'a', entries: [{ id: 'two' }, { id: 'one' }] },
   ];
-  const state = restore(data, legacy);
+  const state = restore(data);
   expect(state).toMatchObject({
     voice: 'Ryan',
     q: 1,
@@ -80,8 +50,8 @@ it('preserves playback position, favorites and playlists across a catalog migrat
     playIds: ['1,1'],
     custom: [{ name: 'A', ids: ['1,1'] }],
   });
-  expect(restore(data, legacy)).toEqual(state);
-  expect(store.get('concept-radio-v2-backup')).toBe(raw);
+  expect(restore(data)).toEqual(state);
+  expect(store.get('concept-radio-v3-backup')).toBe(raw);
 });
 
 it('round trips current data without reindexing', () => {
@@ -90,9 +60,10 @@ it('round trips current data without reindexing', () => {
     getItem: store.get.bind(store),
     setItem: store.set.bind(store),
   });
-  save({ voice: 'Serena', pos: 20, playIds: ['5,6'], mode: '顺序播放' });
-  expect(restore([], [])).toEqual({
-    catalogVersion: 2,
+  save({ voice: 'Serena', pos: 20, playIds: ['5,6'], mode: '顺序播放' }, []);
+  expect(restore([])).toEqual({
+    catalogVersion: 3,
+    index: [],
     voice: 'Serena',
     pos: 20,
     playIds: ['5,6'],

@@ -5,7 +5,7 @@ description: 为概念电台制作、批量生成、修复和校验口播音频�
 
 # 概念电台音频制作
 
-遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 content/qwen.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。当前批次使用 Qwen3-TTS-12Hz-1.7B-CustomVoice，样音位于本机 .local/production/qwen3 下的 new-voices-neutral/CR-003-Ryan.wav 和 serena-again/CR-014-Serena.wav。历史成片采用 1.3 倍速，制作前先核对输入音频是否已加速。核对具体批次的元数据与授权后再制音。
+遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 单篇目录下的 audio/male.json、audio/female.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。当前批次使用 Qwen3-TTS-12Hz-1.7B-CustomVoice，样音位于本机 .local/production/qwen3 下的 new-voices-neutral/CR-003-Ryan.wav 和 serena-again/CR-014-Serena.wav。历史成片采用 1.3 倍速，制作前先核对输入音频是否已加速。核对具体批次的元数据与授权后再制音。
 
 常规制作按 [制作 SOP](../../../sop/audio.md) 执行。
 
@@ -21,6 +21,6 @@ description: 为概念电台制作、批量生成、修复和校验口播音频�
 
 有听音能力时，对照原文听最终编码文件，覆盖句界和异常位置，检查错漏、误读、音色变化、爆音、吞字和不自然停顿。用户要求独立校听或任务允许并适合委派时，可按项目协作要求安排独立校听。无法听音时只报告技术检查结果，列明听感待验。
 
-正式资源用 npm.cmd test 校验。核对本地批次时运行 python -B -X utf8 tools/import_qwen.py --batch <批次目录> --check。
+正式资源用 npm.cmd test 校验。核对本地批次时运行 python -B -X utf8 tools/import_qwen.py --concept <概念编号> --batch <批次目录> --check。
 
 交付时给出文件或项目入口、完成数量、缺失项和异常句界，区分技术检查、用户试听和完整校听。用户指定了输出范围时按要求执行，不以既有项目惯例增加额外审批或更改任务。

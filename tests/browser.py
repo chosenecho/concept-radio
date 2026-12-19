@@ -30,7 +30,7 @@ def exercise(browser, url, width):
     )
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
-    if not catalog["episodes"]:
+    if not catalog["entries"]:
         page.get_by_text("暂无节目", exact=True).wait_for()
         assert not page.locator("footer,canvas,audio[src],.topicLink").count()
         assert not errors, errors
@@ -45,19 +45,17 @@ def exercise(browser, url, width):
         page.wait_for_function(
             """voice => {
         const a=document.querySelector('audio')
-        return a.currentSrc.includes(voice) && !a.paused && a.currentTime>0.05 && document.querySelector('canvas')?.dataset.scene
+        return a.currentSrc.split('/').pop().startsWith(voice) && !a.paused && a.currentTime>0.05 && document.querySelector('canvas')?.dataset.scene
         }""",
             arg=voice,
         )
 
     page.locator(".topicLink").first.wait_for()
-    assert page.locator(".topicLink").count() == len(
-        {e["discipline"] for e in catalog["episodes"]}
-    )
+    assert page.locator(".topicLink").count() == len(catalog["topics"])
     for theme in ["dark", "light"]:
         page.emulate_media(color_scheme=theme)
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
-    page.locator("#search").fill(catalog["episodes"][0]["title"])
+    page.locator("#search").fill(catalog["entries"][0]["title"])
     assert page.locator("#results .row").count() >= 1
     click("清空搜索")
     page.locator(".heart").first.click()
@@ -68,14 +66,14 @@ def exercise(browser, url, width):
     page.locator(".create-confirm").click()
     page.locator(".topicLink").first.click()
     page.locator(".play-all").click()
-    playing("serena")
+    playing("female-")
     first = page.locator("canvas").get_attribute("data-scene")
     click("加入歌单")
     page.locator("dialog .track").first.click()
     click("播放设置")
     page.get_by_text("人声", exact=False).first.click()
     page.get_by_text("男声", exact=False).first.click()
-    playing("ryan")
+    playing("male-")
     if width > 500:
         box = page.locator(".player-center").bounding_box()
         page.mouse.move(box["x"] + 250, box["y"] + 60)
@@ -94,17 +92,17 @@ def exercise(browser, url, width):
     click("关闭")
     if queue_size > 1:
         click("下一个")
-        playing("ryan")
+        playing("male-")
         assert page.locator("canvas").get_attribute("data-scene") != first
         click("上一个")
-        playing("ryan")
+        playing("male-")
     click("暂停")
     page.reload()
     page.get_by_text("我的", exact=True).click()
     assert page.locator(".topicLink").count() == 1
     assert "1 个概念" in page.locator(".own-list").inner_text()
     page.locator(".resume").click()
-    playing("ryan")
+    playing("male-")
     assert page.locator("canvas").get_attribute("data-scene") == first
     assert page.locator("audio").evaluate("(a)=>a.currentTime") > 1
     page.emulate_media(reduced_motion="reduce")
@@ -116,9 +114,7 @@ def exercise(browser, url, width):
 
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "dist"
-    catalog = json.loads(
-        (dist.parent / "content/catalog.json").read_text(encoding="utf8")
-    )
+    catalog = json.loads((dist / "catalog.json").read_text(encoding="utf8"))
     assert (dist / "index.html").exists()
     with (
         ThreadingHTTPServer(
@@ -132,8 +128,8 @@ if __name__ == "__main__":
             exercise(browser, f"http://127.0.0.1:{server.server_port}", width)
         page = browser.new_page()
         page.goto(f"http://127.0.0.1:{server.server_port}/")
-        scenes = sorted("/assets/" + p.name for p in (dist / "assets").glob("cr-*.js"))
-        assert len(scenes) == len(catalog["episodes"])
+        scenes = catalog["scenes"]
+        assert len(scenes) == len(catalog["entries"])
         page.evaluate(
             """async files=>{
           const canvas=document.createElement('canvas')

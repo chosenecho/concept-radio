@@ -26,9 +26,9 @@ export function conceptArt(i, j, cls = 'concept-thumb') {
   return (
     '<img class="' +
     cls +
-    '" alt="" loading="lazy" src="/stills/' +
-    library[i].entries[j].id +
-    '.png">'
+    '" alt="" loading="lazy" src="' +
+    library[i].entries[j].cover +
+    '">'
   );
 }
 export function escapeHtml(s) {

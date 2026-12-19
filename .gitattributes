@@ -1,0 +1,5 @@
+content/**/*.txt text eol=lf
+content/**/*.json text eol=lf
+content/**/*.mjs text eol=lf
+content/**/*.mp3 binary
+content/**/*.png binary

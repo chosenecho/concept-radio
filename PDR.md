@@ -6,15 +6,15 @@
 
 ## 1. 产品与交付边界
 
-用户在通勤、散步或家务中打开一个主题，连续听几篇短讲。每篇从具体问题出发，讲清一个机制、成立条件和容易混淆的判断。用户可以关掉画面理解主线，也可以停下来查字幕、看图解、收藏主题或整理歌单。中断后，用户应能回到先前的内容和位置。
+用户在通勤、散步或家务中打开一个主题，连续听几篇短讲。每篇先说明一个概念，再用一个具体例子讲清楚。用户可以关掉画面理解主线，也可以停下来查字幕、看图解、收藏主题或整理歌单。中断后，用户应能回到先前的内容和位置。
 
 产品验收要分别观察能否独立听懂、能否用另一个例子解释、是否愿意继续听。记录需要回听的位置及原因。开发者自测、受邀听众反馈和自动化结果分开记录。自动化能核对资源和行为，听感与理解程度仍需真人判断。
 
 | 范围 | 当前依据 | 维护约定 |
 | --- | --- | --- |
 | 移动 Web | 根目录 index.html 加载的电台 | 默认开发和验收对象 |
-| 内容 | content/scripts、content/catalog.json、content/qwen.json | 原稿、前台目录及双音色时间轴按 ID 关联 |
-| 运行资源 | public/audio、public/stills、src/illustrations | 每篇两份录音、一幅静态图、一个正式动画模块 |
+| 内容 | content/concepts、content/topics | 原稿、前台目录及双音色时间轴按 ID 关联 |
+| 运行资源 | 单篇目录的 audio、illustration | 每篇两份录音、一幅静态图、一个正式动画模块 |
 | 工具与验收 | tools、tests | 音频生产、资源契约和浏览器回归 |
 
 当前只维护 Web。历史 React 客户端、Android 试验、旧原型、旧批次工具与备选动画可从 e7c6edc 追溯。没有确定其他客户端的发布计划、固定内容上限或收费模式。
@@ -32,89 +32,86 @@ git rev-list --left-right --count HEAD...origin/main
 
 最后两个数字分别表示本地独有和远程跟踪分支独有的提交数。需要核对远程时先 fetch，再看差异。已有未提交成果先分组保存，逐项检查同名动画、数据表和二进制文件，避免整目录覆盖。
 
-[线上站点](https://radio.chosenecho.dpdns.org/) 仍需根据部署记录确认版本。整理时远程 main 位于 430e4da，使用独立音频域名。本地版本从同源 /audio/qwen3-1.3x/ 加载，尚未发布。开发目录与部署环境必须分别验收。
+[线上站点](https://radio.chosenecho.dpdns.org/) 仍需根据部署记录确认版本。本地构建使用同源的带摘要资源。开发目录与部署环境分别验收。
 
 ## 3. 用户操作与状态
 
 | 用户动作 | 当前行为 | 回归时重点检查 |
 | --- | --- | --- |
-| 找节目 | 首页按全部、科技、自然、社会、人文筛选。搜索匹配主题名和概念名 | 切换分类、清空搜索、无结果和返回列表 |
+| 找节目 | 首页按专题的分类筛选。搜索匹配主题名和概念名 | 切换分类、清空搜索、无结果和返回列表 |
 | 开始播放 | 点单篇或从主题、歌单全部播放。底栏保留当前节目 | 播放顺序来自本次选择，收起播放器后声音持续 |
 | 看图或读稿 | 播放器在图解与全文之间切换，可点句跳转，滚动后可回到当前句 | 触摸横滑、鼠标操作、纵向阅读和进度拖动互不抢占 |
 | 调整播放 | 支持倍速、列表循环、单个循环和顺序播放。切换 Serena 或 Ryan 时按原进度比例换算位置 | 换声后时长、字幕、音频源同步，末篇行为匹配当前模式 |
 | 管理个人内容 | “我的”提供继续收听、最近收听、收藏主题和自建歌单 | 刷新、重复添加、空歌单、取消收藏及最近记录上限 50 |
 | 遇到异常 | 音频加载失败时提供重试，动画加载失败时保留静态图 | 断网重试、减少动态效果、系统明暗切换和窄屏布局 |
 
-[本地存储模块](src/app/storage.js) 将当前坐标 q、n、进度 pos、逐篇位置 positions、播放列表 playIds、模式、倍速、音色、收藏与歌单等保存在 localStorage 的 concept-radio-v2 中。当前 catalogVersion 为 2。旧版迁移先写 concept-radio-v2-backup，再借助 [旧目录](content/legacy.json) 按主题 ID 和篇名找回位置。
+[本地存储模块](src/app/storage.js) 将进度、收藏、歌单及当时的专题和概念编号顺序保存在 concept-radio-v3。重排后按专题 ID 和概念 ID 恢复位置。已移除的引用会从当前列表移除，迁移前保留一次本地备份。联调使用独立的 concept-radio-review。旧库 v2 记录原样保留，新库不继承旧编号的播放记录。
 
-**改顺序会影响已有用户。** 现有歌单和位置仍使用主题序号与篇内序号组成的键。新增、删除、重排或改名之前，保存旧目录样本，设计版本迁移并检查收藏、进度、最近记录和失效项。只改资源文件名时保持概念 ID 稳定。浏览器清理站点数据会丢失本地记录，当前没有跨设备同步承诺。
+## 4. 目录结构
 
-## 4. 运行架构与数据流
+一篇概念只存一份。以下是路径示意，建稿时才创建对应目录，按需添加文件。
 
-1. [index.html](index.html) 提供 main、dialog 与单一 audio 元素，通过 [main.ts](src/main.ts) 判断空库并按需加载播放器。[布局](src/styles/layout.css) 先于 [主题](src/styles/theme.css) 生效。Vite 只构建这一个页面。
-2. [目录模块](src/app/catalog.ts) 按 disciplines 组装前台主题，用 ID 查音轨并把各阶段口播拆为带时间的字幕。历史目录只参与旧用户迁移。
-3. [应用控制器](src/app/radio.js) 恢复用户状态，处理歌单、播放和页面切换。页面按钮通过 data-action 调用白名单里的动作。首页、搜索与个人库见 [library.js](src/app/library.js)，主题封面与图标见 [artwork.js](src/app/artwork.js)。
-4. [音频事件](src/player/audio.js)、[队列运算](src/player/queue.js)、[字幕与面板](src/player/subtitles.js)、[手势](src/player/gestures.js) 分别处理媒体回调、前后切换、跟读和拖动。切换条目后，音频源、时长、字幕和画布都要指向同一篇的同一音色。
-5. [场景注册](src/illustrations/registry.ts) 按 ID 延迟导入唯一的 scenes/cr-xxx.mjs。[画布](src/illustrations/mount.ts) 按 [字幕进度](src/illustrations/progress.ts) 绘制。共享工具见 src/illustrations/core。用户开启减少动态效果时显示静态图。
+~~~text
+content/
+  concepts/
+    CR-0001-概念名/
+      concept.json
+      script.txt
+      audio/
+        male.mp3
+        male.json
+        female.mp3
+        female.json
+      illustration/
+        scene.mjs
+        cover.png
+  topics/
+    TP-001-专题名.json
+~~~
 
-### 文件放置规则
+概念按四位编号递增，从 CR-0001 开始。改名同步改目录名和 title，保留编号。专题用三位编号排序，按 concepts 数组顺序播放。同一概念可加入多个专题，每个专题只引用一次。调整专题只改对应 JSON。
 
-- 应用源码和可构建的样式进入 src。public 里的文件会原样发布，只放运行所需的公开资源。不要把原稿、临时 HTML、试听批次或测试证据放进去。
-- 生产源数据放 content，复用工具放 tools，自动化用例放 tests。每篇只登记一个正式动画，新旧版通过 Git 追溯。检查 ID、依赖、资源引用及测试后再删旧文件。
-- 本机批次放 .local/production，预览放 .local/previews，验证记录放 .local/reports，旧实验归入 .local/archive。local-tts 保留模型、缓存及虚拟环境原路径。这两处都不提交。dist 可通过构建重新生成。
-- 根目录仅保留入口、项目文档、配置和工具管理目录。临时脚本、导出清单和截图不要散放根目录。新建实验使用独立分支，结束后把确认采用的实现并入正式模块。
+草稿备选、原音、对齐缓存、试画和截图分别放到 .local/production/<概念编号>/ 下的 writing、audio、illustration。临时文件不提交。共享绘图代码放在 src/illustrations/core。public 只放站点通用静态文件。
 
 ## 5. 内容和资源契约
 
-| 数据 | 用途 | 修改约束 |
-| --- | --- | --- |
-| 口播原稿 | 每个 CR 编号一份 UTF-8 TXT，当前为空 | 正文只在这里维护。播放器与录音导入工具共用原文 |
-| [统一目录](content/catalog.json) | topics 保存编辑专题，disciplines 保存前台主题，episodes 保存篇目 | 保留两套分类和条目顺序。stageLengths 按 Unicode 码点计数，scriptSha256 校验去除首尾空白后的 UTF-8 正文 |
-| [Qwen 音轨](content/qwen.json) 和 [文件清单](public/audio/manifest-v2.json) | 每篇各有 Ryan、Serena 一份 | URL、SHA-256、音色、分句长度、结束时间与成片一起更新 |
-| public/stills/cr-xxx.png | 每篇一张静态图，部分同时作为主题封面 | 保持文件名与目录 ID 一致，检查主题封面映射 |
-| src/illustrations/scenes/ | 画布模块导出 alt、beats、draw | 节点按字幕句序映射到动画进度。同一 ID 只保留一幅正式图解 |
+概念的 concept.json 和专题文件分别采用以下格式。示意名称需替换为实际名称。
 
-播放器从统一目录查找编号，再从 qwen.json 取当前音色。播放器按 stageLengths 还原口播段落，再按 Unicode 码点拆分，依次消费 lengths，ends 的每个值是句末秒数，前一句末即下一句起点。第一句从零开始，最后一句结束时间作为显示时长。两个音色各用自己的时间轴，禁止直接复制另一条音轨的句界。
+~~~json
+{"id":"CR-0001","title":"概念名","review":{}}
+~~~
+
+~~~json
+{"id":"TP-001","title":"专题名","category":"分类名","concepts":["CR-0001"]}
+~~~
+
+- script.txt 是唯一口播正文。UTF-8，每个非空行一句。稿件摘要使用统一 LF 换行、去除首尾空白后的正文。
+- male 对应 Ryan，female 对应 Serena。每份音轨 JSON 保存 voice、scriptSha256、MP3 的 sha256、逐句码点数 lengths 和分组句末秒数 ends，末句结束于音频末尾。
+- scene.mjs 导出 alt、beats 和 draw(ctx, progress)。画布为 640 × 400，进度从 0 到 1。beats 用从零开始的句序和动画进度配对，无同步点用空数组。cover.png 用于列表和静态回退。
+- [内容扫描工具](tools/content.mjs) 自动生成播放器数据和动画入口。构建产物 dist/catalog.json 仅供核对，禁止手工维护。
 
 ## 6. 内容生产与验收
 
-[概念写作](sop/concept.md) · [音频制作](sop/audio.md) · [动态插画](sop/illustration.md)
-
-按专题规划选题，逐篇制作、审核和入库。AI 写好初稿后检查可听性和画面表达，交用户审稿。用户确认后，音频和动态插画可并行制作。两者使用同一编号、同一版正文，合起来在播放器里验收。前期由用户确认成品标准，何时改为抽查由用户决定。
-
-查证依据、发音备注和制作说明放在口播正文之外。需要改稿时先重新确认，随后复核受影响的音轨、字幕和画面。
-
-### 从定稿到可播放
-
-1. 确认唯一编号及所属的两套分类。维护一份 TXT 原稿和一个目录条目。改稿后更新 scriptSha256 和 stageLengths，复核分段并重新对齐两种音色。当前没有已验证的一键全量生成流程。
-2. 以同一版文字制作两种音色。保留源文件与成片摘要。[Qwen 导入脚本](tools/import_qwen.py) 用已有音轨的分句长度和新批次计划核验同版文稿。新稿或改稿需先准备对应分句和时间轴。常规开发直接使用已提交的成片。
-3. 校对音频、逐句时间轴与文字。替换文件时按新 SHA-256 更新带摘要的路径和清单，避免长缓存命中旧录音。旧 Vox 数据仅供历史工具参考。
-4. 补同名静态图和场景。每幅图讲清一个关键变化，先静音遮字看因果，再随音频检查连续帧、拖动、暂停、换声和减少动态效果。
-5. 执行下节检查。扩容时同步更新目录数量断言及迁移样本。将音频、清单、字幕和目录作为同一批次验收，记录哪些经过校听。
-
-### 本地录音批次
-
-空库暂停导入。已有新稿分句与音轨数据后，替换示例路径执行只读检查。全新检出没有本机生产批次，可直接运行第七节的资源测试。
+1. 按 [概念写作](sop/concept.md) 交稿。用户确认后，AI 运行 `npm.cmd run content -- CR-0001`，把返回的 script 摘要写入 concept.json 的 review.script。
+2. [音频](sop/audio.md) 和 [动态插画](sop/illustration.md) 并行制作，各自只改本篇对应子目录。音频批次放在 .local/production/CR-0001/audio。其 tempo-1.3x 下放 CR-0001-Ryan.mp3、CR-0001-Serena.mp3 和各自同名 JSON，记录 mp3Sha256、scriptSha256 和 model。运行以下命令导入，再加 --check 核对。重新制音时清掉对应的 player-alignment 旧缓存。
 
 ~~~powershell
-python -B -X utf8 tools/import_qwen.py --batch <新批次路径> --check
+python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch .local/production/CR-0001/audio
 ~~~
 
-批次需要 frozen-plan.json、tempo-1.3x 下的 MP3 与同名 JSON，以及 player-alignment 缓存。检查会将音频摘要、原稿、句长和缓存结果与正式目录比对。去掉 --check 会写入正式资源与清单，仅在确认导入时使用。缺失对齐缓存时还需要 FFmpeg、NumPy、PyTorch、qwen_asr 与本地对齐模型。校听、授权与导入分别记录。
+3. 编入专题后，执行 `npm.cmd run review` 联调已审稿且素材齐全的节目。估算句界必须逐句复核，修正后将对应音轨和缓存的 timingQuality 从 estimated-review-required 改为 manually-reviewed。用户确认成品后，AI 再运行单篇盘点，将 final 摘要写入 review.final。改稿会使原审稿和录音失效，更换素材需重新验收。
 
 ## 7. 验证与已知限制
 
-环境与命令见 [README](README.md)。
+运行 `npm.cmd run content` 查看各篇进度、异常、专题归属和下一个编号。未编入专题的概念保留在库中。默认开发和构建只展示已验收且编入专题的节目，空专题自动隐藏。
 
-- [目录测试](tests/catalog.test.ts) 检查双音色、句长与时间递增。[资源测试](tests/assets.test.ts) 核对原稿、静态图文件头、动画导出和全部录音摘要。[会话测试](tests/session.test.ts) 验证播放队列、字幕进度、旧数据迁移与目录一致性。
-- 构建后运行 [浏览器测试](tests/browser.py)。在 390、1280 两种宽度检查搜索、收藏、歌单、换声、字幕、队列、切歌、刷新续听和减少动态效果。对每个场景调用五次绘制，检查运行时异常。人工检查关键连续帧、读图效果和实际听感仍然必要。
-- 发布前另测真实触屏横滑、弱网重试、顺序播放末篇、后台中断及长时收听。
+按 [README](README.md#验证) 执行单测、构建和浏览器检查。文件摘要只能判断版本是否匹配。画面语义、校听和音画同步仍需实际验收。
 
 ## 8. 版本、发布与回退
 
 main 保存可继续开发的集成版本。功能和原型可用短期分支与独立工作树，交付时明确合并提交与验收范围。临时音频、缓存、截图和观察记录留在本地。修改产品行为、数据格式、生产方式或发布流程时同步更新本文件，版本变化记入 CHANGELOG。
 
-当前 package.json 仍为 0.0.0，无正式版本标签。下一次经确认发布时再定版本号、记录提交、音频清单摘要和部署标识，并为实际发布的提交打标签。内容变化可通过稿件 ID、音色和 SHA-256 单独追踪。版本号、catalogVersion 和音频摘要分别服务于发布、用户数据迁移和资源识别。
+当前 package.json 仍为 0.0.0，无正式版本标签。下一次经确认发布时再定版本号、记录提交、构建清单摘要和部署标识，并为实际发布的提交打标签。内容变化可通过稿件 ID、音色和 SHA-256 单独追踪。版本号、catalogVersion 和音频摘要分别服务于发布、用户数据迁移和资源识别。
 
 当前只提供本地构建和预览命令。旧 deploy 命令依赖已移除的内测目录，不能复现线上 Worker 和 Pages 的两步发布，已随旧流程移除。下一次发布前核对 [Wrangler 配置](wrangler.jsonc)、Pages 实际生产源及音频路由。确认构建产物范围，验证首页、脚本、音频范围请求、字幕和缓存，再按授权发布。
 

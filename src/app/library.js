@@ -1,4 +1,4 @@
-import { topics as library } from './catalog';
+import { categories, topics as library } from './catalog';
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 export function libraryViews({
   category,
@@ -19,7 +19,7 @@ export function libraryViews({
   function filters() {
     return (
       '<div class=filters>' +
-      ['全部', '科技', '自然', '社会', '人文']
+      ['全部', ...categories]
         .map(
           (x, i) =>
             '<button aria-pressed="' +

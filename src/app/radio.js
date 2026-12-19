@@ -1,7 +1,7 @@
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 import { createPanels } from '../player/subtitles';
 import { libraryViews } from './library';
-import { topics, legacy } from './catalog';
+import { topics } from './catalog';
 import { mountScene } from '../illustrations/mount';
 import { restore, save } from './storage';
 import { adjacent, moveId } from '../player/queue';
@@ -10,7 +10,7 @@ import { bindGestures } from '../player/gestures';
 const library = topics;
 const lists = topics.map((x) => x.name),
   tracks = topics.map((x) => x.entries.map((t) => t.term));
-const state = restore(topics, legacy);
+const state = restore(topics);
 let {
   custom = [],
   positions = {},
@@ -31,19 +31,22 @@ let tab = 'home',
   on = false,
   searchText = '';
 function persist() {
-  save({
-    voice,
-    custom,
-    saved: [...saved],
-    recent,
-    positions,
-    q,
-    n,
-    pos,
-    speed,
-    playIds,
-    mode,
-  });
+  save(
+    {
+      voice,
+      custom,
+      saved: [...saved],
+      recent,
+      positions,
+      q,
+      n,
+      pos,
+      speed,
+      playIds,
+      mode,
+    },
+    topics,
+  );
 }
 function art(i) {
   return poster(i, 'art');
