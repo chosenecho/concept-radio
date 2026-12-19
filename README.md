@@ -4,6 +4,8 @@
 
 先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
 
+开发规范　[前端设计与交互](docs/frontend.md) · [后端架构与内容交付](docs/architecture.md)
+
 制作规范　[概念写作](sop/concept.md) · [音频制作](sop/audio.md) · [动态插画](sop/illustration.md)
 
 ## 本地运行
