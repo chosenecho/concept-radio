@@ -7,7 +7,7 @@ import { libraryViews } from './library';
 import { items, lists, tracks, renderPage, time, stage } from './views';
 import { createPlayback } from '../player/playback';
 import { createPanels } from '../player/subtitles';
-import { bindGestures } from '../player/gestures';
+import { bindGestures, bindFilterDrag } from '../player/gestures';
 import { mountScene } from '../illustrations/mount';
 
 const main = document.querySelector('main');
@@ -86,10 +86,10 @@ function listIds() {
   if (ui.album === -3) return state.recent;
   return items(ui.album);
 }
-function results() {
+function results(offset) {
   const target = main.querySelector('#results');
   if (!target) return;
-  const old = target.querySelector('.filters')?.scrollLeft ?? 0;
+  const old = offset ?? target.querySelector('.filters')?.scrollLeft ?? 0;
   target.innerHTML = libraryViews({
     ...ui,
     ...state,
@@ -102,13 +102,18 @@ function results() {
   bar.scrollLeft = old;
   const bounds = bar.getBoundingClientRect();
   const rect = selected.getBoundingClientRect();
-  if (rect.left < bounds.left) bar.scrollLeft += rect.left - bounds.left;
-  if (rect.right > bounds.right) bar.scrollLeft += rect.right - bounds.right;
+  if (rect.left < bounds.left + 16)
+    bar.scrollLeft += rect.left - bounds.left - 16;
+  else if (rect.right > bounds.right - 16)
+    bar.scrollLeft += rect.right - bounds.right + 16;
+  bindFilterDrag(bar);
 }
 
 const scroll = new Map();
+let filterOffset = 0;
 function draw(top) {
   preview = null;
+  filterOffset = main.querySelector('.filters')?.scrollLeft ?? filterOffset;
   const old = main.querySelector('section');
   if (old?.dataset.page) scroll.set(old.dataset.page, old.scrollTop);
   const action = nav.source();
@@ -121,7 +126,7 @@ function draw(top) {
     listIds,
   );
   if (!ui.full) {
-    results();
+    results(filterOffset);
     const page =
       ui.tab + '/' + ui.album + '/' + (ui.album === -2 ? ui.selected : '');
     main.firstChild.dataset.page = page;

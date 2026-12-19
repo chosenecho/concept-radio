@@ -1,5 +1,8 @@
 import { topics as library } from './catalog';
+import { symbol } from './symbols';
+import { posters } from './posters';
 const paths = {
+  search: 'M10 3a7 7 0 1 0 .01 0M15 15l6 6',
   play: 'M7 4L20 12 7 20Z',
   pause: 'M6 5H10V19H6ZM14 5H18V19H14Z',
   next: 'M4 5L15 12 4 19ZM18 5V19',
@@ -23,13 +26,11 @@ export function icon(k, solid = false) {
   );
 }
 export function conceptArt(i, j, cls = 'concept-thumb') {
-  return (
-    '<img class="' +
-    cls +
-    '" alt="" loading="lazy" src="' +
-    library[i].entries[j].cover +
-    '">'
-  );
+  const topic = library[i];
+  return symbol(topic.entries[j].id, topic.id, cls);
+}
+export function sceneStill(i, j) {
+  return `<img class="scene-still" alt="" src="${library[i].entries[j].cover}">`;
 }
 export function escapeHtml(s) {
   const d = document.createElement('div');
@@ -47,5 +48,6 @@ export const button = (label, k, action, c = '') =>
   icon(k) +
   '</button>';
 export function poster(i, cls = 'poster') {
-  return conceptArt(i, 0, cls);
+  const src = posters[library[i].id] ?? library[i].entries[0].cover;
+  return `<img class="${cls}" alt="" loading="lazy" src="${src}">`;
 }

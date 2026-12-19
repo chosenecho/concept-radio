@@ -12,20 +12,14 @@
 .player nav button:not(.go) {
   color: var(--muted);
 }
-.panel-dots {
+.panel-tabs {
   display: flex;
+  gap: 10px;
+  font-size: 0.9375rem;
 }
-.panel-dots button::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 5px;
-  background: var(--track);
-}
-.panel-dots button.active::after {
-  width: 17px;
-  height: 9px;
-  background: var(--accent);
+.panel-tabs button.active {
+  font-weight: 700;
+  color: var(--accent);
 }
 .player-center {
   flex: 1;

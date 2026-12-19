@@ -1,3 +1,44 @@
+// Keep native momentum and vertical scrolling on touchscreens. Transfer
+// mouse capture from the button to the row on drag to avoid a filter click.
+export function bindFilterDrag(bar) {
+  function updateEdges() {
+    bar.classList.toggle('more-left', bar.scrollLeft > 1);
+    bar.classList.toggle(
+      'more-right',
+      bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 1,
+    );
+  }
+  updateEdges();
+  bar.addEventListener('scroll', updateEdges);
+  let start;
+  bar.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    event.target.setPointerCapture(event.pointerId);
+    start = { x: event.clientX, y: event.clientY, left: bar.scrollLeft };
+  });
+  bar.addEventListener('pointermove', (event) => {
+    if (!start || event.pointerType !== 'mouse') return;
+    if (!(event.buttons & 1)) return finish();
+    const dx = event.clientX - start.x;
+    if (!bar.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(event.clientY - start.y))
+        return;
+      bar.setPointerCapture(event.pointerId);
+      bar.classList.add('dragging');
+    }
+    bar.scrollLeft = start.left - dx;
+  });
+  function finish() {
+    start = undefined;
+    bar.classList.remove('dragging');
+  }
+  for (const name of ['pointerup', 'pointercancel'])
+    bar.addEventListener(name, finish);
+  bar.addEventListener('lostpointercapture', (event) => {
+    if (event.target === bar) finish();
+  });
+}
+
 export function bindGestures(main, getFull, panel, setPanel, expand) {
   function dragPanel(dx) {
     let track = main.querySelector('.panel-track'),

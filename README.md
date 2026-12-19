@@ -2,13 +2,13 @@
 
 概念电台为有初中基础的普通成年人提供理工科短讲。每篇讲清一个可核实的概念，关掉屏幕也能听懂。
 
-[第一期选题规划](docs/topics.md) 收录 6 个专题、36 个选题。首批三篇《频率》《热传导》《传动比》已通过成品验收，可在本地播放双声线音频和同步动画。实际入库数量以 `npm.cmd run content` 为准。
+[第一期选题规划](docs/topics.md) 收录 6 个专题、36 个概念，均已通过成品验收。每个概念有独立小图标，专题使用专属封面，播放器提供双声线音频和同步动画。
 
 先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
 
 开发规范　[前端设计与交互](docs/frontend.md) · [后端架构与内容交付](docs/architecture.md) · [本地版本与回退](docs/release.md)
 
-制作规范　[概念写作](sop/concept.md) · [音频制作](sop/audio.md) · [动态插画](sop/illustration.md)
+制作规范　[概念写作](sop/concept.md) · [概念小图标](sop/icon.md) · [音频制作](sop/audio.md) · [动态插画](sop/illustration.md)
 
 ## 本地运行
 
@@ -40,6 +40,7 @@ npm.cmd run dev
 | 用户数据迁移 | [本地存储](src/app/storage.js) |
 | 配色与布局 | [样式](src/styles/) |
 | 编辑稿件和目录 | [概念](content/concepts/) · [专题](content/topics/) |
+| 维护概念小图标和专题封面 | [按 CR 编号绘制图标](src/app/symbols.js) · [按 TP 编号绘制封面](src/app/posters.js) |
 | 维护录音和字幕 | 单篇 audio 目录与 [导入工具](tools/import_qwen.py) |
 | 维护图解 | 单篇 illustration 目录与 [动画渲染模块](src/illustrations/) |
 

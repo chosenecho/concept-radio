@@ -22,12 +22,14 @@ export function libraryViews({
       ['全部', ...categories]
         .map(
           (x, i) =>
-            '<button aria-pressed="' +
+            '<button aria-label="' +
+            escapeHtml(x) +
+            '" aria-pressed="' +
             (i === category) +
             '" data-action="filterBy(' +
             i +
             ')">' +
-            escapeHtml(x) +
+            escapeHtml(x.replace(/^物理学 · /, '')) +
             '</button>',
         )
         .join('') +
@@ -35,21 +37,16 @@ export function libraryViews({
     );
   }
   function tile(i) {
-    const pair = tracks[i]
-      .slice()
-      .sort((a, b) => a.length - b.length)
-      .slice(0, 2);
     return (
       '<div class=tile><button class=topicLink data-action="openTopic(' +
       i +
       ')"><div class=print>' +
       poster(i) +
-      '<span>' +
-      tracks[i].length +
-      ' 个概念</span></div><b>' +
+      '</div><b>' +
       escapeHtml(lists[i]) +
       '</b><small>' +
-      escapeHtml(pair.join(' · ')) +
+      tracks[i].length +
+      ' 个概念' +
       '</small></button><button class=heart aria-label="' +
       (saved.has(i) ? '取消收藏' : '收藏') +
       escapeHtml(lists[i]) +
@@ -62,7 +59,11 @@ export function libraryViews({
   }
   function home() {
     return (
-      '<div class=library><header><h1>概念电台</h1><strong>Concept Radio</strong></header><div class="search-wrap"><input id="search" placeholder="搜索主题或概念" value="' +
+      '<div class=library><header class="brand">' +
+      icon('wave') +
+      '<h1>概念电台</h1></header><div class="search-wrap">' +
+      icon('search') +
+      '<input id="search" placeholder="搜索主题或概念" value="' +
       escapeHtml(searchText) +
       '" data-search><button aria-label="清空搜索" data-action="clearSearch()">×</button></div><div id="results"></div></div>'
     );
@@ -125,7 +126,7 @@ export function libraryViews({
           ',' +
           rj +
           ')">' +
-          conceptArt(ri, rj, 'poster') +
+          conceptArt(ri, rj, 'resume-symbol') +
           '<span><small>继续收听</small><b>' +
           escapeHtml(tracks[ri][rj]) +
           '</b><small>' +

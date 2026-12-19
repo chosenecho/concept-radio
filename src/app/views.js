@@ -1,4 +1,11 @@
-import { icon, escapeHtml, conceptArt, poster, button as btn } from './artwork';
+import {
+  icon,
+  escapeHtml,
+  conceptArt,
+  sceneStill,
+  poster,
+  button as btn,
+} from './artwork';
 import { libraryViews } from './library';
 import { topics as library } from './catalog';
 
@@ -11,14 +18,14 @@ export const time = (s) =>
 export function stage(q, n) {
   return (
     '<div class="stage"><div class="scene-frame">' +
-    conceptArt(q, n, 'scene-still') +
+    sceneStill(q, n) +
     '<canvas hidden width="800" height="500" role="img"></canvas></div></div>'
   );
 }
 export function renderPage(state, ui, panels, on, listIds) {
   const { q, n, pos, speed, custom, saved, recent } = state;
   const { full, tab, album, category, moreFav, searchText, selected } = ui;
-  const { playerCenter, playerDots } = panels;
+  const { playerCenter, panelTabs } = panels;
   const key = () => q + ',' + n;
   const duration = (i, j) => library[i].entries[j].duration;
   function art(i) {
@@ -44,13 +51,10 @@ export function renderPage(state, ui, panels, on, listIds) {
           id +
           ')">' +
           conceptArt(i, j) +
-          '<span class="num">' +
-          (active ? icon('wave') : String(k + 1).padStart(2, '0')) +
-          '</span><span>' +
+          '<span>' +
           escapeHtml(tracks[i][j]) +
-          '<small>' +
-          escapeHtml(lists[i]) +
-          '</small></span><small>' +
+          (album < 0 ? '<small>' + escapeHtml(lists[i]) + '</small>' : '') +
+          '</span><small>' +
           time(duration(i, j)) +
           '</small></button><button aria-label="更多操作 ' +
           escapeHtml(tracks[i][j]) +
@@ -67,7 +71,7 @@ export function renderPage(state, ui, panels, on, listIds) {
     return (
       '<header class="player-top">' +
       btn('收起', 'down', 'collapse()') +
-      playerDots() +
+      panelTabs() +
       '<button aria-label="播放设置" data-action="playerMenu()">⋯</button></header>' +
       playerCenter() +
       '<div class="player-controls"><input type=range step="0.01" aria-label="进度" max="' +
@@ -127,7 +131,7 @@ export function renderPage(state, ui, panels, on, listIds) {
           ? '<button aria-label="管理歌单" data-action="playlistMenu()">⋯</button>'
           : '<span></span>') +
       '</header><div class="row hero">' +
-      art(album >= 0 ? album : q) +
+      (album >= 0 ? art(album) : icon(album === -2 ? 'queue' : 'wave')) +
       '<div><h2>' +
       escapeHtml(name) +
       '</h2><small>' +

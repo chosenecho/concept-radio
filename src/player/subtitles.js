@@ -59,17 +59,17 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
       '</div></div><button class="return-current" data-action="followSubtitle()">回到当前</button></div></div></div>'
     );
   }
-  function playerDots() {
+  function panelTabs() {
     return (
-      '<div class="panel-dots"><button aria-label="概念画面" aria-pressed="' +
+      '<div class="panel-tabs"><button aria-label="概念画面" aria-pressed="' +
       (playerPanel === 0) +
       '" class="' +
       (playerPanel === 0 ? 'active' : '') +
-      '" data-action="setPanel(0)"></button><button aria-label="完整字幕" aria-pressed="' +
+      '" data-action="setPanel(0)">图解</button><button aria-label="完整字幕" aria-pressed="' +
       (playerPanel === 1) +
       '" class="' +
       (playerPanel === 1 ? 'active' : '') +
-      '" data-action="setPanel(1)"></button></div>'
+      '" data-action="setPanel(1)">字幕</button></div>'
     );
   }
 
@@ -106,7 +106,7 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
     for (const [i, child] of Array.from(track.children).entries())
       child.inert = i !== playerPanel;
     track.style.transform = 'translateX(-' + playerPanel * 50 + '%)';
-    document.querySelectorAll('.panel-dots button').forEach((button, i) => {
+    document.querySelectorAll('.panel-tabs button').forEach((button, i) => {
       button.classList.toggle('active', i === playerPanel);
       button.setAttribute('aria-pressed', String(i === playerPanel));
     });
@@ -119,7 +119,7 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
     activate();
     if (moveFocus)
       document
-        .querySelector('.panel-dots .active')
+        .querySelector('.panel-tabs .active')
         .focus({ preventScroll: true });
     if (p === 1) followSubtitle();
   }
@@ -155,7 +155,7 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
   }
   return {
     playerCenter,
-    playerDots,
+    panelTabs,
     updateSubtitle,
     setPanel,
     remember,

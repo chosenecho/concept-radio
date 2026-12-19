@@ -129,6 +129,40 @@ img {
   background: #f9f3e6;
   aspect-ratio: 8 / 5;
 }
+.scene-frame {
+  filter: var(--art-filter, none);
+}
+.symbol {
+  flex: none;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  color: var(--symbol-ink, var(--accent));
+  background: color-mix(in srgb, currentColor 12%, var(--page));
+}
+.symbol svg {
+  width: 56%;
+  height: 56%;
+}
+.symbol[data-topic='TP-001'] {
+  --symbol-ink: light-dark(#6946b7, #bba3ff);
+}
+.symbol[data-topic='TP-002'] {
+  --symbol-ink: light-dark(#b84828, #ff9371);
+}
+.symbol[data-topic='TP-003'] {
+  --symbol-ink: light-dark(#15704b, #7be3ae);
+}
+.symbol[data-topic='TP-004'] {
+  --symbol-ink: light-dark(#95610b, #f4c25f);
+}
+.symbol[data-topic='TP-005'] {
+  --symbol-ink: light-dark(#a23670, #ef93bf);
+}
+.symbol[data-topic='TP-006'] {
+  --symbol-ink: light-dark(#06736e, #68dbce);
+}
 .art {
   width: 43px;
   flex: none;
@@ -153,7 +187,7 @@ img {
   flex: none;
 }
 .track > span:not([class]),
-.grow > span,
+.grow > span:not(.symbol),
 .resume b,
 .topicLink b,
 .topicLink small {
@@ -200,6 +234,7 @@ footer i {
 }
 
 dialog {
+  background: var(--sheet, var(--page));
   margin: auto auto 0;
   border: 0;
   border-radius: 24px 24px 0 0;
@@ -209,7 +244,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #00141377;
+  background: var(--scrim, #00141377);
 }
 .queue-row {
   display: flex;

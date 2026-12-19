@@ -15,15 +15,24 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #151917;
-    --surface: #1e2420;
-    --ink: #e8ede7;
-    --muted: #abb7ac;
-    --line: #354038;
-    --accent: #a6cdb0;
-    --on-accent: #16261b;
-    --soft: #28392d;
-    --track: #3d4b40;
-    --shadow: #0002;
+    --page: #111113;
+    --surface: #1e1e21;
+    --ink: #f5f5f6;
+    --muted: #aaa9b1;
+    --line: #2c2c30;
+    --accent: #f6f6f7;
+    --on-accent: #111113;
+    --soft: #2b2b2f;
+    --track: #505056;
+    --shadow: #0003;
+    --sheet: var(--surface);
+    --scrim: #0009;
+    --art-filter: brightness(0.86);
+    accent-color: var(--accent);
+    caret-color: var(--accent);
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }

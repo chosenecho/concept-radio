@@ -12,6 +12,6 @@
 
 先运行 `npm.cmd run content` 查重、取号。新稿放在 `content/concepts/CR-0001-概念名/`，用 concept.json 记录编号和名称，script.txt 存正文。已有概念沿用原目录。指定了专题时，在 content/topics 对应文件中只引用编号。
 
-**交付名称、正文和单列的查证依据，等用户审稿。** 确认后按 [PDR 第六节](../PDR.md#6-内容生产与验收) 记录 review.script，定稿后停下。用户另行安排时再开始音频或插画。
+**交付名称、正文和单列的查证依据，等用户审稿。** 确认后按 [PDR 第六节](../PDR.md#6-内容生产与验收) 记录 review.script。只安排写稿时，定稿后停下。后续制作沿用同一编号，按授权范围分别完成[概念小图标](icon.md)、[音频](audio.md)和[动态插画](illustration.md)。
 
 风格样稿　[频率](../content/concepts/CR-0001-频率/script.txt) · [热传导](../content/concepts/CR-0002-热传导/script.txt) · [传动比](../content/concepts/CR-0003-传动比/script.txt)
