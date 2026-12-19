@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.conceptradio.readprobe">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37"/>
+    <application android:label="Radio reading test" android:allowBackup="false"/>
+    <instrumentation android:name=".ReaderProbe" android:targetPackage="org.conceptradio.readprobe"/>
+</manifest>

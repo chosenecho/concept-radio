@@ -1,9 +1,9 @@
 {
-  "name": "黑话电台 · 视听概念词典",
-  "short_name": "黑话电台",
+  "name": "概念电台",
+  "short_name": "概念电台",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090d14",
-  "theme_color": "#090d14",
-  "description": "按学科划分的视听同步专业术语灌输电台与结构图谱"
+  "background_color": "#060D0C",
+  "theme_color": "#060D0C",
+  "description": "从生活里的小事出发，用一段声音讲清一个概念。"
 }

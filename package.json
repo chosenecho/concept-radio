@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "test:web": "vitest run --dir tests/web",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build -- --mode public-release && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",

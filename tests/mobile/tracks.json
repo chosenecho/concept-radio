@@ -1,0 +1,200 @@
+[
+  {
+    "id": "elec-ohm",
+    "url": "/audio/electrical/elec-ohm.mp3",
+    "seconds": 46.837,
+    "sha256": "a4b911ecd8f8cfd8c4b1e285f4c053fbb78f4abe4cdbfefd18b75fdce34ef06e"
+  },
+  {
+    "id": "econ-opportunity-cost",
+    "url": "/audio/economics/econ-opportunity-cost.mp3",
+    "seconds": 40.47,
+    "sha256": "027d437b8ef8278bde3a5badfabb324d983405c047e0d72fc4bbeca24c36bbba"
+  },
+  {
+    "id": "econ-comparative-advantage",
+    "url": "/audio/economics/econ-comparative-advantage.mp3",
+    "seconds": 40.043,
+    "sha256": "fb787975ff011873aadb325a8a4da0819d2879cedc0d5b1ff22b2eeef29e1094"
+  },
+  {
+    "id": "elec-vcr",
+    "url": "/audio/electrical/elec-vcr.mp3",
+    "seconds": 44.309,
+    "sha256": "cb90241047406b04fc4876ee205cec828f7a172d9c5a68605f8a092361e68e32"
+  },
+  {
+    "id": "elec-series-parallel",
+    "url": "/audio/electrical/elec-series-parallel.mp3",
+    "seconds": 48.389,
+    "sha256": "1f0c2c32fa6a673956b68a5a0fc2ef00cbc4644cb6f88e0277087896d1b76b3e"
+  },
+  {
+    "id": "elec-ac-dc",
+    "url": "/audio/electrical/elec-ac-dc.mp3",
+    "seconds": 44.293,
+    "sha256": "05b7192256a4f3e6519dc975d029c253ec7a16698abc4e83e4b369a04e272de1"
+  },
+  {
+    "id": "econ-marginal",
+    "url": "/audio/economics/econ-marginal.mp3",
+    "seconds": 43.266,
+    "sha256": "65e1aaa36e87d3eac474e9fe7ce112510df19f6d410ad0392c1d221beb5a9e15"
+  },
+  {
+    "id": "econ-supply-demand",
+    "url": "/audio/economics/econ-supply-demand.mp3",
+    "seconds": 43.297,
+    "sha256": "0c854996df85df360dd38d6e2a5d02c15dd784e693b30482f53d301fab218860"
+  },
+  {
+    "id": "sys-stock-flow",
+    "url": "/audio/systems/sys-stock-flow.mp3",
+    "seconds": 42.769,
+    "sha256": "14ac567b5bdd6c058b20f4597e7da56189505c682dfdf0245ce878084f8a4564"
+  },
+  {
+    "id": "sys-negative-feedback",
+    "url": "/audio/systems/sys-negative-feedback.mp3",
+    "seconds": 46.535,
+    "sha256": "fd7486e64bacdc7a631c5e127b3bf9c8823c768b9dd2891e661e751f659c0419"
+  },
+  {
+    "id": "sys-positive-feedback",
+    "url": "/audio/systems/sys-positive-feedback.mp3",
+    "seconds": 40.081,
+    "sha256": "6174fb5d639ae6733c1c8e58bc5245290bcfd62650357c65645c770c9d391f18"
+  },
+  {
+    "id": "sys-tipping-point",
+    "url": "/audio/systems/sys-tipping-point.mp3",
+    "seconds": 48.978,
+    "sha256": "85c982c2e16b46bf029d65e85fe90549f1b5dcb8e86a04635e5dcac10e2f9b34"
+  },
+  {
+    "id": "cs-gradient-descent",
+    "url": "/audio/computing/cs-gradient-descent.mp3",
+    "seconds": 45.176,
+    "sha256": "46a41b0b0696c9812e93fc802488a17990ab7f13a34dde5ce8247b50aeaf13de"
+  },
+  {
+    "id": "cs-attention-transformer",
+    "url": "/audio/computing/cs-attention-transformer.mp3",
+    "seconds": 45.98,
+    "sha256": "873d179592bb8ee1ef95dd8501406e9812df295f5ee39f9e36acb1531844168d"
+  },
+  {
+    "id": "vc-context-engineering",
+    "url": "/audio/vibecoding/vc-context-engineering.mp3",
+    "seconds": 44.523,
+    "sha256": "838cfe100c56db8317f926cb9a955bb224483355e3da8a0ae6353dd17fb8ef9b"
+  },
+  {
+    "id": "vc-agentic-loop",
+    "url": "/audio/vibecoding/vc-agentic-loop.mp3",
+    "seconds": 43.631,
+    "sha256": "c96d2a5e4cc6349a52edb45da75cde1affbd4b9e6168d201104a5fac1c8d8f4f"
+  },
+  {
+    "id": "elec-cap-ind",
+    "url": "/audio/electrical/elec-cap-ind.mp3",
+    "seconds": 46.296,
+    "sha256": "5e18a97a19667d5393ceb0cd4ce8685611ad17b3be78ec8bef44e3200fa13cb4"
+  },
+  {
+    "id": "elec-phase-impedance",
+    "url": "/audio/electrical/elec-phase-impedance.mp3",
+    "seconds": 45.222,
+    "sha256": "a2f336faee341dad954dca5e08b7565c01d1d184f2ac235374d3d9c1cd94a487"
+  },
+  {
+    "id": "elec-induction",
+    "url": "/audio/electrical/elec-induction.mp3",
+    "seconds": 43.163,
+    "sha256": "5d81a268c1e85377ce9231c242de18c209ab5dc6aa60dbaf80f004cf681c70d1"
+  },
+  {
+    "id": "elec-transformer",
+    "url": "/audio/electrical/elec-transformer.mp3",
+    "seconds": 44.171,
+    "sha256": "1ec3314064085affe13c9ec8ef653a8a0d88aaaf5f7583986efee8611570c581"
+  },
+  {
+    "id": "elec-three-phase",
+    "url": "/audio/electrical/elec-three-phase.mp3",
+    "seconds": 47.419,
+    "sha256": "81bc835e40826f5a180f2b3f1d3d26ad0e7b94fc2b82223d799790f070afb05b"
+  },
+  {
+    "id": "elec-power-factor",
+    "url": "/audio/electrical/elec-power-factor.mp3",
+    "seconds": 46.785,
+    "sha256": "d842723fcde646c6a3d01ecd303493a0d124a90052da839022b75c03a305b040"
+  },
+  {
+    "id": "elec-grounding-rcd",
+    "url": "/audio/electrical/elec-grounding-rcd.mp3",
+    "seconds": 44.332,
+    "sha256": "644687683360cac537d86d2812fd656679a53f47d8ab5a92e911981ce9f38ac0"
+  },
+  {
+    "id": "elec-breaker",
+    "url": "/audio/electrical/elec-breaker.mp3",
+    "seconds": 47.071,
+    "sha256": "a6b8256e37e2c43d637b4903461af61bdb7cbfb1161f67efedbbd1eb6eb3d237"
+  },
+  {
+    "id": "elec-relay",
+    "url": "/audio/electrical/elec-relay.mp3",
+    "seconds": 48.365,
+    "sha256": "7d2480012d92700cb54cda2691231c14241be56791f25b5faf10ed049c7bbe01"
+  },
+  {
+    "id": "elec-rectifier-inverter",
+    "url": "/audio/electrical/elec-rectifier-inverter.mp3",
+    "seconds": 47.965,
+    "sha256": "9580c000bde512e117bb0a52c10031bb5749344c24be380dcb7ce17c28facae1"
+  },
+  {
+    "id": "elec-pwm",
+    "url": "/audio/electrical/elec-pwm.mp3",
+    "seconds": 50.279,
+    "sha256": "36d1207a742704ab43fae9f7cfb3e01cf9d3e69b9d3425993d42d9cb8f24bc39"
+  },
+  {
+    "id": "elec-plc",
+    "url": "/audio/electrical/elec-plc.mp3",
+    "seconds": 46.788,
+    "sha256": "b991d37f291ab24a4ef6853344197bd0b58123f20aaa6817c703444ab77c95a3"
+  },
+  {
+    "id": "phil-onto-epi",
+    "url": "/audio/philosophy/phil-onto-epi.mp3",
+    "seconds": 53.375,
+    "sha256": "aa0b329ec39a092708be771e090dab2ed2f4fc698f2c04b30fa69b4eb1c428d9"
+  },
+  {
+    "id": "phil-phenomenon",
+    "url": "/audio/philosophy/phil-phenomenon.mp3",
+    "seconds": 51.345,
+    "sha256": "9ee0401a9f07bc0404ddc995ef719855edcae1c8a3eac5b437a6924f5c8b19d7"
+  },
+  {
+    "id": "phil-apriori",
+    "url": "/audio/philosophy/phil-apriori.mp3",
+    "seconds": 52.187,
+    "sha256": "101b48a95fbee6a75aad18c63277359c7d02573c4e30a76117c9137e913cbdd4"
+  },
+  {
+    "id": "phil-intuition",
+    "url": "/audio/philosophy/phil-intuition.mp3",
+    "seconds": 53.836,
+    "sha256": "05223bd43d9799b257e29e0578731a2737ab9f0f2cd180dd875fbf1b26d2a237"
+  },
+  {
+    "id": "phil-subject-object",
+    "url": "/audio/philosophy/phil-subject-object.mp3",
+    "seconds": 50.956,
+    "sha256": "b2695de574c929d6683284eb92d0d9f3bf99023b0a38cb3370cb91a154116a02"
+  }
+]

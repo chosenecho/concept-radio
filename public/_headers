@@ -1,9 +1,30 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/episodes/*
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes
+
 /audio/*
   Cache-Control: public, max-age=31536000, immutable
   Accept-Ranges: bytes
 
+/audio/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/audio/manifest-v2.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+/prototype-demo-data.js
+  Content-Type: text/javascript; charset=utf-8
+/prototype-demo-subtitles.js
+  Content-Type: text/javascript; charset=utf-8
+/prototype-mobile-radio-extension.js
+  Content-Type: text/javascript; charset=utf-8

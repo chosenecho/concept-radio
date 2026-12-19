@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.conceptradio.webprobe">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="Radio WebView test" android:debuggable="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false" android:usesCleartextTraffic="true">
+        <activity android:name=".WebProbe" android:exported="true"/>
+    </application>
+</manifest>

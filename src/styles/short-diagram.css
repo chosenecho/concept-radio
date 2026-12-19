@@ -1,0 +1,58 @@
+.short-diagram {
+  --sd-paper: var(--paper, #fbf7ec);
+  --sd-ink: var(--ink, #212f2c);
+  --sd-rule: var(--rule, #d6d0c0);
+  --sd-rust: var(--rust, #ad361c);
+  --sd-teal: #206965;
+  --sd-gold: #b37819;
+  --sd-glass: color-mix(in srgb, var(--sd-teal) 8%, var(--sd-paper));
+  margin: 0 auto 1rem;
+  max-width: 25rem;
+  color: var(--sd-ink);
+  background: var(--sd-paper);
+  letter-spacing: normal;
+}
+
+:root[data-theme="dark"] .short-diagram {
+  --sd-teal: #83d1c4;
+  --sd-gold: #e5b867;
+}
+
+.short-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 17px var(--font-sans, sans-serif);
+  fill: currentColor;
+}
+
+.short-diagram .sd-label {
+  font-size: 16px;
+  fill: var(--muted, #696559);
+}
+
+.short-diagram .sd-number {
+  font: bold 32px Georgia, var(--song, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.short-diagram .sd-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.short-diagram .sd-emphasis {
+  font: 700 19px var(--song, serif);
+}
+
+.short-diagram figcaption {
+  margin-top: .45rem;
+  padding: .55rem .8rem;
+  border-inline-start: 3px solid var(--sd-rust);
+  background: color-mix(in srgb, var(--sd-rust) 6%, transparent);
+  font: 500 .95rem/1.65 var(--song, serif);
+  text-align: start;
+  text-wrap: pretty;
+}

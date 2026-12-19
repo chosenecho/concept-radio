@@ -1,5 +1,8 @@
 import { brushes, ease, ink, teal, red, gold, paper } from '../design/_shared.mjs'
 
+import { still } from '../design/_sample-static.mjs'
+export const drawStill = ctx => still(ctx, 'weak')
+
 export const alt = '左侧紧密好友圈里三位好友先后递来完全相同的青色通知卡，叠成一叠仍是同一份消息；右侧远圈里的点头之交沿细虚线弱连接跨圈送来一张全新的金色星徽信封。'
 export const beats = [[0, 0], [2, .22], [4, .54], [6, .78]]
 

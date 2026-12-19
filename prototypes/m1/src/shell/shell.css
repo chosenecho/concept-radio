@@ -1,0 +1,355 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active {
+  opacity: 0.7;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.mx-root {
+  --base: #f9f6ee;
+  --text: #27302b;
+  --dim: #68695e;
+  --rule: #c8c5ba;
+  --tone: #ab361c;
+  --solid: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ebe9e2;
+  color: var(--text);
+  height: 100dvh;
+  gap: clamp(44px, 9vw, 176px);
+  color-scheme: light;
+}
+.mx-b {
+  --tone: #17695d;
+  background: #dfe8ea;
+}
+.mx-c {
+  --base: #f4f6f8;
+  --text: #152338;
+  --rule: #cdd4dc;
+  --dim: #536074;
+  --tone: #194dcc;
+  background: #e6e9ed;
+}
+.mx-device .zx-c-brand::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translate(2px, -2px) rotate(45deg);
+}
+.mx-root.mx-night,
+.mx-b dialog {
+  --base: #182622;
+  --text: #f6f5ea;
+  --dim: #b6c3c0;
+  --rule: #49605c;
+  --tone: #ffac88;
+  --solid: #192420;
+  color-scheme: dark;
+  background: #111b19;
+}
+.mx-b dialog,
+.mx-b.mx-night {
+  --base: #101d31;
+  --text: #eaf4ff;
+  --dim: #afc3d6;
+  --rule: #364454;
+  --tone: #a4eee7;
+  --solid: #092137;
+  background: #091323;
+}
+.mx-c.mx-night {
+  --base: #142038;
+  --tone: #92bfff;
+  --solid: #0e1a23;
+  background: #0d1321;
+}
+.mx-device {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.mx-desk {
+  display: none;
+}
+.mx-root audio {
+  display: none;
+}
+.mx-device .paper {
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+.mx-error {
+  background: #852510;
+  color: white;
+  border-radius: 6px;
+  padding: 14px;
+  position: absolute;
+  z-index: 5;
+  top: 12%;
+  left: 10%;
+  right: 10%;
+}
+.mx-sign,
+.mx-link,
+.mx-group,
+.mx-group button,
+.mx-list button,
+.mx-body header,
+.mx-body header button,
+.mx-close {
+  display: flex;
+  align-items: center;
+}
+.mx-sign {
+  font:
+    700 22px Georgia,
+    STSong,
+    serif;
+  gap: 10px;
+  letter-spacing: 0.12em;
+}
+.mx-sign svg {
+  color: var(--tone);
+}
+.mx-sign small {
+  font:
+    12px system-ui,
+    sans-serif;
+  color: var(--dim);
+  letter-spacing: 1px;
+  margin-left: auto;
+}
+.mx-desk h2 {
+  font:
+    700 clamp(25px, 2.6vw, 35px) 'Songti SC',
+    SimSun,
+    serif;
+  margin: 38px 0 18px;
+}
+.mx-desk h3,
+.mx-body h3 {
+  font-size: 13px;
+  margin: 24px 0 10px;
+  color: var(--dim);
+}
+.mx-list button {
+  width: 100%;
+  gap: 16px;
+  padding: 16px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.mx-list button:first-child {
+  border-top: 1px solid var(--rule);
+}
+.mx-list button[aria-pressed='true'],
+.mx-link {
+  color: var(--tone);
+}
+.mx-list small {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 5px;
+}
+.mx-list button > svg:last-child {
+  margin-left: auto;
+}
+.mx-group {
+  gap: 6px;
+  margin-top: 8px;
+}
+.mx-group button {
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  flex: 1;
+  min-height: 44px;
+  gap: 6px;
+  justify-content: center;
+}
+.mx-group button[aria-pressed='true'],
+.mx-close {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: var(--solid);
+}
+.mx-link {
+  min-height: 48px;
+  font-weight: 600;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.mx-root dialog {
+  width: min(100%, 450px);
+  max-width: 100%;
+  margin: auto auto 0;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--base);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.mx-root dialog::backdrop {
+  background: #06130f80;
+  backdrop-filter: blur(6px);
+}
+.mx-body {
+  padding: 8px 24px max(22px, env(safe-area-inset-bottom));
+}
+.mx-body header {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--base);
+  min-height: 64px;
+  z-index: 2;
+}
+.mx-body header button {
+  height: 44px;
+  width: 44px;
+  justify-content: center;
+}
+.mx-body h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.mx-body p {
+  line-height: 1.65;
+  color: var(--dim);
+  margin: 8px 0 18px;
+}
+.mx-close {
+  width: 100%;
+  min-height: 50px;
+  justify-content: center;
+  border-radius: 12px;
+  margin-top: 18px;
+  font-weight: 600;
+}
+.lab-viz {
+  text-align: center;
+  margin: 18px 0;
+}
+.lab-viz svg {
+  width: 90%;
+  max-height: 160px;
+}
+.lab-range {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.lab-range input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--tone);
+  height: 44px;
+}
+.mx-body output {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--tone);
+  margin: 10px 0;
+}
+.lab-cost button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-top: 9px;
+}
+.lab-cost button[aria-pressed='true'] {
+  border-color: var(--tone);
+  color: var(--tone);
+  outline: 1px solid var(--tone);
+}
+.lab-cost span {
+  display: flex;
+  justify-content: space-between;
+}
+.lab-cost i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  margin-top: 10px;
+}
+.lab-beetles {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 11px 4px;
+  padding: 22px 10px;
+  margin: 16px 0;
+  border-radius: 12px;
+}
+.lab-beetles i {
+  border: 1px solid #141a14;
+  width: 12px;
+  height: 16px;
+  border-radius: 50%;
+  justify-self: center;
+  box-shadow: 0 -4px 0 -2px #29221c;
+}
+@media (min-width: 810px) and (min-height: 640px) {
+  .mx-desk {
+    display: block;
+    width: clamp(300px, 29vw, 385px);
+    max-height: 94dvh;
+    overflow: auto;
+  }
+  .mx-device {
+    width: min(410px, 46vw);
+    height: min(90dvh, 875px);
+    border-radius: 38px;
+    box-shadow:
+      0 0 0 7px #242b2b,
+      0 0 0 9px #707470,
+      0 22px 75px #12211f30;
+  }
+  .mx-root dialog {
+    margin: auto;
+    border-radius: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,214 @@
+.paper {
+  --pa: #fbf7ec;
+  --ink: #212f2c;
+  --red: #ad361c;
+  --soft: #6a6458;
+  --line: #cec8b9;
+  --song: 'Songti SC', 'Noto Serif CJK SC', 'STSong', SimSun, serif;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--pa);
+  padding: 0 6%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.paper.pa-night {
+  --pa: #172521;
+  --ink: #f8efda;
+  --red: #ff9673;
+  --soft: #b3bbad;
+  --line: #46544d;
+}
+.paper > * {
+  flex-shrink: 0;
+}
+.paper header,
+.paper button,
+.paper nav,
+.paper nav span,
+.pa-time,
+.pa-controls,
+.pa-legend,
+.pa-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.paper button {
+  min-height: 44px;
+  min-width: 44px;
+  gap: 6px;
+}
+.paper header {
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.paper header .pa-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 21px var(--song);
+  letter-spacing: 3px;
+}
+.pa-brand svg,
+.pa-index span,
+.paper .pa-legend button {
+  color: var(--red);
+}
+.paper .pa-explore {
+  margin-left: auto;
+  font-size: 14px;
+  margin-right: 12px;
+}
+.pa-head {
+  text-align: center;
+  padding-top: clamp(12px, 2.7dvh, 26px);
+}
+.pa-index {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--soft);
+  gap: 12px;
+}
+.pa-index i {
+  height: 1px;
+  width: 20px;
+  background: var(--line);
+}
+.paper h1 {
+  margin: 8px 0 0;
+  font: 700 clamp(34px, 5dvh, 46px) / 1.2 var(--song);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+.paper .pa-image {
+  flex: 1 1 auto;
+  min-height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pa-plate {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.pa-image {
+  position: relative;
+}
+.pa-legend {
+  gap: 12px;
+  color: var(--soft);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+.pa-legend i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.pa-legend button {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pa-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(128px, 16dvh, 152px);
+}
+.pa-text p {
+  font: 500 clamp(18px, 2.42dvh, 22px) / 1.65 var(--song);
+  margin: 0;
+  text-wrap: balance;
+}
+.pa-time {
+  gap: 12px;
+  font:
+    13px Georgia,
+    serif;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.pa-time input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--red);
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.pa-time input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--red);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+}
+.pa-controls {
+  gap: 13%;
+  padding: 2px 0 clamp(14px, 2.7dvh, 28px);
+}
+.pa-controls button:nth-child(2) {
+  background: var(--red);
+  color: var(--pa);
+  height: 64px;
+  width: 64px;
+  border-radius: 50%;
+}
+.paper nav {
+  height: 66px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.paper nav > * {
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.paper nav span {
+  color: var(--red);
+  font-weight: 600;
+}
+.paper nav svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.75;
+}
+@keyframes pa-motion {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.pa-charge {
+  animation: pa-motion linear infinite;
+}
+@media (max-height: 760px) {
+  .paper header {
+    height: 50px;
+  }
+  .pa-head {
+    padding-top: 12px;
+  }
+  .paper h1 {
+    font-size: 32px;
+  }
+  .pa-controls button:nth-child(2) {
+    height: 55px;
+    width: 55px;
+  }
+  .pa-controls {
+    padding-bottom: 12px;
+  }
+  .paper nav {
+    height: 58px;
+  }
+}

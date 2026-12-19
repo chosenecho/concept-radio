@@ -1,5 +1,8 @@
 import { brushes, ease, ink, teal, red, gold, paper } from '../design/_shared.mjs'
 
+import { still } from '../design/_sample-static.mjs'
+export const drawStill = ctx => still(ctx, 'delay')
+
 export const alt = '左侧淋浴调温旋钮连着一根长长的蜿蜒水管通向右侧花洒。因为管道延迟，拧向热水后花洒出的仍是冷水，手等不及继续猛拧，结果滚烫热水迟迟涌出又慌忙猛拧冷水。温度柱和波形在目标虚线上下剧烈来回过冲。'
 export const beats = [[0, 0], [2, .26], [4, .56], [6, .78]]
 

@@ -23,6 +23,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"],
-  "exclude": ["src/__tests__"]
+  "include": ["src", "prototypes/m1/src"],
+  "exclude": ["tests/web"]
 }

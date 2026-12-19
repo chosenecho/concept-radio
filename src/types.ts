@@ -18,7 +18,11 @@ export type DisciplineId =
   | 'design'
   | 'geopolitics'
   | 'vibecoding'
-  | 'frontend';
+  | 'frontend'
+  | 'backend'
+  | 'swe'
+  | 'cs-systems'
+  | 'algorithms';
 
 export type DiagramKind = string;
 
@@ -36,7 +40,28 @@ export interface CrossLink {
   why: string;
 }
 
+export interface Episode {
+  diagramParts?: readonly HighlightPart[];
+  episodeId: string;
+  termIds: readonly string[];
+  scriptSha256: string;
+  deconstruct: readonly string[];
+  enTerm?: string;
+  termId: string;
+  title: string;
+  revision: string;
+  audioUrl: string;
+  duration: number;
+  sha256: string;
+  cues: readonly { id: string; paragraph: number; text: string; start: number; end: number }[];
+  sources: readonly { title: string; url: string }[];
+  stageStarts: number[];
+  timings: [number, number][][];
+}
+
 export interface TermEntry {
+  episode?: Episode;
+  recording?: Pick<Episode, 'revision' | 'duration' | 'stageStarts' | 'timings'> & { sentences: string[][]; timingQuality?: string };
   id: string;
   discipline: DisciplineId;
   level: 1 | 2 | 3;
