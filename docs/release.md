@@ -1,5 +1,7 @@
 # 本地发布预检、归档与回退
 
+从 0.1.1 起，Pages 上传须在该版本仓库根目录执行，确保一并编译 functions/assets 下的音频范围请求处理器。dist 归档只含静态文件，回退时需配套使用发布提交的 functions 目录。主域名由 concept-radio-saas-proxy 转发到 concept-radio.pages.dev。核验两处 MP3 的 206 响应和续听位置。
+
 在仓库根目录运行。所有命令只操作本地文件。版本号用于标记一套构建产物，不会修改 package.json、打 Git 标签或部署站点。
 
 ## 预检
