@@ -37,3 +37,11 @@ local-tts/
 .vitest/
 __pycache__/
 *.pyc
+
+# Local verification, listening runs and generated artwork previews
+/.playwright-cli/
+/.verification/
+/results/
+/概念配图清单.csv
+/概念配图盘点.html
+/概念配图预览/
