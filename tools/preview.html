@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>概念电台 · 独立预览</title>
+    <style>
+      body {
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        background: #f6f7f5;
+        color: #242c27;
+        margin: 0;
+      }
+      main {
+        max-width: 640px;
+        margin: 5vh auto;
+        padding: 20px;
+      }
+      header,
+      output {
+        color: #356b4d;
+      }
+      h1 {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      button {
+        color: white;
+        background: #356b4d;
+        border: none;
+        min-height: 44px;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font: inherit;
+      }
+      canvas,
+      img,
+      audio,
+      input {
+        width: 100%;
+        accent-color: #356b4d;
+      }
+      img,
+      canvas {
+        border-radius: 14px;
+        background: #f9f3e6;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      #issue {
+        color: #95381c;
+      }
+      input {
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>概念电台　/　本地独立预览</header>
+      <h1></h1>
+      <section id="audio" hidden></section>
+      <section id="illustration" hidden>
+        <div id="motion" hidden>
+          <canvas width="640" height="400"></canvas>
+          <input
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="动画进度"
+          />
+          <nav>
+            <button id="toggle">播放</button><output>0%</output>
+            <label
+              >预览时长
+              <select>
+                <option>5</option>
+                <option selected>10</option>
+                <option>30</option>
+                <option>60</option>
+                <option>120</option>
+              </select>
+              秒</label
+            >
+            <button id="download">保存当前帧</button>
+          </nav>
+        </div>
+        <div id="still" hidden>
+          <h2>静态封面</h2>
+          <img alt="静态封面" />
+        </div>
+      </section>
+      <p id="issue" role="alert"></p>
+    </main>
+    <script type="application/json" id="data">
+      __PREVIEW__
+    </script>
+    <script type="module" src="/tools/preview-client.js"></script>
+  </body>
+</html>

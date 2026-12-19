@@ -1,6 +1,7 @@
 """Run after npm run build. Requires Python Playwright and Chromium."""
 
 import json
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -9,6 +10,39 @@ from playwright.sync_api import sync_playwright
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # SimpleHTTPRequestHandler ignores Range. Chromium then restarts short
+        # MP3s at zero when seeking, masking the actual player state.
+        request = self.headers.get("Range")
+        path = Path(self.translate_path(self.path))
+        if path.suffix != ".mp3" or not path.is_file():
+            return super().do_GET()
+        size = path.stat().st_size
+        start, end = 0, size - 1
+        if request:
+            match = re.fullmatch(r"bytes=(\d+)-(\d*)", request)
+            if not match:
+                self.send_error(416)
+                return
+            start = int(match[1])
+            end = min(end, int(match[2] or end))
+            if start > end:
+                self.send_error(416)
+                return
+        self.send_response(206 if request else 200)
+        self.send_header("Content-Type", "audio/mpeg")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if request:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with path.open("rb") as f:
+            f.seek(start)
+            try:
+                self.wfile.write(f.read(end - start + 1))
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
     def log_message(self, *args):
         pass
 
@@ -112,8 +146,8 @@ def exercise(browser, url, width):
     print("PASS", width, first)
 
 
-if __name__ == "__main__":
-    dist = Path(__file__).resolve().parents[1] / "dist"
+def verify(dist):
+    global catalog
     catalog = json.loads((dist / "catalog.json").read_text(encoding="utf8"))
     assert (dist / "index.html").exists()
     with (
@@ -137,7 +171,7 @@ if __name__ == "__main__":
           const ctx=canvas.getContext('2d')
           for(const file of files){
             const scene=await import(file)
-            for(const t of [0,.25,.5,.75,1]){
+            for(let i=0;i<=60;i++){ const t=i/60;
               ctx.reset()
               try{scene.draw(ctx,t)}catch(e){throw Error(file+' '+t+' '+e)}
             }
@@ -145,6 +179,10 @@ if __name__ == "__main__":
         }""",
             scenes,
         )
-        print("PASS", len(scenes), "scenes, five draw calls each")
+        print("PASS", len(scenes), "scenes, 61 draw calls each")
         browser.close()
         server.shutdown()
+
+
+if __name__ == "__main__":
+    verify(Path(__file__).resolve().parents[1] / "dist")

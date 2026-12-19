@@ -27,7 +27,7 @@ export function libraryViews({
             '" data-action="filterBy(' +
             i +
             ')">' +
-            x +
+            escapeHtml(x) +
             '</button>',
         )
         .join('') +
@@ -47,12 +47,12 @@ export function libraryViews({
       '<span>' +
       tracks[i].length +
       ' 个概念</span></div><b>' +
-      lists[i] +
+      escapeHtml(lists[i]) +
       '</b><small>' +
-      pair.join(' · ') +
+      escapeHtml(pair.join(' · ')) +
       '</small></button><button class=heart aria-label="' +
       (saved.has(i) ? '取消收藏' : '收藏') +
-      lists[i] +
+      escapeHtml(lists[i]) +
       '" data-action="saveList(' +
       i +
       ')">' +
@@ -63,7 +63,7 @@ export function libraryViews({
   function home() {
     return (
       '<div class=library><header><h1>概念电台</h1><strong>Concept Radio</strong></header><div class="search-wrap"><input id="search" placeholder="搜索主题或概念" value="' +
-      escapeHtml(searchText).replaceAll('"', '&quot;') +
+      escapeHtml(searchText) +
       '" data-search><button aria-label="清空搜索" data-action="clearSearch()">×</button></div><div id="results"></div></div>'
     );
   }
@@ -98,11 +98,11 @@ export function libraryViews({
                 ')">' +
                 conceptArt(i, j) +
                 '<span>' +
-                tracks[i][j] +
+                escapeHtml(tracks[i][j]) +
                 '<small>' +
-                lists[i] +
+                escapeHtml(lists[i]) +
                 '</small></span></button><button aria-label="更多操作 ' +
-                tracks[i][j] +
+                escapeHtml(tracks[i][j]) +
                 '" data-action="options(' +
                 id +
                 ',-1)">⋯</button></div>'
@@ -127,9 +127,9 @@ export function libraryViews({
           ')">' +
           conceptArt(ri, rj, 'poster') +
           '<span><small>继续收听</small><b>' +
-          tracks[ri][rj] +
+          escapeHtml(tracks[ri][rj]) +
           '</b><small>' +
-          lists[ri] +
+          escapeHtml(lists[ri]) +
           '</small></span>' +
           icon('play') +
           '</button>'

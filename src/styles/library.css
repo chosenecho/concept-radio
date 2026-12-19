@@ -1,0 +1,245 @@
+.library header {
+  margin: 18px 0 10px;
+  min-height: 44px;
+}
+.library header:first-child {
+  margin: 0 0 15px;
+}
+.library strong {
+  font:
+    italic 1.0625rem Georgia,
+    serif;
+}
+.library header button {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.library .create-list {
+  color: var(--accent);
+}
+.search-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 25px;
+}
+#search {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  padding: 0 16px;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+}
+#search::placeholder {
+  color: var(--muted);
+}
+#search:placeholder-shown + button {
+  visibility: hidden;
+}
+
+/* Confine any number of categories to one independently scrollable row. */
+.filters {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  margin: 10px 0 13px;
+}
+.filters button {
+  flex: 1 0 auto;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--muted);
+  position: relative;
+}
+.filters [aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.filters [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 13px;
+  margin-bottom: 18px;
+}
+.tile,
+.print {
+  position: relative;
+}
+.topicLink {
+  display: block;
+  width: 100%;
+  font-size: clamp(0.875rem, 4vw, 1rem);
+  outline-offset: 2px;
+}
+.poster {
+  width: 100%;
+  display: block;
+  border-radius: 15px;
+}
+.topicLink b {
+  margin: 9px 0 4px;
+  line-height: 1.35;
+}
+.print span {
+  position: absolute;
+  bottom: 7px;
+  left: 9px;
+  font-size: 0.6875rem;
+  color: white;
+  background: #14241d99;
+  padding: 2px 6px;
+  border-radius: 7px;
+}
+.tile .heart {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: white;
+  filter: drop-shadow(0 1px 3px #0008);
+}
+.heart svg {
+  width: 20px;
+}
+.empty,
+#results > .row,
+.resume,
+.blank,
+.own-list,
+.hero,
+.play-all {
+  background: var(--surface);
+  border-radius: 16px;
+}
+.empty {
+  margin: 12px 0 22px;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+#results > .row {
+  border: 1px solid var(--line);
+  margin: 9px 0;
+  padding: 9px 10px;
+}
+#results > .row .grow {
+  font-weight: 650;
+}
+#results > .row button:not(.grow) {
+  color: var(--muted);
+}
+.concept-thumb {
+  width: 60px;
+  flex: none;
+  border-radius: 8px;
+}
+
+.resume,
+.blank {
+  width: 100%;
+  padding: 16px;
+}
+.resume .poster {
+  width: 24%;
+  border-radius: 12px;
+}
+.resume span,
+.own-list > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.resume b {
+  margin: 5px 0;
+  font-size: 1.125rem;
+}
+.resume > svg:last-child,
+.round {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+}
+.resume > svg:last-child {
+  padding: 11px;
+  width: 44px;
+  height: 44px;
+}
+.blank {
+  color: var(--muted);
+  min-height: 96px;
+  font-size: 0.875rem;
+}
+.own-list {
+  min-height: 64px;
+  padding-inline: 8px;
+  margin-bottom: 6px;
+}
+.playlist-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  font-size: 1.4375rem;
+  color: var(--accent);
+}
+.chevron {
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.hero {
+  margin: 18px 0 24px;
+  padding: 14px;
+  gap: 19px;
+}
+.hero .art {
+  width: 32%;
+}
+.play-all {
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 12px;
+  font-weight: 650;
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.round svg {
+  width: 17px;
+}
+.trackrow {
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.trackrow .track {
+  flex: 1;
+  gap: 9px;
+  border-bottom: 0;
+  font-weight: 550;
+}
+.trackrow .num {
+  display: none;
+}
+.trackrow small {
+  font-size: 0.6875rem;
+}

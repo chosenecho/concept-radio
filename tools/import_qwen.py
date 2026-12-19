@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import re
+from prepare_audio import approved
+from validate_media import validate_timing
 
 from align_audio_qwen import load_aligner, map_items_to_sentences
 
@@ -23,13 +24,7 @@ parser.add_argument("--concept", required=True)
 args = parser.parse_args()
 BASE = args.batch.resolve()
 key = args.concept
-if not re.fullmatch(r"CR-[0-9]{4}", key):
-    parser.error("Invalid concept ID")
-(folder,) = (ROOT / "content/concepts").glob(key + "-*")
-meta = json.loads((folder / "concept.json").read_text(encoding="utf-8-sig"))
-script = (folder / "script.txt").read_text(encoding="utf-8-sig").strip()
-fingerprint = hashlib.sha256(script.encode()).hexdigest()
-assert script and meta["id"] == key and meta["review"]["script"] == fingerprint
+folder, script, fingerprint = approved(key)
 sentences = [[line.strip() for line in script.splitlines() if line.strip()]]
 cache = BASE / "player-alignment"
 if not args.check:
@@ -47,6 +42,7 @@ for spk in ("Ryan", "Serena"):
     digest = sha(src)
     m = json.loads(src.with_suffix(".json").read_text(encoding="utf8"))
     assert digest == m["mp3Sha256"] and m["scriptSha256"] == fingerprint
+    assert m.get("voice", spk) == spk and m.get("tempoFactor", 1.3) == 1.3
     cp = cache / f"{key}-{spk}.json"
     if cp.exists():
         track = json.loads(cp.read_text(encoding="utf8"))
@@ -177,6 +173,7 @@ for spk in ("Ryan", "Serena"):
         len(sentence) for group in sentences for sentence in group
     ]
     assert list(map(len, track["ends"])) == list(map(len, sentences))
+    validate_timing(src, track)
     tracks.append((src, track))
 for src, track in tracks:
     dst = folder / "audio" / ("male.mp3" if track["voice"] == "Ryan" else "female.mp3")

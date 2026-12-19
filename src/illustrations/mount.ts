@@ -1,8 +1,8 @@
 import { illustrationFor } from './registry';
-import { progressAt } from './progress';
+import { progressAt, type Scene } from './progress';
 
 type Entry = { id: string; duration: number; lines: { start: number }[] };
-let cleanup: () => void = () => {};
+let cleanup: (() => void) | undefined;
 
 export function mountScene(
   canvas: HTMLCanvasElement | null,
@@ -11,63 +11,108 @@ export function mountScene(
   visible: () => boolean,
   position: () => number,
 ) {
-  cleanup();
+  cleanup?.();
   if (!canvas) return;
-  const target = canvas,
-    ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const episode = { cues: entry.lines, duration: entry.duration };
-  let active = true,
-    frame = 0,
-    start = performance.now();
+  const target = canvas;
   target.hidden = true;
-  void illustrationFor(entry.id)?.()
-    .then((scene) => {
-      if (!active || !target.isConnected) return;
-      target.setAttribute('aria-label', scene.alt);
-      target.dataset.scene = entry.id;
-      const paint = (now: number) => {
-        if (!active || !target.isConnected) return;
-        if (!target.hidden && visible()) {
-          const elapsed = audio.paused
-            ? 0
-            : Math.min(0.35, (now - start) / 1000);
-          const time =
-            (audio.readyState ? audio.currentTime : position()) +
-            elapsed * audio.playbackRate;
-          ctx.save();
-          try {
-            ctx.setTransform(1.25, 0, 0, 1.25, 0, 0);
-            ctx.fillStyle = '#f9f3e6';
-            ctx.fillRect(0, 0, 640, 400);
-            scene.draw(
-              ctx,
-              Math.min(1, Math.max(0, progressAt(scene, episode, time))),
-            );
-          } catch (error) {
-            console.warn('场景渲染失败', entry.id, error);
-          } finally {
-            ctx.restore();
-          }
-          start = now;
-        }
-        frame = requestAnimationFrame(paint);
-      };
-      target.hidden = reduced.matches;
-      frame = requestAnimationFrame(paint);
-    })
-    .catch((error) => console.warn('保留静态图', entry.id, error));
-  const onReduced = () => {
-    target.hidden = reduced.matches;
-    start = performance.now();
-  };
-  reduced.addEventListener('change', onReduced);
+  const load = illustrationFor(entry.id);
+  if (!load) return;
 
-  cleanup = () => {
-    active = false;
-    cancelAnimationFrame(frame);
-    reduced.removeEventListener('change', onReduced);
-  };
-  return cleanup;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  let scene: Scene | undefined;
+  let ctx: CanvasRenderingContext2D | null;
+  let frame: number | undefined;
+  let waiting = false;
+
+  function cancelFrame() {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+  }
+
+  function stop() {
+    if (signal.aborted) return;
+    listeners.abort();
+    cancelFrame();
+    target.hidden = true;
+    delete target.dataset.scene;
+    if (cleanup === stop) cleanup = undefined;
+  }
+
+  function render() {
+    cancelFrame();
+    if (signal.aborted) return;
+    if (!target.isConnected) return stop();
+    if (reduced.matches || !visible() || !scene || !ctx) {
+      target.hidden = true;
+      return;
+    }
+
+    // Only reveal a complete frame. The cover stays underneath the canvas.
+    try {
+      const time = audio.readyState ? audio.currentTime : position();
+      const episode = { cues: entry.lines, duration: entry.duration };
+      ctx.save();
+      try {
+        ctx.setTransform(1.25, 0, 0, 1.25, 0, 0);
+        ctx.fillStyle = '#f9f3e6';
+        ctx.fillRect(0, 0, 640, 400);
+        scene.draw(ctx, progressAt(scene, episode, time));
+      } finally {
+        ctx.restore();
+      }
+      if (target.hidden) {
+        target.dataset.scene = entry.id;
+        target.hidden = false;
+      }
+    } catch (error) {
+      stop();
+      console.warn('场景渲染失败', entry.id, error);
+      return;
+    }
+    if (!audio.paused && !audio.seeking && !waiting && audio.readyState >= 3) {
+      frame = requestAnimationFrame(render);
+    }
+  }
+
+  function mediaChanged(event: Event) {
+    if (event.type === 'waiting') waiting = true;
+    if (event.type === 'playing' || event.type === 'seeked') waiting = false;
+    render();
+  }
+
+  cleanup = stop;
+  reduced.addEventListener('change', render, { signal });
+  target
+    .closest('.panel-track')
+    ?.addEventListener('panelchange', render, { signal });
+  for (const type of [
+    'loadedmetadata',
+    'playing',
+    'waiting',
+    'pause',
+    'seeking',
+    'seeked',
+    'ended',
+  ]) {
+    audio.addEventListener(type, mediaChanged, { signal });
+  }
+
+  async function start() {
+    try {
+      ctx = target.getContext('2d');
+      if (!ctx) return stop();
+      scene = await load();
+      if (signal.aborted) return;
+      target.setAttribute('aria-label', scene.alt);
+      render();
+    } catch (error) {
+      if (signal.aborted) return;
+      stop();
+      console.warn('保留静态图', entry.id, error);
+    }
+  }
+  void start();
+  return stop;
 }

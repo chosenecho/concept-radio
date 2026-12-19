@@ -7,4 +7,4 @@
 3. **选静态图。** 选最能代表概念的一帧，必要时调整构图。缩小后仍要看得清主体。
 4. **看成品。** 静音看一遍连续画面，检查动作、遮挡和可能的误解。录音就绪后，在播放器里切换两种声音，检查暂停、拖动和静态回退。
 
-试画放在 `.local/production/<编号>/illustration/`。本篇 `illustration/` 只交付 scene.mjs 和 cover.png。[模块接口](../PDR.md#5-内容和资源契约) 见 PDR。用 `npm.cmd run review` 联调，未验证的项目明确列出。
+试画放在 `.local/production/<编号>/illustration/`。本篇 `illustration/` 只交付 scene.mjs 和 cover.png。[模块接口](../PDR.md#5-内容和资源契约) 见 PDR。启动 `npm.cmd run review`，在 `/preview/illustration/<编号>` 独立看动作、拖动进度、保存候选帧。封面保持 8∶5，确认后放入 cover.png。音频完成后回首页联调，未验证的项目明确列出。

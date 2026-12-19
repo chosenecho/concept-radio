@@ -7,4 +7,4 @@
 3. **对齐。** 按最终 MP3 分别生成逐句时间轴。核对原文、句序、文件摘要和结束时间。估算的句界标为待复核。
 4. **校听。** 以播放器正常速度听完两版，检查错漏、断句、杂音和截尾。返修后重新对齐并复听。无法试听时明确写“未校听”。
 
-原音与缓存放在 `.local/production/<编号>/audio/`。按 [导入说明](../PDR.md#6-内容生产与验收) 交付到本篇 `audio/`，男声用 male.mp3 和 male.json，女声用 female.mp3 和 female.json。说明校听范围和遗留问题。
+原音与缓存放在 `.local/production/<编号>/audio/<批次>/`。按 [导入说明](../PDR.md#6-内容生产与验收) 交付到本篇 `audio/`，男声用 male.mp3 和 male.json，女声用 female.mp3 和 female.json。启动 `npm.cmd run review`，在 `/preview/audio/<编号>` 独立试听。执行 `npm.cmd run check:media` 检查解码时长。说明校听范围和遗留问题。

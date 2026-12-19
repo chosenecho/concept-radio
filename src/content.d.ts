@@ -13,7 +13,13 @@ declare module 'virtual:radio' {
   }[];
   export const items: Record<
     string,
-    { id: string; term: string; cover: string; voices: Voice[] }
+    {
+      id: string;
+      term: string;
+      scriptSha256: string;
+      cover: string;
+      voices: Voice[];
+    }
   >;
   export const scenes: Record<
     string,

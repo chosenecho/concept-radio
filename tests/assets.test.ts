@@ -16,5 +16,17 @@ it('loads both voices and one illustration per unique published ID', async () =>
     expect(scene.alt).toBeTruthy();
     expect(scene.draw).toBeTypeOf('function');
     expect(Array.isArray(scene.beats)).toBe(true);
+    let previous = -1,
+      progress = 0;
+    for (const [cue, value] of scene.beats) {
+      expect(
+        Number.isInteger(cue) &&
+          cue > previous &&
+          cue < item.voices[0].lines.length,
+      ).toBe(true);
+      expect(value >= progress && value <= 1).toBe(true);
+      previous = cue;
+      progress = value;
+    }
   }
 });

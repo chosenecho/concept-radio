@@ -43,11 +43,11 @@ git rev-list --left-right --count HEAD...origin/main
 | 找节目 | 首页按专题的分类筛选。搜索匹配主题名和概念名 | 切换分类、清空搜索、无结果和返回列表 |
 | 开始播放 | 点单篇或从主题、歌单全部播放。底栏保留当前节目 | 播放顺序来自本次选择，收起播放器后声音持续 |
 | 看图或读稿 | 播放器在图解与全文之间切换，可点句跳转，滚动后可回到当前句 | 触摸横滑、鼠标操作、纵向阅读和进度拖动互不抢占 |
-| 调整播放 | 支持倍速、列表循环、单个循环和顺序播放。切换 Serena 或 Ryan 时按原进度比例换算位置 | 换声后时长、字幕、音频源同步，末篇行为匹配当前模式 |
+| 调整播放 | 支持倍速、列表循环、单个循环和顺序播放。切换 Serena 或 Ryan 时按句序和句内进度换算位置 | 换声后时长、字幕、音频源同步，末篇行为匹配当前模式 |
 | 管理个人内容 | “我的”提供继续收听、最近收听、收藏主题和自建歌单 | 刷新、重复添加、空歌单、取消收藏及最近记录上限 50 |
 | 遇到异常 | 音频加载失败时提供重试，动画加载失败时保留静态图 | 断网重试、减少动态效果、系统明暗切换和窄屏布局 |
 
-[本地存储模块](src/app/storage.js) 将进度、收藏、歌单及当时的专题和概念编号顺序保存在 concept-radio-v3。重排后按专题 ID 和概念 ID 恢复位置。已移除的引用会从当前列表移除，迁移前保留一次本地备份。联调使用独立的 concept-radio-review。旧库 v2 记录原样保留，新库不继承旧编号的播放记录。
+[本地存储模块](src/app/storage.js) 在 concept-radio-v4 中按概念编号保存句序、句内比例和稿件摘要。同一概念在不同专题共享进度，歌单和最近收听按概念去重，队列保留来源专题。稿件正文变化后从头播放。联调使用 concept-radio-review-v4。首次成功迁移会保留原 v3 及备份，旧库 v2 不参与迁移。详见 [数据迁移](docs/architecture.md#5-个人数据和迁移)。
 
 ## 4. 目录结构
 
@@ -95,13 +95,27 @@ content/
 ## 6. 内容生产与验收
 
 1. 按 [概念写作](sop/concept.md) 交稿。用户确认后，AI 运行 `npm.cmd run content -- CR-0001`，把返回的 script 摘要写入 concept.json 的 review.script。
-2. [音频](sop/audio.md) 和 [动态插画](sop/illustration.md) 并行制作，各自只改本篇对应子目录。音频批次放在 .local/production/CR-0001/audio。其 tempo-1.3x 下放 CR-0001-Ryan.mp3、CR-0001-Serena.mp3 和各自同名 JSON，记录 mp3Sha256、scriptSha256 和 model。运行以下命令导入，再加 --check 核对。重新制音时清掉对应的 player-alignment 旧缓存。
+2. [音频](sop/audio.md) 和 [动态插画](sop/illustration.md) 并行制作。执行 `npm.cmd run review`，在终端给出的本地地址后加 `/preview/audio/CR-0001` 或 `/preview/illustration/CR-0001`。替换为目标编号。独立预览从单篇目录读文件，允许只有一条音轨、一个动画或一张封面，无需专题和另一组素材。播放器联调仍使用根路径。
+3. 执行 `npm.cmd run check:media` 检查已有成片和封面。时间轴须递增，末句与解码时长误差最多 80 毫秒。封面要求可解码、宽高比 8∶5。时长偏离 1～2 分钟仅提示。盘点摘要不代表已完成实际解码与校听。
+
+### 音频制作与导入
+
+命令中的编号、批次目录、模型路径按实际替换。使用 [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) 时，在装有 qwen-tts、torch、soundfile 的环境执行第一条命令并指定已下载的本地模型目录。可用 `--device cuda:0` 指定设备，默认 CPU。编码需要 FFmpeg。首次对齐需要带 qwen_asr、torch、numpy 的环境和本地 Qwen3-ForcedAligner-0.6B 缓存。本机对齐环境可使用 `local-tts/align-venv/Scripts/python.exe`。
 
 ~~~powershell
-python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch .local/production/CR-0001/audio
+$batch = '.local/production/CR-0001/audio/take-01'
+python -B -X utf8 tools/prepare_audio.py --concept CR-0001 --batch $batch --model C:/models/Qwen3-TTS-12Hz-1.7B-CustomVoice
+python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch $batch
+python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch $batch --check
 ~~~
 
-3. 编入专题后，执行 `npm.cmd run review` 联调已审稿且素材齐全的节目。估算句界必须逐句复核，修正后将对应音轨和缓存的 timingQuality 从 estimated-review-required 改为 manually-reviewed。用户确认成品后，AI 再运行单篇盘点，将 final 摘要写入 review.final。改稿会使原审稿和录音失效，更换素材需重新验收。
+- 制作脚本先核对审稿摘要。raw 下保留 CR-0001-Ryan.wav、CR-0001-Serena.wav 和同名 JSON。使用现有原音时，JSON 记录 model、voice、scriptSha256、wavSha256 和 tempoFactor 数值 1，省略 --model。制音脚本拒绝覆盖已有成片批次。返修另建批次。
+- tempo-1.3x 保存保调加速后的 MP3 及含 mp3Sha256 的同名元数据。已有此格式的成片直接导入，避免重复加速。导入会更新正式单篇 audio 目录，核对批次后再运行。--check 仅复核缓存和交付版本。
+- 估算句界必须逐句复核，修正后将对应音轨和 player-alignment 缓存的 timingQuality 从 estimated-review-required 改为 manually-reviewed。
+
+### 成品验收
+
+编入专题后，从联调模式首页检查双声线、字幕、图解与静态回退。用户确认成品后，AI 再运行单篇盘点，将 final 摘要写入 review.final。改稿会使原审稿和录音失效，更换素材需重新验收。目录、专题和审核记录仍按文件维护。
 
 ## 7. 验证与已知限制
 
@@ -115,6 +129,6 @@ main 保存可继续开发的集成版本。功能和原型可用短期分支与
 
 当前 package.json 仍为 0.0.0，无正式版本标签。下一次经确认发布时再定版本号、记录提交、构建清单摘要和部署标识，并为实际发布的提交打标签。内容变化可通过稿件 ID、音色和 SHA-256 单独追踪。版本号、catalogVersion 和音频摘要分别服务于发布、用户数据迁移和资源识别。
 
-当前只提供本地构建和预览命令。旧 deploy 命令依赖已移除的内测目录，不能复现线上 Worker 和 Pages 的两步发布，已随旧流程移除。下一次发布前核对 [Wrangler 配置](wrangler.jsonc)、Pages 实际生产源及音频路由。确认构建产物范围，验证首页、脚本、音频范围请求、字幕和缓存，再按授权发布。
+已提供 [本地版本预检、归档、校验和回退](docs/release.md)。版本号独立于 package.json。首次没有历史基线时需人工核对预期篇目，后续按最近一次本地归档或回退检查差异。旧 deploy 命令依赖已移除的内测目录，不能复现线上 Worker 和 Pages 的两步发布，已随旧流程移除。下一次发布前核对 [Wrangler 配置](wrangler.jsonc)、Pages 实际生产源及音频路由。确认构建产物范围，验证首页、脚本、音频范围请求、字幕和缓存，再按授权发布。
 
 回退前记录当前部署和清单。恢复上一个已验证的前端产物及对应资源路径，保留旧摘要文件供缓存中的页面使用。检查新版写入的本地数据能否被旧版读取，避免通过清空用户记录解决迁移问题。最后复测首页、两种声音、续听及字幕。

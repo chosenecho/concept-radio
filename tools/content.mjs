@@ -97,7 +97,13 @@ function inspect(dir, id, meta) {
         last = end;
         return { text, start, end };
       });
-      row.voices.push({ voice, lines, duration: last, gender });
+      row.voices.push({
+        voice,
+        lines,
+        duration: last,
+        gender,
+        sha256: t.sha256,
+      });
       if (t.timingQuality === 'estimated-review-required')
         row.issues.push(voice + ' 时间轴待复核');
     } catch (e) {
@@ -188,7 +194,7 @@ export function moduleSource({ topics, entries }) {
   const imports = [],
     scenes = [],
     items = [];
-  entries.forEach(({ folder, id, title, voices }, i) => {
+  entries.forEach(({ folder, id, title, scriptHash, voices }, i) => {
     const file = (name) =>
       JSON.stringify('/content/concepts/' + folder + '/' + name);
     const url = (name) => file(name + '?url&no-inline');
@@ -210,7 +216,9 @@ export function moduleSource({ topics, entries }) {
     });
     items.push(
       JSON.stringify(id) +
-        ':{id:' +
+        ':{scriptSha256:' +
+        JSON.stringify(scriptHash) +
+        ',id:' +
         JSON.stringify(id) +
         ',term:' +
         JSON.stringify(title) +

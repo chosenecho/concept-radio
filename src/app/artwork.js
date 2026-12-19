@@ -34,8 +34,18 @@ export function conceptArt(i, j, cls = 'concept-thumb') {
 export function escapeHtml(s) {
   const d = document.createElement('div');
   d.textContent = s;
-  return d.innerHTML;
+  return d.innerHTML.replaceAll('"', '&quot;');
 }
+export const button = (label, k, action, c = '') =>
+  '<button class="' +
+  c +
+  '" aria-label="' +
+  label +
+  '" data-action="' +
+  action +
+  '">' +
+  icon(k) +
+  '</button>';
 export function poster(i, cls = 'poster') {
   return conceptArt(i, 0, cls);
 }

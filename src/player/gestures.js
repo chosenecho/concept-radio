@@ -42,9 +42,17 @@ export function bindGestures(main, getFull, panel, setPanel, expand) {
       touch.center &&
       Math.abs(dx) > 40 &&
       Math.abs(dx) > Math.abs(dy) * 1.15
-    )
+    ) {
+      if (e.cancelable) e.preventDefault();
       setPanel(dx < 0 ? 1 : 0);
-    else if (!getFull() && dy < -50) expand();
+    } else if (!getFull() && dy < -50) {
+      if (e.cancelable) e.preventDefault();
+      expand();
+    }
+    finishPanelDrag();
+    touch = null;
+  };
+  main.ontouchcancel = () => {
     finishPanelDrag();
     touch = null;
   };
@@ -65,8 +73,10 @@ export function bindGestures(main, getFull, panel, setPanel, expand) {
     mouseDrag = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.15) {
       setPanel(dx < 0 ? 1 : 0);
+    }
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
       suppressDragClick = true;
-      setTimeout(() => (suppressDragClick = false), 100);
+      setTimeout(() => (suppressDragClick = false), 0);
     }
     finishPanelDrag();
   });

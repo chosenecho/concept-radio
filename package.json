@@ -4,13 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "release": "node tools/release.mjs",
+    "check:media": "python -B -X utf8 tools/validate_media.py",
+    "test:browser": "python -B -X utf8 tests/browser.py && python -B -X utf8 tests/regression.py",
     "content": "node tools/content.mjs",
     "review": "vite --mode review",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "oxlint src tests vite.config.ts"
+    "lint": "oxlint src tests tools vite.config.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
