@@ -1,4 +1,12 @@
 import { illustrationFor } from '../listen-art';
+import batchA from '../listen-art/atlasA/mapping.json';
+import batchB from '../listen-art/atlasB/mapping.json';
+import batchC from '../listen-art/atlasC/mapping.json';
+import atlas from '../listen-art/atlas/mapping.json';
+import early from '../listen-art/early/mapping.json';
+import batchAmap from '../listen-art/batchA/mapping.json';
+import batchBmap from '../listen-art/batchB/mapping.json';
+import batchCmap from '../listen-art/batchC/mapping.json';
 
 const scenes: Readonly<Record<string, readonly string[]>> = {
   'cr-029': ['math-bayesian-update'],
@@ -18,19 +26,23 @@ const scenes: Readonly<Record<string, readonly string[]>> = {
   'cr-127': ['math-derivative-gradient'],
   'cr-128': ['math-integral-accumulation'],
   'cr-129': ['algo-big-o'],
-  'cr-130': ['algo-compression-huffman'],
   'cr-143': ['des-form-follows-function'],
+  'cr-144': ['cr-144'],
   'cr-147': ['des-visual-hierarchy', 'des-negative-space'],
   'cr-172': ['biz-disruptive-innovation'],
   'cr-184': ['sys-tipping-point'],
   'cr-192': ['survivorship-bias'],
   'cr-197': ['sys-negative-feedback', 'negative-feedback'],
+  'cr-198': ['cr-198'],
   'cr-200': ['sys-delay-oscillation'],
   'cr-203': ['weak-ties'],
+  'cr-130': ['algo-compression-huffman'],
   'cr-221': ['des-montage-kuleshov'],
 };
 
 export function conceptScenes(key: string) {
-  const ids = scenes[key] ?? scenes[key.toLowerCase()] ?? [key];
+  const batches: Record<string, string | string[]> = { ...batchA, ...batchB, ...batchC, ...atlas, ...early, ...batchAmap, ...batchBmap, ...batchCmap };
+  const batch = batches[key] ?? batches[key.toUpperCase()];
+  const ids = scenes[key] ?? (batch ? (Array.isArray(batch) ? batch : [batch]) : [key]);
   return ids.filter(id => illustrationFor(id));
 }
