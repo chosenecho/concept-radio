@@ -1,11 +1,11 @@
 ---
 name: concept-radio-audio
-description: 为概念电台制作、批量生成、修复和校验口播音频，包含 VoxCPM2 男女声、句间留白、时间轴与试听交付。
+description: 为概念电台制作、批量生成、修复和校验口播音频，包含 Qwen3 男女声、句间留白、时间轴与试听交付。
 ---
 
 # 概念电台音频制作
 
-遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 src/data/qwen.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。仅在制作历史 Vox 批次时阅读 [VoxCPM2 制作流程](references/voxcpm2.md)。
+遵循用户本次指定的范围和用途。当前移动端使用 Qwen3 的 Ryan 和 Serena 双声线，接入前核对 [PDR](../../../PDR.md) 和 content/recordings/qwen.json。制作、返修和交付前，核对现有文件、原稿版本和用户要求，复用已有匹配成片。当前批次使用 Qwen3-TTS-12Hz-1.7B-CustomVoice，样音位于本机 .local/production/qwen3 下的 new-voices-neutral/CR-003-Ryan.wav 和 serena-again/CR-014-Serena.wav。正式音频已通过 atempo 处理至 1.3 倍速，避免二次加速。核对具体批次的元数据与授权后再制音。
 
 ## 成品要求
 

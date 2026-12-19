@@ -1,30 +1,45 @@
 # 概念电台
 
-概念电台面向通勤、散步和做家务时想听懂一个现象的人。打开主题或搜索概念即可收听，也可以查看同步图解与逐句字幕。
+面向日常收听的跨学科概念短讲。20 个主题收录 224 篇内容，每篇提供两种人声、逐句字幕与同步图解。
 
-开发前先读 [PDR](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。本地 main 已合并远程 430e4da，当前整理尚未发布。
+先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
 
-## 开始开发
+## 本地运行
 
-在仓库根目录用 PowerShell 运行。已验证 Node.js 24 和 npm 11。首次检出包含约数百 MB 的录音，正常构建不需要 TTS 模型或云端凭据。
+已验证 Windows、Node.js 24 和 npm 11。在项目根目录执行以下命令。
 
 ~~~powershell
 npm.cmd ci
 npm.cmd run dev
 ~~~
 
-打开终端给出的地址，首页应列出 20 个主题。选择主题，点击全部播放，确认能听到声音并看到图解。正式入口为 [index.html](index.html) 和 [src/radio.ts](src/radio.ts)。修改播放器前先看 [交互脚本](public/mobile-radio-extension.js) 和 [渲染脚本](public/radio-app.js)。
+打开终端给出的地址，从首页进入一个主题，点击“播放全部”。录音已随仓库提交，开发时无需制音或云端凭据。
+
+## 从哪里开始修改
+
+| 任务 | 位置 |
+| --- | --- |
+| 页面、搜索、收藏与歌单 | [应用](src/app/) |
+| 音频、队列、字幕与手势 | [播放器](src/player/) |
+| 用户数据迁移 | [本地存储](src/storage/) |
+| 配色与布局 | [样式](src/styles/) |
+| 编辑稿件与维护音轨 | [内容](content/) 和 [音频工具](tools/audio/) |
+| 维护图解 | [动画源码](src/illustrations/scenes/) 和 [静态图](public/stills/) |
+
+## 验证
 
 ~~~powershell
 npm.cmd test
-npm.cmd run build
 npm.cmd run lint
+npm.cmd run build
+npm.cmd run preview
 ~~~
 
-构建输出在 dist/。在本机预览可运行以下命令，再打开 [本地首页](http://127.0.0.1:4173/)。
+preview 只在本地提供已构建的 dist。按 Ctrl+C 停止。音频工具的单元测试需要 Python 3.12。浏览器回归需要 Python Playwright 和 Chromium，并在构建成功后执行。
 
 ~~~powershell
-python -m http.server 4173 --bind 127.0.0.1 --directory dist
+python -B -X utf8 -m unittest discover -s tools/audio
+python -B -X utf8 tests/e2e/radio.py
 ~~~
 
-发布涉及独立的音频源、Worker 和 Pages。当前本地 deploy 脚本不能复现线上发布流程，详见 PDR 的发布章节。
+临时预览、生产批次、截图和报告放在 .local 下。发布前核对 PDR 第八节，目前没有自动上线命令。

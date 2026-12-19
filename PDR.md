@@ -1,6 +1,6 @@
 # 概念电台项目设计与开发文档（PDR）
 
-更新于 2026-12-19 · 适用范围为本地 main 合并提交 de6cb47 及其后续维护。变更记录见 [CHANGELOG](CHANGELOG.md)。
+更新于 2026-12-19 · 适用范围为本地 main 工程整理提交 aae1d14 及其后续维护。变更记录见 [CHANGELOG](CHANGELOG.md)。
 
 ## 1. 产品与交付边界
 
@@ -11,16 +11,15 @@
 | 范围 | 当前依据 | 维护约定 |
 | --- | --- | --- |
 | 移动 Web | 根目录 index.html 加载的电台 | 默认开发和验收对象 |
-| 编辑与生产 | content/scripts、tools/audio、src/listen-art | 按概念 ID 追溯稿件、音频与图解 |
-| React 样例 | concept-sample.html、src/sample-main.tsx、src/app | 独立样例，复用部分内容和逻辑，修改后分别验收 |
-| Android | android/pilot、tools/android、tests/device | 保留离线连听、媒体键、中断恢复的试验能力。尚未确认原生端发布计划 |
-| 历史试验 | prototypes、M1B 外置目录、旧连播和恢复工具 | 用于重现实验，部分需要另备旧素材。不能据此判断现网功能 |
+| 内容 | content/scripts、content/catalog、content/recordings | 原稿、前台目录及双音色时间轴按 ID 关联 |
+| 运行资源 | public/audio、public/stills、src/illustrations | 每篇两份录音、一幅静态图、一个正式动画模块 |
+| 工具与验收 | tools/audio、tests/web、tests/e2e | 音频生产、资源契约和浏览器回归 |
 
-当前没有确定新端上线时间、固定内容上限或收费模式。后续方向以已确认的收听连续性、内容准确性和图解可理解性为准。
+当前只维护 Web。历史 React 客户端、Android 试验、旧原型、旧批次工具与备选动画可从 e7c6edc 追溯。没有确定其他客户端的发布计划、固定内容上限或收费模式。
 
 ## 2. 如何判断正在改哪一版
 
-本次合并前，远程 main 在 430e4da，本地 main 在 f211fa1，另有未提交的生产工具、节目资源和移动端修改。合并后以当前仓库 main 为继续开发的基线。其他工作树可能仍停在旧提交。开始前运行以下检查。
+在仓库根目录的 main 继续开发。入口为 index.html。其他工作树可能停在旧版本。开始前检查当前路径、分支和待提交改动。
 
 ~~~powershell
 git status -sb
@@ -31,7 +30,7 @@ git rev-list --left-right --count HEAD...origin/main
 
 最后两个数字分别表示本地独有和远程跟踪分支独有的提交数。需要核对远程时先 fetch，再看差异。已有未提交成果先分组保存，逐项检查同名动画、数据表和二进制文件，避免整目录覆盖。
 
-线上首页 [radio.chosenecho.dpdns.org](https://radio.chosenecho.dpdns.org/) 在本次检查中返回 200，引用 qwen1 和 light2 脚本。本地入口使用 qwen-cover1。脚本参数只能帮助识别版本，不能证明线上完整提交。远程 430e4da 从 audio.radio.chosenecho.dpdns.org 读取录音，本地使用同源 /audio/qwen3-1.3x/。两边的目录与音轨元数据经解析一致。线上音频文件未逐个下载比对。
+[线上站点](https://radio.chosenecho.dpdns.org/) 仍需根据部署记录确认版本。整理时远程 main 位于 430e4da，使用独立音频域名。本地版本从同源 /audio/qwen3-1.3x/ 加载，尚未发布。开发目录与部署环境必须分别验收。
 
 ## 3. 用户操作与状态
 
@@ -44,28 +43,34 @@ git rev-list --left-right --count HEAD...origin/main
 | 管理个人内容 | “我的”提供继续收听、最近收听、收藏主题和自建歌单 | 刷新、重复添加、空歌单、取消收藏及最近记录上限 50 |
 | 遇到异常 | 音频加载失败时提供重试，动画加载失败时保留静态图 | 断网重试、减少动态效果、系统明暗切换和窄屏布局 |
 
-[交互脚本](public/mobile-radio-extension.js) 将当前坐标 q、n、进度 pos、逐篇位置 positions、播放列表 playIds、模式、倍速、音色、收藏与歌单等保存在 localStorage 的 concept-radio-v1 中。当前 catalogVersion 为 2。旧版迁移先写 concept-radio-v1-backup，再借助 [旧目录](src/radio-legacy.json) 按主题 ID 和篇名找回位置。
+[本地存储模块](src/storage/library.js) 将当前坐标 q、n、进度 pos、逐篇位置 positions、播放列表 playIds、模式、倍速、音色、收藏与歌单等保存在 localStorage 的 concept-radio-v1 中。当前 catalogVersion 为 2。旧版迁移先写 concept-radio-v1-backup，再借助 [旧目录](content/catalog/legacy.json) 按主题 ID 和篇名找回位置。
 
 **改顺序会影响已有用户。** 现有歌单和位置仍使用主题序号与篇内序号组成的键。新增、删除、重排或改名之前，保存旧目录样本，设计版本迁移并检查收藏、进度、最近记录和失效项。只改资源文件名时保持概念 ID 稳定。浏览器清理站点数据会丢失本地记录，当前没有跨设备同步承诺。
 
 ## 4. 运行架构与数据流
 
-1. [index.html](index.html) 创建主视图、对话框和单个 audio 元素，引入交互脚本、模块入口及渲染脚本。[radio-theme.css](public/radio-theme.css) 在内联样式之后生效。调整颜色时同时检查两处和系统主题切换。
-2. [radio.ts](src/radio.ts) 按 [移动目录](src/radio-catalog.json) 的 disciplines 组装主题，按 discipline 选出条目。通过 [recordings.ts](src/data/recordings.ts) 获取每个 ID 的录音，按阶段拆句后把数据交给 initRadio。
-3. [radio-app.js](public/radio-app.js) 初始化列表、恢复状态、生成播放器界面。[mobile-radio-extension.js](public/mobile-radio-extension.js) 负责搜索、歌单、声音选择、播放及持久化。两份脚本共享全局函数。变更加载顺序须在构建产物中验证首次打开。
-4. [radio-scene.ts](src/radio-scene.ts) 绑定画布与音频时钟。[conceptScenes.ts](src/components/conceptScenes.ts) 先查指定映射，再查各批次映射，最后尝试概念 ID。[加载器](src/listen-art/index.ts) 按模块文件名查找绘制函数。同名的 42 组图解优先选 cr- 开头目录下的本地版本，保留远程 atlas 和 early 源码。新增文件先检查是否重名。
-5. Vite 同时构建电台和样例。普通开发不需要 M1B_CATALOG。设置它会触发历史目录检查和输出限制，排查异常时先确认环境变量与构建模式。
+1. [index.html](index.html) 提供 main、dialog 与单一 audio 元素，通过 [main.ts](src/main.ts) 加载应用模块。[布局](src/styles/layout.css) 先于 [主题](src/styles/theme.css) 生效。Vite 只构建这一个页面。
+2. [目录模块](src/catalog/index.ts) 按 disciplines 组装前台主题，用 ID 查音轨并把各阶段口播拆为带时间的字幕。历史目录只参与旧用户迁移。
+3. [应用控制器](src/app/radio.js) 恢复用户状态，处理歌单、播放和页面切换。页面按钮通过 data-action 调用白名单里的动作。首页、搜索与个人库见 [library.js](src/app/library.js)，主题封面与图标见 [artwork.js](src/app/artwork.js)。
+4. [音频事件](src/player/audio.js)、[队列运算](src/player/queue.js)、[字幕与面板](src/player/subtitles.js)、[手势](src/player/gestures.js) 分别处理媒体回调、前后切换、跟读和拖动。切换条目后，音频源、时长、字幕和画布都要指向同一篇的同一音色。
+5. [场景注册](src/illustrations/registry.ts) 按 ID 延迟导入唯一的 scenes/cr-xxx.mjs。[画布](src/illustrations/mount.ts) 按 [字幕进度](src/illustrations/progress.ts) 绘制。共享工具见 src/illustrations/core。用户开启减少动态效果时显示静态图。
+
+### 文件放置规则
+
+- 应用源码和可构建的样式进入 src。public 里的文件会原样发布，只放运行所需的公开资源。不要把原稿、临时 HTML、试听批次或测试证据放进去。
+- 生产源数据放 content，复用工具放 tools，自动化用例放 tests。每篇只登记一个正式动画，新旧版通过 Git 追溯。检查 ID、依赖、资源引用及测试后再删旧文件。
+- 本机批次放 .local/production，预览放 .local/previews，验证记录放 .local/reports，旧实验归入 .local/archive。local-tts 保留模型、缓存及虚拟环境原路径。这两处都不提交。dist 可通过构建重新生成。
+- 根目录仅保留入口、项目文档、配置和工具管理目录。临时脚本、导出清单和截图不要散放根目录。新建实验使用独立分支，结束后把确认采用的实现并入正式模块。
 
 ## 5. 内容和资源契约
 
 | 数据 | 用途 | 修改约束 |
 | --- | --- | --- |
 | [审定稿索引](content/scripts/index.json) 与 episodes/CR-xxx.txt | 编辑侧 36 个专题、224 篇 | 保存篇序、标题与正文。当前编号 CR-003 至 CR-226 |
-| [词条](src/data/terms.ts) 和 [专题](src/data/content.ts) | 样例、生产工具、内容校验 | 用小写 cr-xxx 关联。阶段 spoken 拼接后逐字等于稿件 |
-| [移动目录](src/radio-catalog.json) | 前台 20 个主题、四类筛选、224 篇 | 编辑专题和前台主题分别组织，不按序号互相推导 |
-| [Qwen 音轨](src/data/qwen.json) 和 [文件清单](public/audio/manifest-v2.json) | 每篇各有 Ryan、Serena 一份，共 448 份 | URL、SHA-256、音色、分句长度、结束时间与成片一起更新 |
+| [移动目录](content/catalog/topics.json) | 前台 20 个主题、四类筛选、224 篇 | 编辑专题和前台主题分别组织，不按序号互相推导 |
+| [Qwen 音轨](content/recordings/qwen.json) 和 [文件清单](public/audio/manifest-v2.json) | 每篇各有 Ryan、Serena 一份，共 448 份 | URL、SHA-256、音色、分句长度、结束时间与成片一起更新 |
 | public/stills/cr-xxx.png | 每篇一张静态图，部分同时作为主题封面 | 保持文件名与目录 ID 一致，检查主题封面映射 |
-| src/listen-art/ | 画布模块导出 alt、beats、draw | 节点按字幕句序映射到动画进度。多幅图解可切换 |
+| src/illustrations/scenes/ | 画布模块导出 alt、beats、draw | 节点按字幕句序映射到动画进度。同一 ID 只保留一幅正式图解 |
 
 以 CR-009 为例，先找到 [口播原稿](content/scripts/episodes/CR-009.txt)，在移动目录中查 cr-009，再从 qwen.json 取当前音色。每段 spoken 按 Unicode 码点拆分，依次消费 lengths，ends 的每个值是句末秒数，前一句末即下一句起点。第一句从零开始，最后一句结束时间作为显示时长。两个音色各用自己的时间轴，禁止直接复制另一条音轨的句界。
 
@@ -89,20 +94,29 @@ git rev-list --left-right --count HEAD...origin/main
 
 ### 从定稿到可播放
 
-1. 确认唯一编号及所属的两套分类。同步原稿、索引、词条和移动目录，复核标题和分段。当前没有已验证的一键全量生成流程。
-2. 以同一版文字制作两种音色。保留源文件与成片摘要。当前 [Qwen 导入脚本](tools/audio/import_qwen.py) 依赖本机历史批次、冻结计划和对齐模型，包含固定路径与数量。新批次先核对输入、目标目录及写入范围。常规开发直接使用已提交的成片。
+1. 确认唯一编号及所属的两套分类。同步原稿、索引和移动目录，复核标题和分段。当前没有已验证的一键全量生成流程。
+2. 以同一版文字制作两种音色。保留源文件与成片摘要。[Qwen 导入脚本](tools/audio/import_qwen.py) 用已有音轨的分句长度和新批次计划核验同版文稿。新稿或改稿需先准备对应分句和时间轴。常规开发直接使用已提交的成片。
 3. 校对音频、逐句时间轴与文字。替换文件时按新 SHA-256 更新带摘要的路径和清单，避免长缓存命中旧录音。旧 Vox 数据仅供历史工具参考。
-4. 补静态图、场景及映射。每幅图讲清一个关键变化，先静音遮字看因果，再随音频检查连续帧、拖动、暂停、换声和减少动态效果。
+4. 补同名静态图和场景。每幅图讲清一个关键变化，先静音遮字看因果，再随音频检查连续帧、拖动、暂停、换声和减少动态效果。
 5. 执行下节检查。扩容时同步更新目录数量断言及迁移样本。将音频、清单、字幕和目录作为同一批次验收，记录哪些经过校听。
+
+### 本地录音批次
+
+在项目根目录执行以下只读检查。全新检出没有本机生产批次，可直接运行第七节的资源测试。
+
+~~~powershell
+python -B -X utf8 tools/audio/import_qwen.py --batch .local/production/qwen3/all-drafts-20261218 --check
+~~~
+
+批次需要 frozen-plan.json、tempo-1.3x 下的 MP3 与同名 JSON，以及 player-alignment 缓存。检查会将音频摘要、原稿、句长和缓存结果与正式目录比对。去掉 --check 会写入正式资源与清单，仅在确认导入时使用。缺失对齐缓存时还需要 FFmpeg、NumPy、PyTorch、qwen_asr 与本地对齐模型。校听、授权与导入分别记录。
 
 ## 7. 验证与已知限制
 
-环境与命令见 [README](README.md)。本次在 Windows、Node.js 24.16.0、npm 11.18.0 验证。
+环境与命令见 [README](README.md)。
 
-- npm.cmd test 覆盖 Web 与内容契约。[目录测试](tests/web/radioCatalog.test.ts) 检查双音色、句长与时间递增。[资源测试](tests/web/radioAssets.test.ts) 逐篇核对正文、静态图文件头、动画映射和全部录音摘要。文件可加载不等于每一帧都通过人工验收。
-- npm.cmd run build 执行 TypeScript 检查和 Vite 构建。对 dist 做浏览器抽查，至少从首页进入主题、播放、切声与检查图解。发布前补测全文跳转、刷新续听、列表末尾、失败重试、深浅色及触屏和鼠标。
-- npm.cmd run lint 检查静态问题。当前有未使用变量及 React 热更新等警告。历史 Android、旧目录恢复、长时播放与设备实验不在 Vitest 范围内。
-- **待复核**：CR-130 的 Ryan 时间轴标为 estimated-review-required，需要逐句校听。另有音轨未携带 timingQuality，不能据此推断已人工复核。真实设备长时熄屏、蓝牙中断、全库听感和全部图解尚未在本次验收。
+- [目录测试](tests/web/radioCatalog.test.ts) 检查双音色、句长与时间递增。[资源测试](tests/web/radioAssets.test.ts) 核对原稿、静态图文件头、动画导出和全部录音摘要。[会话测试](tests/web/session.test.ts) 验证播放队列、字幕进度、旧数据迁移与目录一致性。
+- 构建后运行 [浏览器测试](tests/e2e/radio.py)。在 390、1280 两种宽度检查搜索、收藏、歌单、换声、字幕、队列、切歌、刷新续听和减少动态效果。对每个场景调用五次绘制，检查运行时异常。人工检查关键连续帧、读图效果和实际听感仍然必要。
+- 发布前另测真实触屏横滑、弱网重试、顺序播放末篇、后台中断及长时收听。CR-130 的 Ryan 时间轴标为 estimated-review-required，需要逐句校听。部分音轨未携带 timingQuality，不能据此推断已人工复核。
 
 ## 8. 版本、发布与回退
 
@@ -110,6 +124,6 @@ main 保存可继续开发的集成版本。功能和原型可用短期分支与
 
 当前 package.json 仍为 0.0.0，无正式版本标签。下一次经确认发布时再定版本号、记录提交、音频清单摘要和部署标识，并为实际发布的提交打标签。内容变化可通过稿件 ID、音色和 SHA-256 单独追踪。版本号、catalogVersion 和音频摘要分别服务于发布、用户数据迁移和资源识别。
 
-**目前不要直接用本地 deploy 脚本复现线上。** 远程脚本包含 Wrangler Worker 与 Pages 两步，本地脚本使用 public-release 模式并要求显式公开的 M1B_CATALOG，且没有 Pages 步骤。下一次发布前先核对 [Wrangler 配置](wrangler.jsonc)、Pages 实际生产源、音频域名及同源资源路由，确定要发布的构建入口和资源范围。确认无私有试验包混入后，在隔离环境验证首页、脚本、音频范围请求、字幕和缓存，再按授权发布。
+当前只提供本地构建和预览命令。旧 deploy 命令依赖已移除的内测目录，不能复现线上 Worker 和 Pages 的两步发布，已随旧流程移除。下一次发布前核对 [Wrangler 配置](wrangler.jsonc)、Pages 实际生产源及音频路由。确认构建产物范围，验证首页、脚本、音频范围请求、字幕和缓存，再按授权发布。
 
 回退前记录当前部署和清单。恢复上一个已验证的前端产物及对应资源路径，保留旧摘要文件供缓存中的页面使用。检查新版写入的本地数据能否被旧版读取，避免通过清空用户记录解决迁移问题。最后复测首页、两种声音、续听及字幕。
