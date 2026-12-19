@@ -1,1 +1,0 @@
-import {allTerms} from '../../src/data/terms.ts';import{readdirSync}from'node:fs';const files=readdirSync('src/listen-art',{withFileTypes:true,recursive:true});const t=allTerms.find(t=>t.id==='cr-003');console.log(t.id,files.filter(d=>d.name.includes('cr-003')).map(d=>[d.name,d.isFile(),d.parentPath]));console.log(files.filter(d=>d.name.endsWith('mjs')).length)

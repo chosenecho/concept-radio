@@ -38,10 +38,7 @@ local-tts/
 __pycache__/
 *.pyc
 
-# Local verification, listening runs and generated artwork previews
+# Production batches, previews, browser evidence and local archives
+/.local/
 /.playwright-cli/
-/.verification/
-/results/
-/概念配图清单.csv
-/概念配图盘点.html
-/概念配图预览/
+.ruff_cache/

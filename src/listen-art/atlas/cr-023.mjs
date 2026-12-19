@@ -1,1 +1,0 @@
-import {setup,line,dot,teal,gold} from './_draw.mjs';export const alt='两辆相同质量的滑车起初接触。彼此推开后分别向左右移动，作用在不同车上的力用等长反向箭头表示。';export const beats=[[0,0],[2,.3],[4,.7],[6,1]];export function draw(c,p){setup(c);line(c,50,280,590,280);for(const s of [-1,1]){const x=320+s*(24+160*p);dot(c,x,240,24,s<0?teal:gold);if(p<.4){line(c,x,190,x+s*65,190,gold,6);line(c,x+s*65,190,x+s*52,180,gold,4)}}}
