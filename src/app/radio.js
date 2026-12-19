@@ -57,19 +57,8 @@ const panels = createPanels({
   seek: playback.seek,
 });
 
-const message = document.createElement('small');
-message.className = 'playback-status';
-message.setAttribute('role', 'status');
-const statuses = {
-  loading: '正在加载',
-  buffering: '缓冲中',
-  seeking: '正在定位',
-  error: '音频加载失败',
-};
 function status(phase, active) {
   main.dataset.playback = phase;
-  message.hidden = !statuses[phase];
-  message.textContent = statuses[phase] ?? '';
   const toggle = main.querySelector('[data-action="togglePlayback()"]');
   if (toggle) {
     toggle.setAttribute('aria-label', active ? '暂停' : '播放');
@@ -131,7 +120,6 @@ function draw(top) {
     playback.media.active,
     listIds,
   );
-  main.append(message);
   if (!ui.full) {
     results();
     const page =

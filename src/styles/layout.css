@@ -50,9 +50,7 @@ section {
   color: var(--muted);
 }
 
-/* Reserve space for messages so they never cover the controls. */
-.storage-warning,
-.playback-status {
+.storage-warning {
   order: -1;
   flex: none;
   margin-block: 0;
@@ -61,9 +59,6 @@ section {
   font-size: 0.8125rem;
   background: var(--soft);
   color: var(--accent);
-}
-.storage-warning,
-[data-playback='error'] .playback-status {
   font-weight: 600;
 }
 button,
