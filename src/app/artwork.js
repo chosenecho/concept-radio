@@ -1,4 +1,4 @@
-import { topics as library } from '../catalog';
+import { topics as library } from './catalog';
 const paths = {
   play: 'M7 4L20 12 7 20Z',
   pause: 'M6 5H10V19H6ZM14 5H18V19H14Z',

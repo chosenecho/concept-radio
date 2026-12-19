@@ -1,4 +1,4 @@
-import { topics as library } from '../catalog';
+import { topics as library } from './catalog';
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 export function libraryViews({
   category,

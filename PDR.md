@@ -1,6 +1,6 @@
 # 概念电台项目设计与开发文档（PDR）
 
-更新于 2026-12-19 · 适用范围为本地 main 工程整理提交 aae1d14 及其后续维护。变更记录见 [CHANGELOG](CHANGELOG.md)。
+更新于 2026-12-19 · 适用于本地 main 的单入口 Web 工程。变更记录见 [CHANGELOG](CHANGELOG.md)。
 
 ## 1. 产品与交付边界
 
@@ -11,9 +11,9 @@
 | 范围 | 当前依据 | 维护约定 |
 | --- | --- | --- |
 | 移动 Web | 根目录 index.html 加载的电台 | 默认开发和验收对象 |
-| 内容 | content/scripts、content/catalog、content/recordings | 原稿、前台目录及双音色时间轴按 ID 关联 |
+| 内容 | content/scripts、content/catalog.json、content/qwen.json | 原稿、前台目录及双音色时间轴按 ID 关联 |
 | 运行资源 | public/audio、public/stills、src/illustrations | 每篇两份录音、一幅静态图、一个正式动画模块 |
-| 工具与验收 | tools/audio、tests/web、tests/e2e | 音频生产、资源契约和浏览器回归 |
+| 工具与验收 | tools、tests | 音频生产、资源契约和浏览器回归 |
 
 当前只维护 Web。历史 React 客户端、Android 试验、旧原型、旧批次工具与备选动画可从 e7c6edc 追溯。没有确定其他客户端的发布计划、固定内容上限或收费模式。
 
@@ -43,14 +43,14 @@ git rev-list --left-right --count HEAD...origin/main
 | 管理个人内容 | “我的”提供继续收听、最近收听、收藏主题和自建歌单 | 刷新、重复添加、空歌单、取消收藏及最近记录上限 50 |
 | 遇到异常 | 音频加载失败时提供重试，动画加载失败时保留静态图 | 断网重试、减少动态效果、系统明暗切换和窄屏布局 |
 
-[本地存储模块](src/storage/library.js) 将当前坐标 q、n、进度 pos、逐篇位置 positions、播放列表 playIds、模式、倍速、音色、收藏与歌单等保存在 localStorage 的 concept-radio-v1 中。当前 catalogVersion 为 2。旧版迁移先写 concept-radio-v1-backup，再借助 [旧目录](content/catalog/legacy.json) 按主题 ID 和篇名找回位置。
+[本地存储模块](src/app/storage.js) 将当前坐标 q、n、进度 pos、逐篇位置 positions、播放列表 playIds、模式、倍速、音色、收藏与歌单等保存在 localStorage 的 concept-radio-v1 中。当前 catalogVersion 为 2。旧版迁移先写 concept-radio-v1-backup，再借助 [旧目录](content/legacy.json) 按主题 ID 和篇名找回位置。
 
 **改顺序会影响已有用户。** 现有歌单和位置仍使用主题序号与篇内序号组成的键。新增、删除、重排或改名之前，保存旧目录样本，设计版本迁移并检查收藏、进度、最近记录和失效项。只改资源文件名时保持概念 ID 稳定。浏览器清理站点数据会丢失本地记录，当前没有跨设备同步承诺。
 
 ## 4. 运行架构与数据流
 
-1. [index.html](index.html) 提供 main、dialog 与单一 audio 元素，通过 [main.ts](src/main.ts) 加载应用模块。[布局](src/styles/layout.css) 先于 [主题](src/styles/theme.css) 生效。Vite 只构建这一个页面。
-2. [目录模块](src/catalog/index.ts) 按 disciplines 组装前台主题，用 ID 查音轨并把各阶段口播拆为带时间的字幕。历史目录只参与旧用户迁移。
+1. [index.html](index.html) 提供 main、dialog 与单一 audio 元素，通过 [radio.js](src/app/radio.js) 加载应用模块。[布局](src/styles/layout.css) 先于 [主题](src/styles/theme.css) 生效。Vite 只构建这一个页面。
+2. [目录模块](src/app/catalog.ts) 按 disciplines 组装前台主题，用 ID 查音轨并把各阶段口播拆为带时间的字幕。历史目录只参与旧用户迁移。
 3. [应用控制器](src/app/radio.js) 恢复用户状态，处理歌单、播放和页面切换。页面按钮通过 data-action 调用白名单里的动作。首页、搜索与个人库见 [library.js](src/app/library.js)，主题封面与图标见 [artwork.js](src/app/artwork.js)。
 4. [音频事件](src/player/audio.js)、[队列运算](src/player/queue.js)、[字幕与面板](src/player/subtitles.js)、[手势](src/player/gestures.js) 分别处理媒体回调、前后切换、跟读和拖动。切换条目后，音频源、时长、字幕和画布都要指向同一篇的同一音色。
 5. [场景注册](src/illustrations/registry.ts) 按 ID 延迟导入唯一的 scenes/cr-xxx.mjs。[画布](src/illustrations/mount.ts) 按 [字幕进度](src/illustrations/progress.ts) 绘制。共享工具见 src/illustrations/core。用户开启减少动态效果时显示静态图。
@@ -66,13 +66,13 @@ git rev-list --left-right --count HEAD...origin/main
 
 | 数据 | 用途 | 修改约束 |
 | --- | --- | --- |
-| [审定稿索引](content/scripts/index.json) 与 episodes/CR-xxx.txt | 编辑侧 36 个专题、224 篇 | 保存篇序、标题与正文。当前编号 CR-003 至 CR-226 |
-| [移动目录](content/catalog/topics.json) | 前台 20 个主题、四类筛选、224 篇 | 编辑专题和前台主题分别组织，不按序号互相推导 |
-| [Qwen 音轨](content/recordings/qwen.json) 和 [文件清单](public/audio/manifest-v2.json) | 每篇各有 Ryan、Serena 一份，共 448 份 | URL、SHA-256、音色、分句长度、结束时间与成片一起更新 |
+| [口播原稿](content/scripts/) | 每个 CR 编号一份 UTF-8 TXT，当前 CR-003 至 CR-226 | 正文只在这里维护。播放器与录音导入工具共用原文 |
+| [统一目录](content/catalog.json) | topics 保存编辑侧 36 个专题，disciplines 保存前台 20 个主题，episodes 按原顺序收录 224 篇 | 保留两套分类和条目顺序。stageLengths 按 Unicode 码点计数，scriptSha256 校验去除首尾空白后的 UTF-8 正文 |
+| [Qwen 音轨](content/qwen.json) 和 [文件清单](public/audio/manifest-v2.json) | 每篇各有 Ryan、Serena 一份，共 448 份 | URL、SHA-256、音色、分句长度、结束时间与成片一起更新 |
 | public/stills/cr-xxx.png | 每篇一张静态图，部分同时作为主题封面 | 保持文件名与目录 ID 一致，检查主题封面映射 |
 | src/illustrations/scenes/ | 画布模块导出 alt、beats、draw | 节点按字幕句序映射到动画进度。同一 ID 只保留一幅正式图解 |
 
-以 CR-009 为例，先找到 [口播原稿](content/scripts/episodes/CR-009.txt)，在移动目录中查 cr-009，再从 qwen.json 取当前音色。每段 spoken 按 Unicode 码点拆分，依次消费 lengths，ends 的每个值是句末秒数，前一句末即下一句起点。第一句从零开始，最后一句结束时间作为显示时长。两个音色各用自己的时间轴，禁止直接复制另一条音轨的句界。
+以 CR-009 为例，先找到 [口播原稿](content/scripts/CR-009.txt)，在统一目录中查 cr-009，再从 qwen.json 取当前音色。播放器按 stageLengths 还原口播段落，再按 Unicode 码点拆分，依次消费 lengths，ends 的每个值是句末秒数，前一句末即下一句起点。第一句从零开始，最后一句结束时间作为显示时长。两个音色各用自己的时间轴，禁止直接复制另一条音轨的句界。
 
 ## 6. 内容生产与验收
 
@@ -94,8 +94,8 @@ git rev-list --left-right --count HEAD...origin/main
 
 ### 从定稿到可播放
 
-1. 确认唯一编号及所属的两套分类。同步原稿、索引和移动目录，复核标题和分段。当前没有已验证的一键全量生成流程。
-2. 以同一版文字制作两种音色。保留源文件与成片摘要。[Qwen 导入脚本](tools/audio/import_qwen.py) 用已有音轨的分句长度和新批次计划核验同版文稿。新稿或改稿需先准备对应分句和时间轴。常规开发直接使用已提交的成片。
+1. 确认唯一编号及所属的两套分类。维护一份 TXT 原稿和一个目录条目。改稿后更新 scriptSha256 和 stageLengths，复核分段并重新对齐两种音色。当前没有已验证的一键全量生成流程。
+2. 以同一版文字制作两种音色。保留源文件与成片摘要。[Qwen 导入脚本](tools/import_qwen.py) 用已有音轨的分句长度和新批次计划核验同版文稿。新稿或改稿需先准备对应分句和时间轴。常规开发直接使用已提交的成片。
 3. 校对音频、逐句时间轴与文字。替换文件时按新 SHA-256 更新带摘要的路径和清单，避免长缓存命中旧录音。旧 Vox 数据仅供历史工具参考。
 4. 补同名静态图和场景。每幅图讲清一个关键变化，先静音遮字看因果，再随音频检查连续帧、拖动、暂停、换声和减少动态效果。
 5. 执行下节检查。扩容时同步更新目录数量断言及迁移样本。将音频、清单、字幕和目录作为同一批次验收，记录哪些经过校听。
@@ -105,7 +105,7 @@ git rev-list --left-right --count HEAD...origin/main
 在项目根目录执行以下只读检查。全新检出没有本机生产批次，可直接运行第七节的资源测试。
 
 ~~~powershell
-python -B -X utf8 tools/audio/import_qwen.py --batch .local/production/qwen3/all-drafts-20261218 --check
+python -B -X utf8 tools/import_qwen.py --batch .local/production/qwen3/all-drafts-20261218 --check
 ~~~
 
 批次需要 frozen-plan.json、tempo-1.3x 下的 MP3 与同名 JSON，以及 player-alignment 缓存。检查会将音频摘要、原稿、句长和缓存结果与正式目录比对。去掉 --check 会写入正式资源与清单，仅在确认导入时使用。缺失对齐缓存时还需要 FFmpeg、NumPy、PyTorch、qwen_asr 与本地对齐模型。校听、授权与导入分别记录。
@@ -114,8 +114,8 @@ python -B -X utf8 tools/audio/import_qwen.py --batch .local/production/qwen3/all
 
 环境与命令见 [README](README.md)。
 
-- [目录测试](tests/web/radioCatalog.test.ts) 检查双音色、句长与时间递增。[资源测试](tests/web/radioAssets.test.ts) 核对原稿、静态图文件头、动画导出和全部录音摘要。[会话测试](tests/web/session.test.ts) 验证播放队列、字幕进度、旧数据迁移与目录一致性。
-- 构建后运行 [浏览器测试](tests/e2e/radio.py)。在 390、1280 两种宽度检查搜索、收藏、歌单、换声、字幕、队列、切歌、刷新续听和减少动态效果。对每个场景调用五次绘制，检查运行时异常。人工检查关键连续帧、读图效果和实际听感仍然必要。
+- [目录测试](tests/catalog.test.ts) 检查双音色、句长与时间递增。[资源测试](tests/assets.test.ts) 核对原稿、静态图文件头、动画导出和全部录音摘要。[会话测试](tests/session.test.ts) 验证播放队列、字幕进度、旧数据迁移与目录一致性。
+- 构建后运行 [浏览器测试](tests/browser.py)。在 390、1280 两种宽度检查搜索、收藏、歌单、换声、字幕、队列、切歌、刷新续听和减少动态效果。对每个场景调用五次绘制，检查运行时异常。人工检查关键连续帧、读图效果和实际听感仍然必要。
 - 发布前另测真实触屏横滑、弱网重试、顺序播放末篇、后台中断及长时收听。CR-130 的 Ryan 时间轴标为 estimated-review-required，需要逐句校听。部分音轨未携带 timingQuality，不能据此推断已人工复核。
 
 ## 8. 版本、发布与回退

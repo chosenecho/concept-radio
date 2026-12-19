@@ -1,9 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { adjacent, moveId } from '../../src/player/queue';
-import { restore, save } from '../../src/storage/library';
-import { progressAt } from '../../src/illustrations/progress';
-import { topics } from '../../src/catalog';
-import scripts from '../../content/scripts/index.json';
+import { adjacent, moveId } from '../src/player/queue';
+import { restore, save } from '../src/app/storage';
+import { progressAt } from '../src/illustrations/progress';
+import { topics } from '../src/app/catalog';
+import scripts from '../content/catalog.json';
+import { createHash } from 'node:crypto';
 import { readdirSync } from 'node:fs';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -22,7 +23,11 @@ it('keeps a single scene and matching script for every playable concept', () => 
     const script = scripts.episodes.find((s) => s.termId === entry.id)!;
     expect(entry.term).toBe(script.title);
     for (const voice of entry.voices) {
-      expect(voice.lines.map((l) => l.text).join('')).toBe(script.text);
+      expect(
+        createHash('sha256')
+          .update(voice.lines.map((l) => l.text).join(''))
+          .digest('hex'),
+      ).toBe(script.scriptSha256);
       expect(voice.lines[0].start).toBe(0);
       expect(voice.duration).toBe(voice.lines.at(-1)?.end);
     }

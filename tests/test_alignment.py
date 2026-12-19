@@ -1,12 +1,9 @@
-"""Offline regressions. Run with python -m unittest discover -s tools/audio -p test_alignment.py."""
+"""Offline regressions. Run with python -m unittest discover -s tests -p test_alignment.py."""
 
 import unittest
 from types import SimpleNamespace
 
-if __package__:
-    from . import align_audio_qwen as align
-else:
-    import align_audio_qwen as align
+from tools import align_audio_qwen as align
 
 
 def token(text, start, end):

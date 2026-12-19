@@ -103,7 +103,7 @@ def exercise(browser, url, width):
 
 
 if __name__ == "__main__":
-    dist = Path(__file__).resolve().parents[2] / "dist"
+    dist = Path(__file__).resolve().parents[1] / "dist"
     assert (dist / "index.html").exists()
     with (
         ThreadingHTTPServer(

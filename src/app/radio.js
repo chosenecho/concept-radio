@@ -1,9 +1,9 @@
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 import { createPanels } from '../player/subtitles';
 import { libraryViews } from './library';
-import { topics, legacy } from '../catalog';
+import { topics, legacy } from './catalog';
 import { mountScene } from '../illustrations/mount';
-import { restore, save } from '../storage/library';
+import { restore, save } from './storage';
 import { adjacent, moveId } from '../player/queue';
 import { bindAudio } from '../player/audio';
 import { bindGestures } from '../player/gestures';

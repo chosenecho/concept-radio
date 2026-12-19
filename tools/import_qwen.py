@@ -10,7 +10,7 @@ from align_audio_qwen import load_aligner, map_items_to_sentences
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled for batch validation.")
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 parser = argparse.ArgumentParser(description="Validate or import a full Qwen3 batch")
 parser.add_argument("--batch", type=Path, required=True)
@@ -21,10 +21,10 @@ parser.add_argument(
 )
 args = parser.parse_args()
 BASE = args.batch.resolve()
-terms = json.loads((ROOT / "content/catalog/topics.json").read_text(encoding="utf8"))[
-    "allTerms"
+terms = json.loads((ROOT / "content/catalog.json").read_text(encoding="utf8"))[
+    "episodes"
 ]
-catalog = ROOT / "content/recordings/qwen.json"
+catalog = ROOT / "content/qwen.json"
 current = json.loads(catalog.read_text(encoding="utf8"))
 plan = {
     e["id"].lower(): e
@@ -44,16 +44,23 @@ def sha(p):
 aligner = None
 tracks = {}
 for term in terms:
-    key = term["id"]
+    key = term["termId"]
     e = plan[key]
     old = current[key]
     tracks[key] = []
-    assert "".join(s["spoken"] for s in term["stages"]) == e["text"]
+    script = (
+        (ROOT / "content/scripts" / (term["id"] + ".txt"))
+        .read_text(encoding="utf8")
+        .strip()
+    )
+    assert script == e["text"]
+    assert hashlib.sha256(script.encode()).hexdigest() == term["scriptSha256"]
+    assert len(term["stageLengths"]) == len(old[0]["ends"])
     # Preserve the established sentence split, requiring exact current text.
     sentences = []
     idx = 0
-    for stage, ends in zip(term["stages"], old[0]["ends"]):
-        rest = stage["spoken"]
+    for length, ends in zip(term["stageLengths"], old[0]["ends"]):
+        rest, script = script[:length], script[length:]
         group = []
         for _ in ends:
             n = old[0]["lengths"][idx]

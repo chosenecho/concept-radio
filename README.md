@@ -21,9 +21,10 @@ npm.cmd run dev
 | --- | --- |
 | 页面、搜索、收藏与歌单 | [应用](src/app/) |
 | 音频、队列、字幕与手势 | [播放器](src/player/) |
-| 用户数据迁移 | [本地存储](src/storage/) |
+| 用户数据迁移 | [本地存储](src/app/storage.js) |
 | 配色与布局 | [样式](src/styles/) |
-| 编辑稿件与维护音轨 | [内容](content/) 和 [音频工具](tools/audio/) |
+| 编辑稿件和目录 | [唯一原稿](content/scripts/) 与 [统一目录](content/catalog.json) |
+| 维护录音和字幕 | [音轨数据](content/qwen.json) 与 [音频工具](tools/) |
 | 维护图解 | [动画源码](src/illustrations/scenes/) 和 [静态图](public/stills/) |
 
 ## 验证
@@ -38,8 +39,8 @@ npm.cmd run preview
 preview 只在本地提供已构建的 dist。按 Ctrl+C 停止。音频工具的单元测试需要 Python 3.12。浏览器回归需要 Python Playwright 和 Chromium，并在构建成功后执行。
 
 ~~~powershell
-python -B -X utf8 -m unittest discover -s tools/audio
-python -B -X utf8 tests/e2e/radio.py
+python -B -X utf8 -m unittest discover -s tests
+python -B -X utf8 tests/browser.py
 ~~~
 
 临时预览、生产批次、截图和报告放在 .local 下。发布前核对 PDR 第八节，目前没有自动上线命令。

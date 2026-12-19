@@ -1,8 +1,29 @@
-import catalog from '../../content/catalog/topics.json';
-import recordings from '../../content/recordings/qwen.json';
+import catalog from '../../content/catalog.json';
+import recordings from '../../content/qwen.json';
 export const tracksFor = (id: string) =>
   recordings[id as keyof typeof recordings] ?? [];
-export { default as legacy } from '../../content/catalog/legacy.json';
+export { default as legacy } from '../../content/legacy.json';
+
+const scripts = import.meta.glob<string>('../../content/scripts/CR-*.txt', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+export const terms = catalog.episodes.map(
+  ({ id, termId, title, discipline, stageLengths }) => {
+    const chars = Array.from(
+      scripts['../../content/scripts/' + id + '.txt'].trim(),
+    );
+    let offset = 0;
+    const stages = stageLengths.map((length) => {
+      const spoken = chars.slice(offset, offset + length).join('');
+      offset += length;
+      return { spoken };
+    });
+    if (offset !== chars.length) throw new Error('稿件分段长度不符 ' + id);
+    return { id: termId, term: title, discipline, stages };
+  },
+);
 
 const groups: Record<string, number> = {
   工程与硬件: 1,
@@ -15,7 +36,7 @@ export const topics = catalog.disciplines
     id: topic.id,
     name: topic.name,
     group: groups[topic.category],
-    entries: catalog.allTerms
+    entries: terms
       .filter((t) => t.discipline === topic.id)
       .map((t) => {
         const voices = tracksFor(t.id).map((track) => {

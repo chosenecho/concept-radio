@@ -1,17 +1,17 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import catalog from '../../content/catalog/topics.json';
-import { tracksFor } from '../../src/catalog';
-import { illustrationFor } from '../../src/illustrations/registry';
-import manifest from '../../public/audio/manifest-v2.json';
+
+import { tracksFor, terms } from '../src/app/catalog';
+import { illustrationFor } from '../src/illustrations/registry';
+import manifest from '../public/audio/manifest-v2.json';
 
 it('binds the mobile catalog to reviewed scripts, images and exact audio bytes', async () => {
   const files: string[] = [];
   const missingScenes: string[] = [];
-  for (const term of catalog.allTerms) {
+  for (const term of terms) {
     const script = readFileSync(
-      'content/scripts/episodes/' + term.id.toUpperCase() + '.txt',
+      'content/scripts/' + term.id.toUpperCase() + '.txt',
       'utf8',
     ).trim();
     expect(term.stages.map((stage) => stage.spoken).join(''), term.id).toBe(
