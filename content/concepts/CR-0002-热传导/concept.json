@@ -2,6 +2,7 @@
   "id": "CR-0002",
   "title": "热传导",
   "review": {
-    "script": "300421110b47357c8ce77492e9be8ce0fe9417682baa7f66a6c0dfbd62827803"
+    "script": "300421110b47357c8ce77492e9be8ce0fe9417682baa7f66a6c0dfbd62827803",
+    "final": "d98d7fd49896388d6d25f4d36fbb76b418dc8bbb38922480da9cfd1561c5a103"
   }
 }
