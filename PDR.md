@@ -109,7 +109,7 @@ content/
 在单篇 sources.md 中按“核对的说法｜来源与定位｜适用条件或核对结论”简记。来源写清机构或作者、资料名、章节页码或直达链接。算例另记单位和验算结果。审核时一并提供查证记录，出处不进入口播。更改科学表述后重新核对相关条目。
 
 1. 按 [概念写作](sop/concept.md) 交稿。用户确认后，AI 运行 `npm.cmd run content -- CR-0001`，把返回的 script 摘要写入 concept.json 的 review.script。
-2. 新增概念按[小图标 SOP](sop/icon.md) 配图标。定稿后，图标、[音频](sop/audio.md) 和[动态插画](sop/illustration.md) 可按授权范围并行制作，图标无需等动画出图。
+2. 新增概念按[小图标 SOP](sop/icon.md) 配图标。定稿后，图标、[音频](sop/audio.md) 和[动态插画](sop/illustration.md) 可按授权范围并行制作，图标无需等动画出图。制作或评审图解时使用[动态插画设计技能](.agents/skills/concept-radio-illustration/SKILL.md)，按插画 SOP 检查小屏、静态回退和音画同步。
 3. 执行 `npm.cmd run review`。从首页检查概念图标和专题封面。单独试听或看动画可打开 `/preview/audio/CR-0001` 或 `/preview/illustration/CR-0001`，替换为目标编号。独立预览只读单篇目录，无需专题或另一组素材。
 4. 执行 `npm.cmd run check:media` 检查音频和图解静态图。时间轴须递增，末句与解码时长误差最多 80 毫秒。静态图要求可解码、宽高比 8∶5。时长偏离 1～2 分钟仅提示。盘点摘要不代表已完成实际解码与校听。
 
