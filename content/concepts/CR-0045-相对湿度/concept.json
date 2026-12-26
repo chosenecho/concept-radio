@@ -1,0 +1,8 @@
+{
+  "id": "CR-0045",
+  "title": "相对湿度",
+  "review": {
+    "script": "0ad1a5a439c90f0322dad1656e0392d767cc40619db667c788e84493439fdbe6",
+    "reading": "15141c77469b5e293c171878cecf5f79925cc6748337267c573e2ae1a94f6277"
+  }
+}

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { installPreview } from './tools/preview.mjs';
 import { defineConfig } from 'vitest/config';
-import { inventory, moduleSource } from './tools/content.mjs';
+import { inventory, moduleSource, readingSource } from './tools/content.mjs';
 import { resolve } from 'node:path';
 import { normalizePath } from 'vite';
 export default defineConfig(({ mode, command }) => {
@@ -26,8 +26,11 @@ export default defineConfig(({ mode, command }) => {
         name: 'concept-library',
         resolveId(id) {
           if (id === 'virtual:radio') return '\0virtual:radio';
+          if (id === 'virtual:reading') return '\0virtual:reading';
         },
         load(id) {
+          if (id === '\0virtual:reading')
+            return readingSource(published ?? scan());
           if (id === '\0virtual:radio')
             return moduleSource(published ?? scan());
         },
@@ -48,6 +51,10 @@ export default defineConfig(({ mode, command }) => {
             fileName: 'catalog.json',
             source: JSON.stringify({
               topics,
+              readingTopics: published.readingTopics,
+              articles: published.articles.map(({ id, title, readingHash, coverSha256, darkCoverSha256 }) => ({
+                id, title, revision: readingHash, coverSha256, darkCoverSha256,
+              })),
               entries: entries.map(({ id, title, finalHash, coverSha256, darkCoverSha256, voices }) => ({
                 id,
                 title,

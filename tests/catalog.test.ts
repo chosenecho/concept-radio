@@ -97,6 +97,32 @@ it('shares assets across topics, separates review, invalidates stale deliveries'
   });
 });
 
+it('publishes only the approved text and paired illustrations without creating audio entries', () => {
+  const { dir, root, meta } = fixture();
+  const alt = join(dir, 'illustration/alt.txt');
+  const script = join(dir, 'script.txt');
+  writeFileSync(script, '文稿');
+  writeFileSync(alt, '示意图');
+  for (const file of ['cover', 'cover-dark'])
+    writeFileSync(join(dir, 'illustration', file + '.png'), Buffer.from('89504e470d0a1a0a01', 'hex'));
+  const before = inventory(root);
+  expect(before.articles).toHaveLength(0);
+  meta({ reading: before.rows[0].readingHash });
+  const live = inventory(root);
+  expect(live.articles).toHaveLength(1);
+  expect(live.readingTopics[0].entries).toEqual(['CR-0001']);
+  expect(live.entries).toHaveLength(0);
+  expect(moduleSource(live)).not.toContain('文稿');
+  writeFileSync(script, '新稿');
+  expect(inventory(root).articles).toHaveLength(0);
+  writeFileSync(script, '文稿');
+  writeFileSync(alt, '新图意');
+  expect(inventory(root).articles).toHaveLength(0);
+  writeFileSync(alt, '示意图');
+  rmSync(join(dir, 'illustration/cover-dark.png'));
+  expect(inventory(root).articles).toHaveLength(0);
+});
+
 it('rejects reused IDs even when the directory names differ', () => {
   const { root } = fixture();
   const dir = join(root, 'concepts', 'CR-0001-Y');

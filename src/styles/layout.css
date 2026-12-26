@@ -203,6 +203,98 @@ img {
   --symbol-ink: var(--tp-6-ink);
   --symbol-soft: var(--tp-6-soft);
 }
+.symbol[data-topic='TP-007'] {
+  --symbol-ink: var(--tp-7-ink);
+  --symbol-soft: var(--tp-7-soft);
+}
+.symbol[data-topic='TP-008'] {
+  --symbol-ink: var(--tp-8-ink);
+  --symbol-soft: var(--tp-8-soft);
+}
+.symbol[data-topic='TP-009'] {
+  --symbol-ink: var(--tp-9-ink);
+  --symbol-soft: var(--tp-9-soft);
+}
+.symbol[data-topic='TP-010'] {
+  --symbol-ink: var(--tp-10-ink);
+  --symbol-soft: var(--tp-10-soft);
+}
+.symbol[data-topic='TP-011'] {
+  --symbol-ink: var(--tp-11-ink);
+  --symbol-soft: var(--tp-11-soft);
+}
+.symbol[data-topic='TP-012'] {
+  --symbol-ink: var(--tp-12-ink);
+  --symbol-soft: var(--tp-12-soft);
+}
+.symbol[data-topic='TP-013'] {
+  --symbol-ink: var(--tp-13-ink);
+  --symbol-soft: var(--tp-13-soft);
+}
+.symbol[data-topic='TP-014'] {
+  --symbol-ink: var(--tp-14-ink);
+  --symbol-soft: var(--tp-14-soft);
+}
+.symbol[data-topic='TP-015'] {
+  --symbol-ink: var(--tp-15-ink);
+  --symbol-soft: var(--tp-15-soft);
+}
+.symbol[data-topic='TP-016'] {
+  --symbol-ink: var(--tp-16-ink);
+  --symbol-soft: var(--tp-16-soft);
+}
+.symbol[data-topic='TP-017'] {
+  --symbol-ink: var(--tp-17-ink);
+  --symbol-soft: var(--tp-17-soft);
+}
+.symbol[data-topic='TP-018'] {
+  --symbol-ink: var(--tp-18-ink);
+  --symbol-soft: var(--tp-18-soft);
+}
+.symbol[data-topic='TP-019'] {
+  --symbol-ink: var(--tp-19-ink);
+  --symbol-soft: var(--tp-19-soft);
+}
+.symbol[data-topic='TP-020'] {
+  --symbol-ink: var(--tp-20-ink);
+  --symbol-soft: var(--tp-20-soft);
+}
+.symbol[data-topic='TP-021'] {
+  --symbol-ink: var(--tp-21-ink);
+  --symbol-soft: var(--tp-21-soft);
+}
+.symbol[data-topic='TP-022'] {
+  --symbol-ink: var(--tp-22-ink);
+  --symbol-soft: var(--tp-22-soft);
+}
+.symbol[data-topic='TP-023'] {
+  --symbol-ink: var(--tp-23-ink);
+  --symbol-soft: var(--tp-23-soft);
+}
+.symbol[data-topic='TP-024'] {
+  --symbol-ink: var(--tp-24-ink);
+  --symbol-soft: var(--tp-24-soft);
+}
+.symbol[data-topic='TP-025'] {
+  --symbol-ink: var(--tp-25-ink);
+  --symbol-soft: var(--tp-25-soft);
+}
+.symbol[data-topic='TP-026'] {
+  --symbol-ink: var(--tp-26-ink);
+  --symbol-soft: var(--tp-26-soft);
+}
+.symbol[data-topic='TP-027'] {
+  --symbol-ink: var(--tp-27-ink);
+  --symbol-soft: var(--tp-27-soft);
+}
+.symbol[data-topic='TP-028'] {
+  --symbol-ink: var(--tp-28-ink);
+  --symbol-soft: var(--tp-28-soft);
+}
+.symbol[data-topic='TP-029'] {
+  --symbol-ink: var(--tp-29-ink);
+  --symbol-soft: var(--tp-29-soft);
+}
 .art {
   width: 42px;
   flex: none;

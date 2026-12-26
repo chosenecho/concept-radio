@@ -1,6 +1,6 @@
 # 概念电台项目设计与开发文档（PDR）
 
-更新于 2026-12-26 · 适用于本地 main 的单入口 Web 工程。变更记录见 [CHANGELOG](CHANGELOG.md)。
+更新于 2026-12-27 · 适用于本地 main 的单入口 Web 工程。变更记录见 [CHANGELOG](CHANGELOG.md)。
 
 页面、操作和验收场景见 [前端设计与交互规范](docs/frontend.md)。数据流、发布与扩展方案见 [后端架构与内容交付](docs/architecture.md)。两份文档分别标明现行行为和后续建议。
 
@@ -131,6 +131,12 @@ python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch $batch --check
 - 制作脚本先核对审稿摘要。raw 下保留 CR-0001-Ryan.wav、CR-0001-Serena.wav 和同名 JSON。使用现有原音时，JSON 记录 model、voice、scriptSha256、wavSha256 和 tempoFactor 数值 1，省略 --model。制音脚本拒绝覆盖已有成片批次。返修另建批次。
 - tempo-1.3x 保存保调加速后的 MP3 及含 mp3Sha256 的同名元数据。已有此格式的成片直接导入，避免重复加速。导入会更新正式单篇 audio 目录，核对批次后再运行。--check 仅复核缓存和交付版本。
 - 估算句界必须逐句复核，修正后将对应音轨和 player-alignment 缓存的 timingQuality 从 estimated-review-required 改为 manually-reviewed。
+
+### 独立图文发布
+
+用户确认以图文形式发布后，运行 `npm.cmd run content -- CR-0073`，按篇将 reading 摘要登记到 concept.json 的 review.reading。它涵盖编号、标题、正文、深浅两张图解和替代文字。任何一项变更后需重新确认。图文需要编入专题，未确认的稿件不会随目录自动公开。
+
+图文阅读与有声成品分别验收。开放阅读不写入音轨或字幕，不替代口播稿和有声成品的确认。阅读入口使用 `#read`，单篇链接使用 `#read/CR-0073`。从播放器进入阅读时保留当前播放状态。
 
 ### 成品验收
 

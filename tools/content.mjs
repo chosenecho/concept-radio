@@ -73,6 +73,15 @@ function inspect(dir, id, meta) {
     if (row.alt && row.coverSha256 && (!hasDark || row.darkCoverSha256))
       row.art = '齐全';
   }
+  // Reading can be published independently of narration and cue timing.
+  if (text && row.art === '齐全' && row.darkCoverSha256) {
+    row.readingHash = hash(JSON.stringify([
+      id, meta.title, scriptHash, row.coverSha256, row.darkCoverSha256, row.alt,
+    ]));
+    if (meta.review?.reading === row.readingHash) row.article = text;
+  }
+  if (meta.review?.reading && !row.article)
+    row.issues.push('图文版本已变更，需重新确认');
   for (const [gender, voice] of [
     ['male', 'Ryan'],
     ['female', 'Serena'],
@@ -152,6 +161,7 @@ export function inventory(root, preview = false) {
   const base = join(root, 'concepts');
   const rows = new Map(),
     topics = [],
+    readingTopics = [],
     ids = new Set(),
     used = new Set();
   for (const folder of files(base)) {
@@ -194,17 +204,36 @@ export function inventory(root, preview = false) {
         used.add(id);
       }
     }
+    const articles = t.concepts.filter((id) => rows.get(id).article);
+    if (articles.length)
+      readingTopics.push({ id: t.id, name: t.title, category: t.category, entries: articles });
     if (entries.length)
       topics.push({ id: t.id, name: t.title, category: t.category, entries });
   }
   return {
     rows: [...rows.values()],
+    readingTopics,
+    articles: [...rows.values()].filter((row) => row.article && row.topics.length),
     topics,
     entries: [...used].map((id) => rows.get(id)),
   };
 }
 
-export function moduleSource({ topics, entries }) {
+export function readingSource({ readingTopics, articles }) {
+  const imports = [];
+  const texts = articles.map(({ id, title, article, folder, alt }, i) => {
+    const base = '/content/concepts/' + folder + '/illustration/cover';
+    for (const variant of ['light', 'dark']) {
+      const file = base + (variant === 'dark' ? '-dark' : '') + '.png?url&no-inline';
+      imports.push(`import ${variant}${i} from ${JSON.stringify(file)};`);
+    }
+    return `{...${JSON.stringify({ id, title, article, alt })},light:light${i},dark:dark${i}}`;
+  });
+  return imports.join('\n') + '\nexport const groups=' + JSON.stringify(readingTopics)
+    + ';export const entries=[' + texts.join(',') + '];';
+}
+
+export function moduleSource({ topics, entries, articles }) {
   const imports = [],
     items = [];
   entries.forEach((entry, i) => {
@@ -249,7 +278,7 @@ export function moduleSource({ topics, entries }) {
     '\nexport const items={' +
     items.join(',') +
     '}; export const groups=' +
-    JSON.stringify(topics) +
+    JSON.stringify(topics) + '; export const readingCount=' + articles.length +
     ';'
   );
 }
@@ -279,11 +308,13 @@ if (
       r.art,
       '｜成品',
       r.final,
+      '｜图文',
+      r.article && r.topics.length ? '发布' : '未发布',
       '｜专题',
       r.topics.join(',') || '未编入',
       ...r.issues,
     );
     if (process.argv.includes(r.id))
-      console.log({ script: r.scriptHash, final: r.finalHash });
+      console.log({ script: r.scriptHash, reading: r.readingHash, final: r.finalHash });
   }
 }

@@ -66,7 +66,10 @@ def exercise(browser, url, width):
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
     if not catalog["entries"]:
-        page.get_by_text("暂无节目", exact=True).wait_for()
+        if catalog.get("articles"):
+            page.locator('a[href="#read"]').wait_for()
+        else:
+            page.get_by_text("暂无节目", exact=True).wait_for()
         assert not page.locator("footer,canvas,audio[src],.topicLink").count()
         assert not errors, errors
         page.close()
@@ -247,6 +250,35 @@ def verify_illustrations(browser, url):
     print("PASS", len(checked), "static illustrations, missing image fallback")
 
 
+def verify_reading(browser, url):
+    articles = catalog.get("articles", [])
+    if not articles:
+        return
+    page = browser.new_page(viewport={"width": 320, "height": 700})
+    page.set_default_timeout(5000)
+    page.goto(url)
+    page.locator('a[href="#read"]').first.click()
+    page.locator(".read-library").wait_for()
+    ids = {link.split("/")[-1] for link in page.locator(".read-list a").evaluate_all(
+        "links => links.map(link => link.hash)"
+    )}
+    assert ids == {entry["id"] for entry in articles}
+    entry = articles[-1]
+    page.fill(".read-tools input", entry["id"])
+    page.keyboard.press("Enter")
+    assert page.locator(".read-story h1").inner_text() == entry["title"]
+    for mode, key in [("light", "coverSha256"), ("dark", "darkCoverSha256")]:
+        page.select_option(".read-bar select", mode)
+        src = page.locator(".read-story img").evaluate("async i => {await i.decode();return i.src}")
+        assert hashlib.sha256(page.request.get(src).body()).hexdigest() == entry[key]
+    assert page.locator(".read-story p").first.inner_text().strip()
+    assert page.evaluate("document.querySelector('#reader').scrollWidth <= innerWidth")
+    page.go_back()
+    assert page.locator(".read-tools input").input_value() == entry["id"]
+    page.close()
+    print("PASS", len(ids), "articles, search, themes and Back")
+
+
 def verify(dist):
     global catalog
     catalog = json.loads((dist / "catalog.json").read_text(encoding="utf8"))
@@ -262,6 +294,7 @@ def verify(dist):
         for width in [390, 1280]:
             exercise(browser, f"http://127.0.0.1:{server.server_port}", width)
         verify_illustrations(browser, f"http://127.0.0.1:{server.server_port}/")
+        verify_reading(browser, f"http://127.0.0.1:{server.server_port}/")
         browser.close()
         server.shutdown()
 

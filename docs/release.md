@@ -18,6 +18,7 @@ npm.cmd run release -- check
 
 | 报告字段 | 复核项目 |
 | --- | --- |
+| articles、readingTopics | 图文篇数、图文专题数和各自增删改，移除检查同样适用 |
 | entries、topics | 正式可见的去重篇数和专题数 |
 | changes 下的 added、removed | 新增或消失的 CR 和 TP 编号。尤其留意待重新验收的旧节目，以及失去最后一篇节目的专题 |
 | entries.changed | 标题、成品摘要 revision、音频摘要 audio 的变化。voices 列出录音文件有变的 Ryan 或 Serena |

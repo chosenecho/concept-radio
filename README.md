@@ -4,6 +4,8 @@
 
 [第一期选题规划](docs/topics.md) 收录 6 个专题、36 个概念，均已通过成品验收。每个概念有独立小图标，专题使用专属封面，播放器提供双声线音频和逐句字幕。
 
+[图文阅读](https://radio.chosenecho.dpdns.org/#read) 收录[第二期](docs/topics-02.md) 6 个专题、36 篇和[第三期](docs/topics-03.md) 17 个专题、102 篇。可按学科筛选或搜索专题、概念，点开文章阅读正文和深浅色图解。单篇链接形如 [最短路径](https://radio.chosenecho.dpdns.org/#read/CR-0174)。两期暂未配音，独立于播放队列。
+
 **第一期 36 篇均使用 8∶5 静态图解。** 每篇图解提供浅色和深色两版 PNG，共用一份替代文字。切换人声、倍速和位置时图解保持不变，字幕随当前录音逐句更新。
 
 先读 [项目设计文档](PDR.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。当前只维护 Web，开发主线为 main。
@@ -23,7 +25,7 @@ npm.cmd run dev
 
 打开终端给出的地址，空库时首页显示“暂无节目”。
 
-用 `npm.cmd run content` 盘点进度。用 `npm.cmd run review` 联调待验收成品。默认开发和构建只展示已验收且编入专题的内容。
+用 `npm.cmd run content` 盘点进度。用 `npm.cmd run review` 联调待验收成品。有声节目和图文分别按 `review.final` 与 `review.reading` 校验版本，均须编入专题。
 
 在 review 给出的本地地址后追加以下路径，按实际编号替换。独立预览只读单篇目录，不要求另一组素材已经完成。
 

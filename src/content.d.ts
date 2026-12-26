@@ -1,4 +1,5 @@
 declare module 'virtual:radio' {
+  export const readingCount: number;
   type Voice = {
     voice: string;
     url: string;

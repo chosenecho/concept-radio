@@ -1,4 +1,5 @@
 import { categories, topics as library } from './catalog';
+import { readingCount } from 'virtual:radio';
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 import { themeModes, getThemePref, resolvedTheme } from './theme';
 export function libraryViews({
@@ -64,7 +65,9 @@ export function libraryViews({
     return (
       '<div class=library><header class="brand">' +
       icon('wave') +
-      '<h1>概念电台</h1></header><div class="search-wrap">' +
+      '<h1>概念电台</h1>' +
+      (readingCount ? '<a class="read-link" href="#read">' + icon('book') + '图文阅读</a>' : '') +
+      '</header><div class="search-wrap">' +
       icon('search') +
       '<input id="search" placeholder="搜索主题或概念" value="' +
       escapeHtml(searchText) +

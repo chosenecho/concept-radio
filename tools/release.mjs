@@ -119,6 +119,10 @@ function validate(dist, catalog, assets, previous) {
     if (key.endsWith('.mp3')) audio.add(digest);
     if (key.endsWith('.png')) covers.add(digest);
   }
+  for (const article of catalog.articles ?? []) {
+    check(article.revision && covers.has(article.coverSha256) &&
+      covers.has(article.darkCoverSha256), article.id + ' 图文或双主题图解不完整');
+  }
   for (const { id, revision, coverSha256, darkCoverSha256, audio: pair } of catalog.entries) {
     check(revision, id + ' 缺少成品摘要');
     check(covers.has(coverSha256), id + ' 缺少匹配的静态图解');
@@ -149,6 +153,8 @@ function prepare(version, options) {
       baseline: previous?.metadata.version ?? null,
       entries: diff(previous?.catalog.entries, catalog.entries),
       topics: diff(previous?.catalog.topics, catalog.topics),
+      articles: diff(previous?.catalog.articles, catalog.articles ?? []),
+      readingTopics: diff(previous?.catalog.readingTopics, catalog.readingTopics ?? []),
     };
     const metadata = {
       version: version ?? null,
@@ -158,16 +164,20 @@ function prepare(version, options) {
       catalogSha256: assets['catalog.json'],
       entries: catalog.entries.length,
       topics: catalog.topics.length,
+      articles: catalog.articles?.length ?? 0,
+      readingTopics: catalog.readingTopics?.length ?? 0,
     };
     console.log(JSON.stringify({ ...metadata, changes }, null, 2));
     check(
-      (metadata.entries && metadata.topics) || options['allow-empty'],
+      (metadata.entries && metadata.topics) || metadata.articles || options['allow-empty'],
       '空库需明确指定 --allow-empty',
     );
-    const removed = [
+    const removed = [...new Set([
       ...changes.entries.removed,
       ...changes.topics.removed,
-    ].sort();
+      ...changes.articles.removed,
+      ...changes.readingTopics.removed,
+    ])].sort();
     check(
       removed.join(',') ===
         (options['allow-remove'] ?? '').split(',').sort().join(','),

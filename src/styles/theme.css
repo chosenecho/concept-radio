@@ -31,7 +31,7 @@
   --media-bg: light-dark(#f0eee9, #16161b);
   --ambient: #7458d6;
 
-  /* Unified 6-topic semantic hues */
+  /* Topic colours for concept symbols */
   --tp-1-ink: light-dark(#5b3ab0, #c2adff);
   --tp-1-soft: light-dark(rgba(91, 58, 176, 0.1), rgba(194, 173, 255, 0.13));
   --tp-2-ink: light-dark(#bf4422, #ff9975);
@@ -44,6 +44,52 @@
   --tp-5-soft: light-dark(rgba(166, 48, 110, 0.1), rgba(245, 151, 199, 0.13));
   --tp-6-ink: light-dark(#06736e, #6be0d6);
   --tp-6-soft: light-dark(rgba(6, 115, 110, 0.1), rgba(107, 224, 214, 0.13));
+  --tp-7-ink: light-dark(#1956b7, #91bdff);
+  --tp-7-soft: light-dark(rgba(25, 86, 183, 0.1), rgba(145, 189, 255, 0.13));
+  --tp-8-ink: light-dark(#006588, #7fdcff);
+  --tp-8-soft: light-dark(rgba(0, 101, 136, 0.1), rgba(127, 220, 255, 0.13));
+  --tp-9-ink: light-dark(#8832a2, #e5a2f4);
+  --tp-9-soft: light-dark(rgba(136, 50, 162, 0.1), rgba(229, 162, 244, 0.13));
+  --tp-10-ink: light-dark(#46691c, #b6e67b);
+  --tp-10-soft: light-dark(rgba(70, 105, 28, 0.1), rgba(182, 230, 123, 0.13));
+  --tp-11-ink: light-dark(#404aab, #b0b8ff);
+  --tp-11-soft: light-dark(rgba(64, 74, 171, 0.1), rgba(176, 184, 255, 0.13));
+  --tp-12-ink: light-dark(#aa3050, #ff9aab);
+  --tp-12-soft: light-dark(rgba(170, 48, 80, 0.1), rgba(255, 154, 171, 0.13));
+  --tp-13-ink: light-dark(#1a6b8e, #90d9f9);
+  --tp-13-soft: light-dark(rgba(26, 107, 142, 0.1), rgba(144, 217, 249, 0.13));
+  --tp-14-ink: light-dark(#8e581a, #f9c890);
+  --tp-14-soft: light-dark(rgba(142, 88, 26, 0.1), rgba(249, 200, 144, 0.13));
+  --tp-15-ink: light-dark(#8228d7, #d5adfa);
+  --tp-15-soft: light-dark(rgba(130, 40, 215, 0.1), rgba(213, 173, 250, 0.13));
+  --tp-16-ink: light-dark(#156e74, #90f2f9);
+  --tp-16-soft: light-dark(rgba(21, 110, 116, 0.1), rgba(144, 242, 249, 0.13));
+  --tp-17-ink: light-dark(#c22446, #f990a7);
+  --tp-17-soft: light-dark(rgba(194, 36, 70, 0.1), rgba(249, 144, 167, 0.13));
+  --tp-18-ink: light-dark(#2462c6, #adcbfa);
+  --tp-18-soft: light-dark(rgba(36, 98, 198, 0.1), rgba(173, 203, 250, 0.13));
+  --tp-19-ink: light-dark(#ab21b5, #f5adfa);
+  --tp-19-soft: light-dark(rgba(171, 33, 181, 0.1), rgba(245, 173, 250, 0.13));
+  --tp-20-ink: light-dark(#15743d, #90f9bc);
+  --tp-20-soft: light-dark(rgba(21, 116, 61, 0.1), rgba(144, 249, 188, 0.13));
+  --tp-21-ink: light-dark(#4b7015, #cff990);
+  --tp-21-soft: light-dark(rgba(75, 112, 21, 0.1), rgba(207, 249, 144, 0.13));
+  --tp-22-ink: light-dark(#b92273, #f990c8);
+  --tp-22-soft: light-dark(rgba(185, 34, 115, 0.1), rgba(249, 144, 200, 0.13));
+  --tp-23-ink: light-dark(#ac4020, #f9a990);
+  --tp-23-soft: light-dark(rgba(172, 64, 32, 0.1), rgba(249, 169, 144, 0.13));
+  --tp-24-ink: light-dark(#796216, #f9e090);
+  --tp-24-soft: light-dark(rgba(121, 98, 22, 0.1), rgba(249, 224, 144, 0.13));
+  --tp-25-ink: light-dark(#15705b, #90f9e0);
+  --tp-25-soft: light-dark(rgba(21, 112, 91, 0.1), rgba(144, 249, 224, 0.13));
+  --tp-26-ink: light-dark(#277415, #a3f990);
+  --tp-26-soft: light-dark(rgba(39, 116, 21, 0.1), rgba(163, 249, 144, 0.13));
+  --tp-27-ink: light-dark(#3628d7, #b3adfa);
+  --tp-27-soft: light-dark(rgba(54, 40, 215, 0.1), rgba(179, 173, 250, 0.13));
+  --tp-28-ink: light-dark(#1d699f, #90cdf9);
+  --tp-28-soft: light-dark(rgba(29, 105, 159, 0.1), rgba(144, 205, 249, 0.13));
+  --tp-29-ink: light-dark(#c22429, #f99094);
+  --tp-29-soft: light-dark(rgba(194, 36, 41, 0.1), rgba(249, 144, 148, 0.13));
 
   /* Shared radii & motion */
   --radius-sm: 11px;

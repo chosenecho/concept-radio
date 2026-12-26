@@ -1,3 +1,5 @@
+import { palettes as palettes03, scenes03 } from './posters03.js';
+
 // Unified luminous optical SVG posters (8:5, 320x200).
 // Both dark and light variants are authored natively with userSpaceOnUse
 // gradients so thin straight/vertical paths render crisply across engines.
@@ -29,6 +31,31 @@ const PALETTES = {
     dark: ['#06181e', '#0d4a49', '#dcfffa', '#3cdbc5', '#108982', '#94f2e6'],
     light: ['#edf7f6', '#cae9e7', '#045c57', '#189c94', '#74d1cb', '#0c7872'],
   },
+  'TP-007': {
+    dark: ['#081329', '#143d82', '#e2f5ff', '#6caaff', '#3468dc', '#a6cfff'],
+    light: ['#eff5ff', '#cddfff', '#153c9a', '#427ee1', '#91bcff', '#255ccc'],
+  },
+  'TP-008': {
+    dark: ['#061924', '#10465e', '#e5fbff', '#64d9fc', '#2597d3', '#a3e7ff'],
+    light: ['#eef9fc', '#c9ebf8', '#074e79', '#2295bd', '#81cde7', '#1875a5'],
+  },
+  'TP-009': {
+    dark: ['#210927', '#591e60', '#ffe9ff', '#e491f4', '#ac48dd', '#f3bdfb'],
+    light: ['#faf1fc', '#f1d8f6', '#76228b', '#b157ca', '#dc9de6', '#913da9'],
+  },
+  'TP-010': {
+    dark: ['#0e1b0b', '#344c19', '#f5ffce', '#b2df64', '#659f40', '#d5f69a'],
+    light: ['#f4f8ed', '#e0edc5', '#395d16', '#7da431', '#b6d57e', '#557f1f'],
+  },
+  'TP-011': {
+    dark: ['#0c0e28', '#272c68', '#f4f4ff', '#9aa8ff', '#635bce', '#c1c8ff'],
+    light: ['#f3f3fd', '#d9dafa', '#323794', '#6970d5', '#a9abf8', '#5055ac'],
+  },
+  'TP-012': {
+    dark: ['#270914', '#68192d', '#ffe5e8', '#ff8698', '#cd365b', '#ffb6bd'],
+    light: ['#fff2f4', '#fbd4dc', '#9b1f41', '#db4e67', '#f7a3ae', '#b12b52'],
+  },
+  ...palettes03,
 };
 
 function fineGearPath(cx, cy, rp, teeth, addendum, dedendum, rotDeg = 0) {
@@ -334,6 +361,131 @@ const scenes = {
       <g filter="url(#gl)" opacity="${dark ? 0.36 : 0.16}">${bars}</g>
       ${bars}`;
   },
+
+  // 07 • A fan of parallel rays crossing at the image point.
+  'TP-007'(p, dark) {
+    const light = rep(23, (i) => {
+      const v = (i - 11) / 11;
+      const y = 107 + v * 55;
+      return `<path d="M-4 ${y}H124L222 107L334 ${107 - v * 63}" opacity="${0.76 - Math.abs(v) * 0.4}"/>`;
+    });
+    const lens = rep(17, (i) => {
+      const d = (i - 8) * 5.6;
+      return `<path d="M124 33Q${124 + d} 107 124 181" opacity="${0.2 + Math.abs(i - 8) * 0.077}"/>`;
+    });
+    return `<ellipse cx="205" cy="107" rx="87" ry="43" fill="url(#core)" opacity=".54"/>
+      <g mask="url(#mk)" fill="none" stroke="url(#lg)" stroke-width=".85">${light}</g>
+      <g fill="none" stroke="${p[2]}" stroke-width="1.05">${lens}</g>
+      <g fill="none" stroke="${p[3]}" opacity=".45" stroke-width=".72">
+        <circle cx="222" cy="107" r="23"/><circle cx="222" cy="107" r="34" stroke-dasharray="1 4"/>
+      </g>
+      <circle cx="222" cy="107" r="10" fill="${p[2]}" filter="url(#gl)" opacity="${dark ? 0.83 : 0.45}"/>
+      <circle cx="222" cy="107" r="3.7" fill="${p[2]}"/>`;
+  },
+
+  // 08 • Nested cloud contours above rising filaments.
+  'TP-008'(p, dark) {
+    const outline = 'M67 135C21 134 28 75 78 83C91 19 166 13 189 69C218 54 246 74 245 99C289 97 288 135 250 135Z';
+    const cloud = rep(12, (i) => {
+      const t = i / 11;
+      return `<path d="${outline}" transform="translate(${32*t} ${30*t}) scale(${1-0.22*t} ${1-0.29*t})" opacity="${0.9-0.72*t}"/>`;
+    });
+    const wind = rep(20, (i) => {
+      const t = i / 19;
+      return `<path d="M${57+i*7} 208C${188+74*t} 161 ${54+81*t} 140 ${135+18*t} 73" opacity="${0.24+0.38*Math.sin(t*Math.PI)}"/>`;
+    });
+    return `<ellipse cx="146" cy="90" rx="111" ry="65" fill="url(#core)" opacity="${dark ? 0.56 : 0.36}"/>
+      <path d="${outline}" fill="none" stroke="${p[3]}" stroke-width="5" filter="url(#gl)" opacity=".36"/>
+      <g stroke="${p[2]}" fill="none" stroke-width=".86">${cloud}</g>
+      <g stroke="url(#lg)" fill="none" stroke-width=".86" mask="url(#mk)">${wind}</g>
+      ${rep(8, (i) => `<circle cx="${135+(i%3)*12-i*2}" cy="${62+i*9}" r="${1+i%3*0.65}" fill="url(#orb)"/>`)}`;
+  },
+
+  // 09 • Cubic crystal lattices at the edge of a brine pool.
+  'TP-009'(p, dark) {
+    const salt = (x, y, r, count) => {
+      const face = (a, b, c, d) => rep(count, (i) => {
+        const t = i / count;
+        return `<path d="M${a*t} ${b*t}l${c} ${d}M${c*t} ${d*t}l${a} ${b}" opacity="${i ? 0.31 : 0.84}"/>`;
+      });
+      const h = r * 0.52;
+      const v = 1.12 * r;
+      return `<g transform="translate(${x} ${y})" stroke="${p[2]}" fill="none" stroke-width=".8">
+        ${face(-r,-h,r,-h)}${face(-r,-h,0,v)}${face(r,-h,0,v)}
+        <path d="M0 ${-2*h}l${r} ${h}v${v}l${-r} ${h}l${-r} ${-h}v${-v}Z" stroke-width="1.05"/>
+        <circle r="2.6" fill="url(#orb)" stroke="none"/>
+      </g>`;
+    };
+    return `<ellipse cx="138" cy="119" rx="105" ry="62" fill="url(#core)" opacity="${dark ? 0.53 : 0.32}" filter="url(#gl)"/>
+      <g mask="url(#mk)" stroke="url(#lg)" fill="none" stroke-width=".8">
+      ${rep(11, (i) => `<ellipse cx="150" cy="149" rx="${64+10*i}" ry="${11+2.4*i}" opacity="${0.57-i*0.04}"/>`)}
+      </g>${salt(123, 98, 59, 10)}${salt(221, 118, 31, 6)}${salt(211, 56, 14, 3)}`;
+  },
+
+  // 10 • A sinuous channel, tributaries and widening banks.
+  'TP-010'(p, dark) {
+    const water = rep(29, (i) => {
+      const t = (i - 14) / 14;
+      const a = 94 + 19 * t;
+      const b = 185 + 25 * t;
+      const c = 103 + 32 * t;
+      const d = 243 + 45 * t;
+      const path = `M${a} -9C${a} 45 ${b} 24 ${b} 64S${c} 94 ${c} 126S${d} 157 ${d} 218`;
+      return `<path d="${path}" opacity="${0.9 - 0.77 * Math.abs(t)}"/>`;
+    });
+    const branch = rep(11, (i) => {
+      const path = `M-4 ${38 + i*3}C62 ${30 + i*4} 55 122 103 126M${202+i*4} 0Q${245+i*2} 82 156 89`;
+      return `<path d="${path}" opacity="${0.24 + i * 0.032}"/>`;
+    });
+    return `<g mask="url(#mk)" fill="none">
+      <g stroke="${p[3]}" filter="url(#gl)" opacity="${dark ? 0.48 : 0.19}">${water}</g>
+      <g stroke="url(#lg)" stroke-width=".8">${branch}</g>
+      <g stroke="${p[2]}" stroke-width=".74">${water}</g>
+    </g>`;
+  },
+
+  // 11 • A stack of lunar limbs crossed by a tilted orbit.
+  'TP-011'(p) {
+    const limb = rep(27, (i) => {
+      const t = i / 26;
+      return `<path d="M34 -58C${-21-79*t} ${-44-38*t} ${-21-79*t} ${44+38*t} 34 58" opacity="${0.39+0.48*t}"/>`;
+    });
+    return `<circle cx="146" cy="105" r="84" fill="url(#core)" opacity=".48"/>
+      <g transform="translate(146 105) rotate(-25)" fill="none" stroke-width=".84">
+        <circle r="67" stroke="${p[3]}" opacity=".5"/>
+        <g stroke="${p[2]}">${limb}</g>
+        <path d="M34 -58C-100 -82 -100 82 34 58" stroke="${p[2]}" stroke-width="5" filter="url(#gl)" opacity=".48"/>
+      </g>
+      <g transform="rotate(-13 149 104)" stroke="${p[3]}" stroke-width=".74" fill="none">
+        <ellipse cx="149" cy="104" rx="129" ry="32" opacity=".66"/>
+        <ellipse cx="149" cy="104" rx="138" ry="38" opacity=".5" stroke-dasharray="1.4 4"/>
+        <circle cx="258" cy="121" r="5.8" fill="url(#orb)"/>
+      </g>
+      <g fill="${p[2]}"><circle cx="175" cy="83" r="2.5"/><circle cx="193" cy="62" r="1.5"/><circle cx="57" cy="56" r="1.5"/></g>`;
+  },
+
+  // 12 • A dot plot with a smooth envelope and centre marker.
+  'TP-012'(p, dark) {
+    const h = (x) => 111 * Math.exp(-(((x - 145) / 65) ** 2));
+    const dots = rep(31, (i) => {
+      const x = 25 + i * 8;
+      const n = 1 + Math.floor(h(x) / 8);
+      return rep(n, (j) => `<circle cx="${x}" cy="${160-j*8}" r="${i === 15 ? 2.85 : 2.28}" fill="${i === 15 ? p[2] : p[3]}" opacity="${0.36+0.61*j/n}"/>`);
+    });
+    const curve = rep(81, (i) => {
+      const x = 5 + 3.75*i;
+      return `${i ? 'L' : 'M'}${x} ${(145-h(x)).toFixed(1)}`;
+    });
+    return `<ellipse cx="145" cy="108" rx="89" ry="76" fill="url(#core)" opacity=".46"/>
+      <g mask="url(#mk)">${dots}
+        <g fill="none" stroke="${p[2]}">
+          <path d="${curve}" stroke-width="5" opacity="${dark ? 0.58 : 0.35}" filter="url(#gl)"/>
+          <path d="${curve}" stroke-width="1.05"/>
+          <path d="M12 169H306" stroke-width=".75" opacity=".54"/>
+        </g>
+      </g><circle cx="145" cy="34" r="4.3" fill="url(#orb)"/>`;
+  },
+  ...scenes03,
 };
 
 function renderPoster(topicId, mode) {
@@ -381,9 +533,19 @@ function renderPoster(topicId, mode) {
   return 'data:image/svg+xml,' + encodeURIComponent(image);
 }
 
-export const posters = Object.fromEntries(
-  Object.keys(PALETTES).map((id) => [id, renderPoster(id, 'dark')]),
-);
-export const postersLight = Object.fromEntries(
-  Object.keys(PALETTES).map((id) => [id, renderPoster(id, 'light')]),
-);
+// A draft topic should cost no SVG rendering work until its cover is requested.
+function posterSet(mode) {
+  /** @type {Record<string, string>} */
+  const result = {};
+  for (const id of Object.keys(PALETTES)) {
+    let uri;
+    Object.defineProperty(result, id, {
+      enumerable: true,
+      get: () => (uri ??= renderPoster(id, mode)),
+    });
+  }
+  return result;
+}
+
+export const posters = posterSet('dark');
+export const postersLight = posterSet('light');

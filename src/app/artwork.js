@@ -2,6 +2,7 @@ import { topics as library } from './catalog';
 import { symbol } from './symbols';
 import { posters, postersLight } from './posters';
 const paths = {
+  book: 'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
   search: 'M10.5 3.5a7 7 0 1 0 .01 0M15.8 15.8l5 5',
   play: 'M7 4.5L19.5 12 7 19.5Z',
   pause: 'M6.5 5H10V19H6.5ZM14 5H17.5V19H14Z',
@@ -49,14 +50,17 @@ export const button = (label, k, action, c = '') =>
   '</button>';
 export function poster(i, cls = 'poster') {
   const topic = library[i];
-  const dark = posters[topic.id];
-  const light = postersLight[topic.id];
+  return topicPoster(topic.id, cls, topic.entries[0].cover);
+}
+export function topicPoster(id, cls, fallback = '') {
+  const dark = posters[id];
+  const light = postersLight[id];
   if (dark && light) {
     return (
       `<img class="${cls} poster-dark" alt="" loading="lazy" src="${dark}">` +
       `<img class="${cls} poster-light" alt="" loading="lazy" src="${light}">`
     );
   }
-  const src = dark ?? topic.entries[0].cover;
+  const src = dark ?? fallback;
   return `<img class="${cls}" alt="" loading="lazy" src="${src}">`;
 }
