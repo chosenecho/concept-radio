@@ -18,11 +18,9 @@ declare module 'virtual:radio' {
       term: string;
       scriptSha256: string;
       cover: string;
+      darkCover?: string;
+      alt: string;
       voices: Voice[];
     }
-  >;
-  export const scenes: Record<
-    string,
-    () => Promise<import('./illustrations/progress').Scene>
   >;
 }

@@ -1,5 +1,6 @@
 import { categories, topics as library } from './catalog';
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
+import { themeModes, getThemePref, resolvedTheme } from './theme';
 export function libraryViews({
   category,
   moreFav,
@@ -47,7 +48,9 @@ export function libraryViews({
       '</b><small>' +
       tracks[i].length +
       ' 个概念' +
-      '</small></button><button class=heart aria-label="' +
+      '</small></button><button class=heart aria-pressed="' +
+      saved.has(i) +
+      '" aria-label="' +
       (saved.has(i) ? '取消收藏' : '收藏') +
       escapeHtml(lists[i]) +
       '" data-action="saveList(' +
@@ -135,6 +138,23 @@ export function libraryViews({
           icon('play') +
           '</button>'
         : '') +
+      '<header><h2>外观</h2><small>' +
+      (resolvedTheme() === 'dark' ? '当前深色' : '当前浅色') +
+      '</small></header>' +
+      '<div class="theme-seg" role="group" aria-label="外观模式">' +
+      themeModes
+        .map(
+          ([id, label]) =>
+            '<button aria-pressed="' +
+            (getThemePref() === id) +
+            '" data-action="setTheme(&quot;' +
+            id +
+            '&quot;)">' +
+            label +
+            '</button>',
+        )
+        .join('') +
+      '</div>' +
       '<header><h2>收藏的主题</h2>' +
       (saved.size > 2
         ? '<button data-action="toggleFav()">' +

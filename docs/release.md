@@ -12,7 +12,7 @@
 npm.cmd run release -- check
 ~~~
 
-`check` 调用 `npm run build`，把正式构建输出到临时目录，完成后删除临时产物。已有 dist 和已归档版本保持原样。预检会核对 HTML 入口脚本、样式及清单列出的场景文件，按两条音轨各自的 SHA-256 查找构建出来的 MP3，并拒绝在同一个已缓存的 /assets/ 路径下更换文件内容。
+`check` 调用 `npm run build`，把正式构建输出到临时目录，完成后删除临时产物。已有 dist 和已归档版本保持原样。预检会核对 HTML 入口脚本、样式，并按每篇的 `coverSha256`、`darkCoverSha256`（如有）和双音轨摘要查找对应的 PNG 与 MP3，并拒绝在同一个已缓存的 /assets/ 路径下更换文件内容。
 
 对比基线是上次成功归档或回退的本地版本，记录在 `.local/releases/current`。普通 build 会覆盖 dist，但不会改动基线。第一次没有基线时，报告中 baseline 为 null，所有可见编号按新增列出。此时请另行核对预期节目单和实际线上版本。
 

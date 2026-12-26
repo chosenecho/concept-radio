@@ -106,9 +106,10 @@ function validate(dist, catalog, assets, previous) {
     urls.some((url) => url.endsWith('.js')),
     '缺少入口脚本',
   );
-  for (const url of [...urls, ...catalog.scenes.map((url) => url.slice(1))])
+  for (const url of urls)
     check(assets[url], '缺少资源 ' + url);
   const audio = new Set();
+  const covers = new Set();
   for (const [key, digest] of Object.entries(assets)) {
     if (!key.startsWith('assets/')) continue;
     check(
@@ -116,9 +117,13 @@ function validate(dist, catalog, assets, previous) {
       '不可变资源同址变更 ' + key,
     );
     if (key.endsWith('.mp3')) audio.add(digest);
+    if (key.endsWith('.png')) covers.add(digest);
   }
-  for (const { id, revision, audio: pair } of catalog.entries) {
+  for (const { id, revision, coverSha256, darkCoverSha256, audio: pair } of catalog.entries) {
     check(revision, id + ' 缺少成品摘要');
+    check(covers.has(coverSha256), id + ' 缺少匹配的静态图解');
+    if (darkCoverSha256)
+      check(covers.has(darkCoverSha256), id + ' 缺少匹配的深色图解');
     for (const voice of ['Ryan', 'Serena'])
       check(audio.has(pair?.[voice]), id + ' 缺少匹配的音轨 ' + voice);
   }

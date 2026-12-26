@@ -1,4 +1,4 @@
 interface:
-  display_name: "概念电台 · 动态插画设计"
-  short_description: "为科普动图设计构图、图形和运动，在手机上检查科学关系与可读性"
-  default_prompt: "用 $concept-radio-illustration 为这篇概念设计动态插画，说明要看清的变化，并按项目 SOP 验证。"
+  display_name: "概念电台 · 静态图解"
+  short_description: "为单篇概念制作一张静态科普图，在手机上核对科学关系和可读性"
+  default_prompt: "用 $concept-radio-illustration 为这篇概念制作一张静态图解，附替代文字和小屏预览。"

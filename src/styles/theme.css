@@ -1,38 +1,93 @@
-/* Shared surfaces across browsing, library, playback and sheets. */
+/* Finalized Luminous Optical Design Tokens — symmetrical Light & Dark. */
 :root {
+  color-scheme: light dark;
+
+  --bg-outer: light-dark(#f2f1ed, #050507);
+  --page: light-dark(#faf9f6, #0c0c0f);
+  --surface: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.065));
+  --surface-hover: light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.1));
+  --glass-bar: light-dark(rgba(250, 249, 246, 0.84), rgba(16, 16, 20, 0.8));
+  --sheet: light-dark(#ffffff, #19191d);
+  --ink: light-dark(#141417, #f5f5f7);
+  --ink-soft: light-dark(#3b3b42, #d4d4da);
+  --muted: light-dark(#62626c, #aaa9b5);
+  --line: light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.09));
+  --line-strong: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.18));
+  --accent: light-dark(#141417, #ffffff);
+  --on-accent: light-dark(#ffffff, #0c0c0f);
+  --soft: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1));
+  --track: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.18));
+  --danger: light-dark(#c8322b, #ff726a);
+  --shadow: light-dark(rgba(15, 15, 25, 0.08), rgba(0, 0, 0, 0.45));
+  --cover-shadow: light-dark(
+    0 12px 24px -14px rgba(15, 15, 25, 0.24),
+    0 12px 28px -14px rgba(0, 0, 0, 0.72)
+  );
+  --cover-ring: light-dark(
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09)
+  );
+  --scrim: light-dark(rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.65));
+  --media-bg: light-dark(#f0eee9, #16161b);
+  --ambient: #7458d6;
+
+  /* Unified 6-topic semantic hues */
+  --tp-1-ink: light-dark(#5b3ab0, #c2adff);
+  --tp-1-soft: light-dark(rgba(91, 58, 176, 0.1), rgba(194, 173, 255, 0.13));
+  --tp-2-ink: light-dark(#bf4422, #ff9975);
+  --tp-2-soft: light-dark(rgba(191, 68, 34, 0.1), rgba(255, 153, 117, 0.13));
+  --tp-3-ink: light-dark(#11724c, #7ae3b0);
+  --tp-3-soft: light-dark(rgba(17, 114, 76, 0.1), rgba(122, 227, 176, 0.13));
+  --tp-4-ink: light-dark(#9a6108, #f8c866);
+  --tp-4-soft: light-dark(rgba(154, 97, 8, 0.11), rgba(248, 200, 102, 0.13));
+  --tp-5-ink: light-dark(#a6306e, #f597c7);
+  --tp-5-soft: light-dark(rgba(166, 48, 110, 0.1), rgba(245, 151, 199, 0.13));
+  --tp-6-ink: light-dark(#06736e, #6be0d6);
+  --tp-6-soft: light-dark(rgba(6, 115, 110, 0.1), rgba(107, 224, 214, 0.13));
+
+  /* Shared radii & motion */
+  --radius-sm: 11px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name='color-scheme'][content='light']) {
   color-scheme: light;
-  --page: #fff;
-  --surface: #f6f7f5;
-  --ink: #242c27;
-  --muted: #68746c;
-  --line: #e3e8e3;
-  --accent: #356b4d;
-  --on-accent: #fff;
-  --soft: #eef4ef;
-  --track: #dde4de;
-  --shadow: #26392b0a;
+}
+
+/* Native dual-theme SVG poster switching without JS flicker */
+img.poster-dark {
+  display: none;
+}
+img.poster-light {
+  display: block;
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) img.poster-dark {
+  display: block;
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) img.poster-light {
+  display: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #111113;
-    --surface: #1e1e21;
-    --ink: #f5f5f6;
-    --muted: #aaa9b1;
-    --line: #2c2c30;
-    --accent: #f6f6f7;
-    --on-accent: #111113;
-    --soft: #2b2b2f;
-    --track: #505056;
-    --shadow: #0003;
-    --sheet: var(--surface);
-    --scrim: #0009;
-    --art-filter: brightness(0.86);
-    accent-color: var(--accent);
-    caret-color: var(--accent);
+  :root:not(:has(> head > meta[name='color-scheme'][content='light']))
+    img.poster-dark {
+    display: block;
   }
-  ::selection {
-    background: var(--accent);
-    color: var(--on-accent);
+  :root:not(:has(> head > meta[name='color-scheme'][content='light']))
+    img.poster-light {
+    display: none;
   }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }

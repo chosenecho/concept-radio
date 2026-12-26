@@ -1,5 +1,6 @@
 """Run after npm run build. Requires Python Playwright and Chromium."""
 
+import hashlib
 import json
 import re
 from functools import partial
@@ -58,7 +59,7 @@ def exercise(browser, url, width):
         "console",
         lambda msg: (
             errors.append(msg.text)
-            if msg.type == "error" or "场景渲染失败" in msg.text
+            if msg.type == "error"
             else None
         ),
     )
@@ -79,7 +80,7 @@ def exercise(browser, url, width):
         page.wait_for_function(
             """voice => {
         const a=document.querySelector('audio')
-        return a.currentSrc.split('/').pop().startsWith(voice) && !a.paused && a.currentTime>0.05 && document.querySelector('canvas')?.dataset.scene
+        return a.currentSrc.split('/').pop().startsWith(voice) && !a.paused && a.currentTime>0.05 && document.querySelector('img.illustration')?.naturalWidth > 0
         }""",
             arg=voice,
         )
@@ -115,14 +116,33 @@ def exercise(browser, url, width):
     page.locator(".topicLink").first.click()
     page.locator(".play-all").click()
     playing("female-")
-    first = page.locator("canvas").get_attribute("data-scene")
-    page.wait_for_function("document.querySelector('.scene-still').naturalWidth > 0")
+    image = page.locator("img.illustration")
+    first = image.get_attribute("data-concept")
+    first_src = image.get_attribute("src")
+    if width == 390:
+        # A manual choice overrides the OS. Switching back must work mid-playback.
+        audio = page.locator("audio")
+        src = audio.evaluate("a=>a.currentSrc")
+        pos = audio.evaluate("a=>a.currentTime")
+        for label, key in [("深色", "dark"), ("浅色", "light"), ("跟随系统", "light")]:
+            click("播放设置")
+            page.locator('[data-action="themeMenu()"]').click()
+            page.locator("dialog .track").filter(has_text=label).click()
+            assert image.get_attribute("src") == image.get_attribute("data-" + key)
+            image.evaluate("i=>i.decode()")
+            if label == "浅色":
+                page.emulate_media(color_scheme="dark")
+                assert image.get_attribute("src") == first_src
+                page.emulate_media(color_scheme="light")
+        assert audio.evaluate("a=>a.currentSrc") == src
+        assert audio.evaluate("a=>!a.paused && a.currentTime") >= pos
     click("加入歌单")
     page.locator("dialog .track").first.click()
     click("播放设置")
     page.get_by_text("人声", exact=False).first.click()
     page.get_by_text("男声", exact=False).first.click()
     playing("male-")
+    assert image.get_attribute("src") == first_src
     if width > 500:
         box = page.locator(".player-center").bounding_box()
         page.mouse.move(box["x"] + 250, box["y"] + 60)
@@ -142,7 +162,7 @@ def exercise(browser, url, width):
     if queue_size > 1:
         click("下一个")
         playing("male-")
-        assert page.locator("canvas").get_attribute("data-scene") != first
+        assert image.get_attribute("data-concept") != first
         click("上一个")
         playing("male-")
     click("暂停")
@@ -152,13 +172,72 @@ def exercise(browser, url, width):
     assert "1 个概念" in page.locator(".own-list").inner_text()
     page.locator(".resume").click()
     playing("male-")
-    assert page.locator("canvas").get_attribute("data-scene") == first
+    assert image.get_attribute("data-concept") == first
     assert page.locator("audio").evaluate("(a)=>a.currentTime") > 1
     page.emulate_media(reduced_motion="reduce")
-    page.wait_for_selector("canvas[hidden]", state="attached")
+    assert image.is_visible() and image.get_attribute("src") == first_src
+    assert not page.locator("canvas").count()
     assert not errors, errors
     page.close()
     print("PASS", width, first)
+
+
+def verify_illustrations(browser, url):
+    entries = {entry["id"]: entry for entry in catalog["entries"]}
+    if not entries:
+        return
+    checked = set()
+    page = browser.new_page(viewport={"width": 320, "height": 650})
+    page.set_default_timeout(5000)
+    for i, topic in enumerate(catalog["topics"]):
+        if checked.issuperset(topic["entries"]):
+            continue
+        page.goto(url)
+        page.locator(".topicLink").nth(i).click()
+        page.locator(".play-all").click()
+        for j, key in enumerate(topic["entries"]):
+            if j:
+                page.get_by_label("下一个", exact=True).click()
+            image = page.locator(f'img.illustration[data-concept="{key}"]')
+            image.wait_for()
+            src = image.evaluate("""async img => {
+                await img.decode()
+                const r = img.getBoundingClientRect()
+                if (img.naturalWidth * 5 !== img.naturalHeight * 8 ||
+                    !img.alt.trim() || r.left < 0 || r.right > innerWidth ||
+                    Math.abs(r.width - r.height * 1.6) > 1 ||
+                    getComputedStyle(img).filter !== 'none') throw Error(img.outerHTML)
+                return img.currentSrc
+            }""")
+            assert page.locator(".concept-info h1").inner_text() == entries[key]["title"]
+            assert hashlib.sha256(page.request.get(src).body()).hexdigest() == entries[key]["coverSha256"]
+            if entries[key].get("darkCoverSha256"):
+                page.emulate_media(color_scheme="dark")
+                page.wait_for_function(
+                    "img => img.getAttribute('src') === img.dataset.dark",
+                    arg=image.element_handle(),
+                )
+                dark = image.evaluate("async i=>{await i.decode();return i.currentSrc}")
+                assert hashlib.sha256(page.request.get(dark).body()).hexdigest() == entries[key]["darkCoverSha256"]
+                page.emulate_media(color_scheme="light")
+                page.wait_for_function("src=>document.querySelector('.illustration').src === src", arg=src)
+            checked.add(key)
+    assert checked == set(entries)
+    page.close()
+
+    # A failed image must not interrupt playback or block the transcript.
+    page = browser.new_page()
+    page.set_default_timeout(5000)
+    page.route("**/*.png", lambda route: route.abort())
+    page.goto(url)
+    page.locator(".topicLink").first.click()
+    page.locator(".play-all").click()
+    assert page.locator(".illustration-description").inner_text().strip()
+    page.wait_for_function("document.querySelector('audio').currentTime > 0.05")
+    page.get_by_label("完整字幕", exact=True).click()
+    page.locator(".full-subtitles .current").wait_for()
+    page.close()
+    print("PASS", len(checked), "static illustrations, missing image fallback")
 
 
 def verify(dist):
@@ -175,26 +254,7 @@ def verify(dist):
         browser = pw.chromium.launch()
         for width in [390, 1280]:
             exercise(browser, f"http://127.0.0.1:{server.server_port}", width)
-        page = browser.new_page()
-        page.goto(f"http://127.0.0.1:{server.server_port}/")
-        scenes = catalog["scenes"]
-        assert len(scenes) == len(catalog["entries"])
-        page.evaluate(
-            """async files=>{
-          const canvas=document.createElement('canvas')
-          canvas.width=640;canvas.height=400
-          const ctx=canvas.getContext('2d')
-          for(const file of files){
-            const scene=await import(file)
-            for(let i=0;i<=60;i++){ const t=i/60;
-              ctx.reset()
-              try{scene.draw(ctx,t)}catch(e){throw Error(file+' '+t+' '+e)}
-            }
-          }
-        }""",
-            scenes,
-        )
-        print("PASS", len(scenes), "scenes, 61 draw calls each")
+        verify_illustrations(browser, f"http://127.0.0.1:{server.server_port}/")
         browser.close()
         server.shutdown()
 

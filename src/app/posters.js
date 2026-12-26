@@ -1,118 +1,389 @@
-// Separate SVG documents let the six topic prints reuse gradients without
-// sharing element IDs with the player or with other instances on the page.
-const repeat = (count, fn) =>
+// Unified luminous optical SVG posters (8:5, 320x200).
+// Both dark and light variants are authored natively with userSpaceOnUse
+// gradients so thin straight/vertical paths render crisply across engines.
+const rep = (count, fn) =>
   Array.from({ length: count }, (_, i) => fn(i)).join('');
-const round = Math.round;
 
-function sound() {
-  return `<g fill="none" stroke="url(#light)" stroke-width="1.6">
-    ${repeat(30, (i) => {
-      const t = i / 29;
-      return `<path d="M-15 ${103 + 28 * t} C55 ${100 - 90 * t} 68 ${-104 + 310 * t} 155 ${98 + 17 * t} S250 ${-64 + 315 * t} 339 ${93 - 20 * t}" opacity="${0.5 + 0.5 * Math.sin(t * Math.PI)}"/>`;
-    })}
-  </g>`;
-}
+const PALETTES = {
+  'TP-001': {
+    dark: ['#130e26', '#3d2878', '#f0e9ff', '#b294ff', '#6a4be0', '#cbb8ff'],
+    light: ['#f5f2fc', '#e2d9fa', '#4c28a6', '#7b58d6', '#b7a1f5', '#6b48c4'],
+  },
+  'TP-002': {
+    dark: ['#210a10', '#6d1f1c', '#fff0d6', '#ff8b5e', '#d63e2e', '#ffc29e'],
+    light: ['#fcf4ef', '#f9d8c9', '#a62e14', '#e0603b', '#f2a484', '#c44d2a'],
+  },
+  'TP-003': {
+    dark: ['#061916', '#104c3d', '#e0ffef', '#56dca4', '#168c64', '#9ff2cd'],
+    light: ['#eef8f3', '#ceeadd', '#0d5e3d', '#24996b', '#7ad4ad', '#167a52'],
+  },
+  'TP-004': {
+    dark: ['#1c1106', '#5c340b', '#fff6d6', '#ffbe47', '#c46c12', '#ffe099'],
+    light: ['#fbf6ea', '#f3e1b8', '#7d4a03', '#c98212', '#e8be6b', '#a36408'],
+  },
+  'TP-005': {
+    dark: ['#1d0c18', '#5a1e47', '#ffe6f1', '#ec7eb4', '#a83673', '#f7b8d7'],
+    light: ['#faf0f5', '#f2d2e2', '#821c51', '#c44b88', '#e899c0', '#9c3269'],
+  },
+  'TP-006': {
+    dark: ['#06181e', '#0d4a49', '#dcfffa', '#3cdbc5', '#108982', '#94f2e6'],
+    light: ['#edf7f6', '#cae9e7', '#045c57', '#189c94', '#74d1cb', '#0c7872'],
+  },
+};
 
-function heat() {
-  return `<circle cx="160" cy="99" r="63" fill="url(#light)"/>
-    <g stroke="#ffbc89" stroke-width="1.5" fill="none" opacity=".33">
-    ${repeat(5, (i) => `<circle cx="160" cy="99" r="${72 + 10 * i}"/>`)}</g>
-    <path d="M-4 124 Q62 78 153 122 T324 112V204H-4Z" fill="#601f2f"/>
-    <g fill="none" stroke="url(#light)" stroke-width="3">
-    ${repeat(13, (i) => `<path d="M-4 ${124 + i * 8} Q${62 + i * 5} ${78 + i * 4} 153 ${122 + i * 7} T324 ${112 + i * 6}" opacity="${1 - i * 0.06}"/>`)}
-    </g>`;
-}
-
-function motion() {
-  return `<defs>
-    <radialGradient id="ball" cx=".28" cy=".2" r=".8">
-      <stop stop-color="#f8ffde"/><stop offset=".5" stop-color="#9affb9"/><stop offset="1" stop-color="#30b18d"/>
-    </radialGradient></defs>
-    <g transform="rotate(-24 160 100)">
-    ${repeat(12, (i) => `<path d="M-20 ${52 + i * 9} H${215 - 3 * (i % 4) * 18}" stroke="#73edb1" stroke-width="1.5" opacity="${i % 3 === 0 ? 0.47 : 0.18}"/>`)}
-    ${repeat(9, (i) => `<circle cx="${round(27 + 7 * i + 2.1 * i * i)}" cy="100" r="36" fill="#0e5245" stroke="#acffba" stroke-width="2.4" opacity="${(i + 1) / 10}"/>`)}
-    <circle cx="217" cy="100" r="36" fill="url(#ball)"/></g>`;
-}
-
-function circuit() {
-  return `<g transform="translate(160 100)" fill="none" stroke="url(#light)" stroke-width="3" stroke-linejoin="round">
-    ${repeat(
-      4,
-      (i) => `<g transform="rotate(${90 * i})" stroke="#ffcf63">
-      <path d="M-30-45V-76L-120-166M-15-45V-64L-32-81M0-45V-170M15-45V-82L42-109M30-45V-60L96-126V-160"/>
-      <circle cx="-32" cy="-81" r="4"/><circle cx="42" cy="-109" r="4"/>
-      <path opacity=".4" d="M-45-61L-111-127M-65-63L-127-125M-81-63L-160-142"/>
-    </g>`,
-    )}
-    <rect x="-46" y="-46" width="92" height="92" rx="15" stroke="#ffe4a2" stroke-width="4"/>
-    <rect x="-36" y="-36" width="72" height="72" rx="9" stroke="#ffcb60" opacity=".55"/>
-    <path d="M6 -27 -19 5H-3L-7 27 19 -6H3Z" fill="url(#light)" stroke="none"/></g>`;
-}
-
-function gears() {
-  const gear = (x, y, angle, n) => {
-    const r = n * 4.5;
-    const points = repeat(
-      n,
-      (i) =>
-        [
-          [-0.5, -10],
-          [-0.26, -10],
-          [-0.16, 8],
-          [0.16, 8],
-          [0.26, -10],
-        ]
-          .map(([a, h]) => {
-            const t = (2 * Math.PI * (i + a)) / n;
-            return [
-              round((r + h) * Math.cos(t)),
-              round((r + h) * Math.sin(t)),
-            ].join(',');
-          })
-          .join(' ') + ' ',
-    );
-    return `<g transform="translate(${x} ${y}) rotate(${angle})">
-      <polygon points="${points}" fill="url(#light)"/>
-      <circle r="${r - 21}" fill="#431d42"/>
-      <circle r="${r - 29}" stroke="#ffa2cf" stroke-width="2" fill="none" opacity=".7"/>
-      ${repeat(6, (i) => `<path transform="rotate(${60 * i})" stroke="#f28fbc" stroke-width="10" d="M0 0V${21 - r}"/>`)}
-      <circle r="${r * 0.32}" fill="url(#light)"/><circle r="${r * 0.16}" fill="#431d42"/>
-    </g>`;
-  };
-  return `<g transform="rotate(-24 160 100)">${gear(83, 100, 0, 20)}${gear(236, 100, 180 / 14, 14)}</g>`;
-}
-
-function digital() {
-  return `<g fill="url(#light)">
-    ${repeat(37, (i) => {
-      const n = round(
-        1 +
-          8 * Math.sin(i * 0.31) ** 2 * Math.sin(i * 0.12 + 0.1) ** 2 +
-          3 * Math.cos(i * 0.53) ** 2,
+function fineGearPath(cx, cy, rp, teeth, addendum, dedendum, rotDeg = 0) {
+  const rot = (rotDeg * Math.PI) / 180;
+  const step = (Math.PI * 2) / teeth;
+  const pts = [];
+  for (let i = 0; i < teeth; i++) {
+    const a = rot + i * step;
+    const nodes = [
+      [a - step * 0.34, rp - dedendum],
+      [a - step * 0.24, rp - dedendum],
+      [a - step * 0.19, rp],
+      [a - step * 0.11, rp + addendum],
+      [a + step * 0.11, rp + addendum],
+      [a + step * 0.19, rp],
+      [a + step * 0.24, rp - dedendum],
+      [a + step * 0.34, rp - dedendum],
+    ];
+    for (const [ang, r] of nodes) {
+      pts.push(
+        `${(cx + Math.cos(ang) * r).toFixed(2)},${(cy + Math.sin(ang) * r).toFixed(2)}`,
       );
-      return `<rect x="${14 + i * 8}" y="${104 - n * 8}" width="5" height="${16 * n - 8}" rx="2.5"/>`;
-    })}
-    </g>
-    <path d="M0 100H320" stroke="#cafff7" stroke-dasharray="1 7" opacity=".6"/>`;
+    }
+  }
+  return `M${pts[0]} L${pts.slice(1).join(' L')} Z`;
 }
 
-function print(draw, base, glow, high, low) {
+function arcPath(cx, cy, r, a0Deg, a1Deg) {
+  const a0 = (a0Deg * Math.PI) / 180;
+  const a1 = (a1Deg * Math.PI) / 180;
+  const x0 = cx + Math.cos(a0) * r;
+  const y0 = cy + Math.sin(a0) * r;
+  const x1 = cx + Math.cos(a1) * r;
+  const y1 = cy + Math.sin(a1) * r;
+  const large = Math.abs(a1Deg - a0Deg) > 180 ? 1 : 0;
+  const sweep = a1Deg >= a0Deg ? 1 : 0;
+  return `M${x0.toFixed(2)},${y0.toFixed(2)} A${r.toFixed(2)},${r.toFixed(2)} 0 ${large} ${sweep} ${x1.toFixed(2)},${y1.toFixed(2)}`;
+}
+
+const scenes = {
+  // 01 Acoustics — 40-strand harmonic interference moiré ribbon
+  'TP-001'(p, dark) {
+    const ribbons = rep(40, (i) => {
+      const t = i / 39;
+      const env = Math.sin(t * Math.PI);
+      const op = (0.09 + 0.62 * env * env).toFixed(2);
+      const y0 = 104 + 14 * (t - 0.5);
+      const c1x = 58 + 16 * t;
+      const c1y = 104 - 92 * (t - 0.5) * 1.65;
+      const c2x = 112 - 12 * t;
+      const c2y = 104 + 114 * (t - 0.5) * 1.65;
+      const mx = 160;
+      const my = 104 + 10 * (t - 0.5);
+      const c3x = 212 + 12 * t;
+      const c3y = 104 - 90 * (t - 0.5) * 1.5;
+      const x1 = 334;
+      const y1 = 104 - 16 * (t - 0.5);
+      return `<path d="M-14 ${y0.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${mx} ${my.toFixed(1)} S${c3x.toFixed(1)} ${c3y.toFixed(1)} ${x1} ${y1.toFixed(1)}" opacity="${op}"/>`;
+    });
+    const spine = `<path d="M-14 104 C66 36 98 172 160 104 S256 46 334 104" fill="none" stroke="${p[2]}" stroke-width="1.2" opacity="${dark ? 0.72 : 0.45}"/>`;
+    return `<g fill="none" stroke="${p[3]}" stroke-width="2.4" opacity="${dark ? 0.3 : 0.16}" filter="url(#gl)">${spine}</g>
+      <g fill="none" stroke="url(#lg)" stroke-width="${dark ? 0.72 : 0.78}">${ribbons}</g>
+      ${spine}
+      <circle cx="80" cy="88" r="1.8" fill="${p[2]}" opacity=".85"/>
+      <circle cx="160" cy="104" r="2.2" fill="${p[2]}" opacity=".95"/>
+      <circle cx="242" cy="82" r="1.4" fill="${p[2]}" opacity=".65"/>`;
+  },
+
+  // 02 Heat — thermal convection plume & concentric isotherms
+  'TP-002'(p, dark) {
+    const cx = 142;
+    const cy = 118;
+    const plumes = rep(36, (i) => {
+      const u = (i / 35) * 2 - 1;
+      const au = Math.abs(u);
+      const spread = u * 185;
+      const op = (0.12 + 0.56 * (1 - au * 0.72)).toFixed(2);
+      const bx = cx + u * 22;
+      const c1x = cx + u * 14;
+      const c1y = cy - 44 + au * 12;
+      const c2x = cx + spread * 0.56;
+      const c2y = 26 - au * 8;
+      const ex = cx + spread * 1.18;
+      const ey = -28 + au * 165;
+      return `<path d="M${bx.toFixed(1)} 228 C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" opacity="${op}"/>`;
+    });
+    const rings = rep(12, (i) => {
+      const rx = 24 + i * 13.8;
+      const ry = 20 + i * 10.6;
+      const yShift = cy - i * 3.2;
+      const op = ((dark ? 0.54 : 0.44) * Math.pow(1 - i / 12.6, 1.3)).toFixed(
+        2,
+      );
+      return `<ellipse cx="${cx}" cy="${yShift.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" stroke-width="${i < 2 ? 0.9 : 0.6}" opacity="${op}"/>`;
+    });
+    const strata = rep(7, (i) => {
+      const y = 144 + i * 9.5;
+      const op = (0.28 - i * 0.035).toFixed(2);
+      return `<path d="M-12 ${y} C64 ${y - 16 + i * 2} 96 ${y - 26 + i * 3} ${cx} ${y - 22 + i * 2.4} S226 ${y - 6 + i} 332 ${y + 8}" opacity="${op}"/>`;
+    });
+    return `<circle cx="${cx}" cy="${cy - 4}" r="76" fill="url(#core)" opacity="${dark ? 0.85 : 0.58}" filter="url(#gl)"/>
+      <g mask="url(#mk)">
+        <g fill="none" stroke="url(#lg)" stroke-width="${dark ? 0.72 : 0.78}">${plumes}</g>
+        <g fill="none" stroke="${p[2]}">${rings}</g>
+        <g fill="none" stroke="${p[3]}" stroke-width="0.65">${strata}</g>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="36" fill="url(#core)" opacity="${dark ? 0.92 : 0.72}" filter="url(#gl)"/>
+      <circle cx="${cx}" cy="${cy}" r="18" fill="url(#core)" opacity="${dark ? 0.96 : 0.85}"/>
+      <circle cx="${cx}" cy="${cy}" r="11" fill="${dark ? '#ffeed2' : '#ff9b73'}" opacity="${dark ? 0.82 : 0.68}" filter="url(#gl)"/>
+      <circle cx="${cx}" cy="${cy}" r="6.5" fill="${dark ? '#fffaf0' : '#ffd8c2'}" opacity="${dark ? 0.9 : 0.82}"/>`;
+  },
+
+  // 03 Motion — accelerating stroboscopic rings & flow streamlines
+  'TP-003'(p, dark) {
+    const x0 = 26;
+    const y0 = 152;
+    const x1 = 204;
+    const y1 = 86;
+    const streams = rep(16, (i) => {
+      const off = (i - 7.5) * 3.8;
+      const op = (0.07 + 0.32 * (1 - Math.abs(i - 7.5) / 8)).toFixed(2);
+      return `<path d="M-12 ${(y0 + 18 + off * 1.15).toFixed(1)} Q110 ${(y0 - 28 + off).toFixed(1)} 332 ${(y1 - 14 + off * 0.65).toFixed(1)}" opacity="${op}"/>`;
+    });
+    const echoes = rep(9, (i) => {
+      const t = i / 9;
+      const u = t * t * 0.88 + t * 0.12;
+      const cx = x0 + (x1 - x0) * u;
+      const cy = y0 + (y1 - y0) * u - Math.sin(u * Math.PI) * 8;
+      const op = (0.1 + Math.pow(t, 1.4) * 0.68).toFixed(2);
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(19 + t * 7).toFixed(1)}" stroke-width="${(0.6 + t * 0.75).toFixed(2)}" opacity="${op}"/>`;
+    });
+    const arcs = `<path d="${arcPath(x1, y1, 37, -145, -40)}" stroke-width="0.7" opacity=".45"/><path d="${arcPath(x1, y1, 43, -125, -52)}" stroke-width="0.55" stroke-dasharray="1.5 3.5" opacity=".4"/>`;
+    return `<circle cx="${x1}" cy="${y1}" r="54" fill="url(#core)" opacity="${dark ? 0.52 : 0.35}" filter="url(#gl)"/>
+      <g fill="none" stroke="${p[3]}" stroke-width="0.65">${streams}</g>
+      <g fill="none" stroke="url(#lg)">${echoes}${arcs}</g>
+      <circle cx="${x1}" cy="${y1}" r="26" fill="url(#orb)"/>
+      <circle cx="${x1}" cy="${y1}" r="26" fill="none" stroke="${p[2]}" stroke-width="0.85" opacity="${dark ? 0.75 : 0.45}"/>
+      <circle cx="${x1 - 7}" cy="${y1 - 8}" r="7" fill="${dark ? '#f2fff8' : '#fff'}" opacity="${dark ? 0.45 : 0.5}" filter="url(#gl)"/>`;
+  },
+
+  // 04 Circuits — golden resonator wafer & 36 photonic flux buses
+  'TP-004'(p, dark) {
+    const cx = 148;
+    const cy = 104;
+    const buses = rep(4, (q) => {
+      const rot = q * 90;
+      const lines = [-28, -21, -14, -7, 0, 7, 14, 21, 28]
+        .map((o, idx) => {
+          const dist = idx % 2 === 0 ? 124 : 92;
+          const bend = o * (1.85 + (idx % 3) * 0.22);
+          const isUR = (q === 0 && o > 7) || (q === 1 && o < -7);
+          const baseOp = isUR
+            ? 0.26
+            : idx === 4
+              ? 0.9
+              : 0.56 + (1 - Math.abs(o) / 34) * 0.24;
+          const midY = -52 - Math.abs(o) * 0.38;
+          const d = `M${o} -34 C${o} ${midY} ${(bend * 0.64).toFixed(1)} ${(midY - 22).toFixed(1)} ${bend.toFixed(1)} ${-dist}`;
+          const node =
+            idx % 2 === 0
+              ? `<circle cx="${bend.toFixed(1)}" cy="${-dist}" r="${idx === 4 ? 2 : 1.3}" fill="${p[2]}" opacity="${Math.min(0.95, baseOp + 0.1).toFixed(2)}" stroke="none"/>`
+              : '';
+          return `<path d="${d}" opacity="${baseOp.toFixed(2)}" stroke-width="${idx === 4 ? 1 : 0.65}"/>${node}`;
+        })
+        .join('');
+      return `<g transform="translate(${cx} ${cy}) rotate(${rot})">${lines}</g>`;
+    });
+    const wafer = rep(6, (i) => {
+      const half = 34 - i * 4.5;
+      const r = Math.max(2.5, 9 - i * 1.1);
+      const op = (0.34 + i * 0.11).toFixed(2);
+      return `<rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="${r}" opacity="${op}" stroke-width="${i === 0 ? 1.15 : 0.65}"/>`;
+    });
+    return `<circle cx="${cx}" cy="${cy}" r="76" fill="url(#core)" opacity="${dark ? 0.78 : 0.52}" filter="url(#gl)"/>
+      <g mask="url(#mk)">
+        <g fill="none" stroke="url(#lg)" opacity="${dark ? 0.34 : 0.16}" filter="url(#gl)">${buses}</g>
+        <g fill="none" stroke="url(#lg)">${buses}</g>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="56" fill="none" stroke="${p[2]}" stroke-width="0.6" stroke-dasharray="1.4 4" opacity=".48"/>
+      <circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="${p[3]}" stroke-width="0.48" opacity=".26"/>
+      <circle cx="${cx - 72}" cy="${cy}" r="1.9" fill="${p[2]}" opacity=".85"/>
+      <circle cx="${cx + 66}" cy="${cy}" r="1.5" fill="${p[2]}" opacity=".65"/>
+      <circle cx="${cx}" cy="${cy + 70}" r="1.9" fill="${p[2]}" opacity=".85"/>
+      <circle cx="${cx}" cy="${cy - 68}" r="1.5" fill="${p[2]}" opacity=".65"/>
+      <rect x="${cx - 34}" y="${cy - 34}" width="68" height="68" rx="9" fill="${dark ? '#231506' : '#fff8e8'}" fill-opacity="${dark ? 0.78 : 0.65}" stroke="none"/>
+      <g fill="none" stroke="url(#lg)" filter="url(#gl)" opacity="${dark ? 0.5 : 0.22}">${wafer}</g>
+      <g fill="none" stroke="${p[2]}">${wafer}</g>
+      <circle cx="${cx}" cy="${cy}" r="18" fill="url(#core)" opacity="${dark ? 0.92 : 0.7}" filter="url(#gl)"/>
+      <circle cx="${cx}" cy="${cy}" r="9.5" fill="url(#orb)"/>
+      <circle cx="${cx}" cy="${cy}" r="3.6" fill="#ffffff" opacity=".88" filter="url(#gl)"/>`;
+  },
+
+  // 05 Mechanics — skeletonized tourbillon meshing involute gears
+  'TP-005'(p, dark) {
+    const t1 = 28;
+    const t2 = 16;
+    const mod = 4.25;
+    const r1 = (t1 * mod) / 2;
+    const r2 = (t2 * mod) / 2;
+    const cd = r1 + r2;
+    const angle = (20 * Math.PI) / 180;
+    const c1x = 104;
+    const c1y = 102;
+    const c2x = c1x + Math.cos(angle) * cd;
+    const c2y = c1y + Math.sin(angle) * cd;
+    const add = mod * 0.92;
+    const ded = mod * 1.1;
+    const deg = (angle * 180) / Math.PI;
+    const g1Outer = fineGearPath(c1x, c1y, r1, t1, add, ded, deg);
+    const g2Outer = fineGearPath(
+      c2x,
+      c2y,
+      r2,
+      t2,
+      add,
+      ded,
+      deg + 180 + 180 / t2,
+    );
+    const makeSpokes = (cx, cy, ri, ro, count, offsetDeg = 0) =>
+      rep(count, (i) => {
+        const a = ((offsetDeg + i * (360 / count)) * Math.PI) / 180;
+        const midA = a + 0.16;
+        const xA = cx + Math.cos(a) * ri;
+        const yA = cy + Math.sin(a) * ri;
+        const xm = cx + Math.cos(midA) * ((ri + ro) * 0.5);
+        const ym = cy + Math.sin(midA) * ((ri + ro) * 0.5);
+        const xB = cx + Math.cos(a) * ro;
+        const yB = cy + Math.sin(a) * ro;
+        return `<path d="M${xA.toFixed(1)} ${yA.toFixed(1)} Q${xm.toFixed(1)} ${ym.toFixed(1)} ${xB.toFixed(1)} ${yB.toFixed(1)}"/>`;
+      });
+    const ticks = rep(48, (i) => {
+      const a = (i * 7.5 * Math.PI) / 180;
+      const len = i % 4 === 0 ? 4.8 : 2.2;
+      const rIn = r1 - 10;
+      return `<line x1="${(c1x + Math.cos(a) * rIn).toFixed(1)}" y1="${(c1y + Math.sin(a) * rIn).toFixed(1)}" x2="${(c1x + Math.cos(a) * (rIn - len)).toFixed(1)}" y2="${(c1y + Math.sin(a) * (rIn - len)).toFixed(1)}" opacity="${i % 4 === 0 ? 0.62 : 0.25}"/>`;
+    });
+    const mx = c1x + Math.cos(angle) * r1;
+    const my = c1y + Math.sin(angle) * r1;
+    return `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="58" fill="url(#core)" opacity="${dark ? 0.72 : 0.44}" filter="url(#gl)"/>
+      <circle cx="${c1x}" cy="${c1y}" r="${(r1 - 12.5).toFixed(1)}" fill="${dark ? '#2b1224' : '#fff6fb'}" fill-opacity="${dark ? 0.34 : 0.42}"/>
+      <circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="${(r2 - 7).toFixed(1)}" fill="${dark ? '#2b1224' : '#fff6fb'}" fill-opacity="${dark ? 0.3 : 0.38}"/>
+      <g fill="none" stroke="url(#lg)" stroke-width="2.6" opacity="${dark ? 0.32 : 0.14}" filter="url(#gl)">
+        <path d="${g1Outer}"/><path d="${g2Outer}"/>
+      </g>
+      <g fill="${p[3]}" fill-opacity="${dark ? 0.09 : 0.1}" stroke="url(#lg)" stroke-width="${dark ? 1 : 1.05}" stroke-linejoin="round">
+        <path d="${g1Outer}"/><path d="${g2Outer}"/>
+      </g>
+      <g fill="none" stroke="${p[2]}" stroke-width="0.68" opacity="${dark ? 0.72 : 0.62}">
+        <circle cx="${c1x}" cy="${c1y}" r="${(r1 - 8).toFixed(1)}"/>
+        <circle cx="${c1x}" cy="${c1y}" r="${(r1 - 17.5).toFixed(1)}" opacity=".55"/>
+        <circle cx="${c1x}" cy="${c1y}" r="15.5"/>
+        <circle cx="${c1x}" cy="${c1y}" r="8"/>
+        ${ticks}
+        ${makeSpokes(c1x, c1y, 15.5, r1 - 17.5, 6, -12)}
+        <circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="${(r2 - 7).toFixed(1)}"/>
+        <circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="10"/>
+        ${makeSpokes(c2x, c2y, 10, r2 - 7, 5, 22)}
+      </g>
+      <g fill="none" stroke="${p[2]}" stroke-dasharray="1.6 3.4" opacity=".32">
+        <circle cx="${c1x}" cy="${c1y}" r="${r1.toFixed(1)}" stroke-width="0.5"/>
+        <circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="${r2.toFixed(1)}" stroke-width="0.5"/>
+      </g>
+      <g fill="none" stroke="url(#lg)">
+        <path d="${arcPath(c1x, c1y, r1 + 12.5, -170, -68)}" stroke-width="0.7" opacity=".46"/>
+        <path d="${arcPath(c1x, c1y, r1 + 18, -152, -88)}" stroke-width="0.55" stroke-dasharray="1.5 3.8" opacity=".34"/>
+        <path d="${arcPath(c2x, c2y, r2 + 10.5, 10, 126)}" stroke-width="0.7" opacity=".46"/>
+        <path d="${arcPath(c2x, c2y, r2 + 15.5, 28, 104)}" stroke-width="0.5" stroke-dasharray="1.5 3.8" opacity=".32"/>
+      </g>
+      <circle cx="${c1x}" cy="${c1y}" r="4.8" fill="url(#orb)"/>
+      <circle cx="${c2x.toFixed(1)}" cy="${c2y.toFixed(1)}" r="3.8" fill="url(#orb)"/>
+      <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="3.4" fill="${dark ? '#fff4fa' : p[2]}" opacity=".95" filter="url(#gl)"/>`;
+  },
+
+  // 06 Digital Audio — precision spectral bars & harmonic sine envelope
+  'TP-006'(p, dark) {
+    const bars = rep(39, (i) => {
+      const u = i / 38;
+      const x = 18 + i * 7.25;
+      const env = Math.pow(Math.sin(u * Math.PI), 1.15);
+      const mod = 0.36 + 0.64 * Math.abs(Math.sin(u * Math.PI * 3.1 + 0.3));
+      const h = Math.max(3.5, env * 58 * mod);
+      const op = (0.24 + 0.72 * env).toFixed(2);
+      const dot =
+        i % 3 === 1 && env > 0.28
+          ? `<circle cx="${(x + 1.18).toFixed(1)}" cy="${(108 - h - 5).toFixed(1)}" r="1.2" fill="${p[2]}" opacity="${Math.min(0.95, 0.35 + env * 0.6).toFixed(2)}"/>`
+          : '';
+      return `<rect x="${x.toFixed(1)}" y="${(108 - h).toFixed(1)}" width="2.35" height="${(h * 2).toFixed(1)}" rx="1.2" fill="url(#bar)" opacity="${op}"/>${dot}`;
+    });
+    const wave = rep(3, (k) => {
+      const ph = k * 0.55;
+      const pts = rep(48, (i) => {
+        const u = i / 47;
+        const env = Math.sin(u * Math.PI);
+        const y =
+          108 - Math.sin(u * Math.PI * 4 + ph) * 44 * env * (1 - k * 0.18);
+        return `${i === 0 ? 'M' : 'L'}${(14 + u * 292).toFixed(1)} ${y.toFixed(1)}`;
+      });
+      return `<path d="${pts}" opacity="${(0.32 - k * 0.08).toFixed(2)}"/>`;
+    });
+    return `<ellipse cx="158" cy="108" rx="115" ry="46" fill="url(#core)" opacity="${dark ? 0.45 : 0.26}" filter="url(#gl)"/>
+      <line x1="12" y1="108" x2="308" y2="108" stroke="${p[2]}" stroke-width="0.45" opacity=".22"/>
+      <g fill="none" stroke="${p[2]}" stroke-width="0.65">${wave}</g>
+      <g filter="url(#gl)" opacity="${dark ? 0.36 : 0.16}">${bars}</g>
+      ${bars}`;
+  },
+};
+
+function renderPoster(topicId, mode) {
+  const dark = mode === 'dark';
+  const p = PALETTES[topicId][mode];
   const image = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
     <defs>
-      <radialGradient id="bg" r=".65"><stop stop-color="${glow}"/><stop offset="1" stop-color="${base}"/></radialGradient>
-      <linearGradient id="light" x2="0" y2="1"><stop stop-color="${high}"/><stop offset="1" stop-color="${low}"/></linearGradient>
-      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".95" fill="${high}" opacity=".24"/></pattern>
+      <radialGradient id="bg" cx="42%" cy="54%" r="68%">
+        <stop stop-color="${p[1]}"/><stop offset="1" stop-color="${p[0]}"/>
+      </radialGradient>
+      <radialGradient id="core" cx="50%" cy="50%" r="50%">
+        <stop stop-color="${p[2]}" stop-opacity="${dark ? 0.55 : 0.42}"/>
+        <stop offset="0.45" stop-color="${p[3]}" stop-opacity="${dark ? 0.26 : 0.18}"/>
+        <stop offset="1" stop-color="${p[3]}" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orb" cx="34%" cy="30%" r="72%">
+        <stop stop-color="#ffffff"/>
+        <stop offset="0.3" stop-color="${dark ? p[2] : p[4]}"/>
+        <stop offset="0.74" stop-color="${p[3]}"/>
+        <stop offset="1" stop-color="${dark ? p[4] : p[2]}"/>
+      </radialGradient>
+      <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="200">
+        <stop stop-color="${p[2]}"/><stop offset="0.55" stop-color="${p[3]}"/><stop offset="1" stop-color="${p[4]}"/>
+      </linearGradient>
+      <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="${p[2]}"/><stop offset="0.5" stop-color="${p[3]}"/><stop offset="1" stop-color="${p[4]}"/>
+      </linearGradient>
+      <radialGradient id="mg" cx="45%" cy="54%" r="58%">
+        <stop stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.92"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="mk"><rect width="320" height="200" fill="url(#mg)"/></mask>
+      <pattern id="pt" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="7" r="0.5" fill="${p[5]}" opacity="${dark ? 0.13 : 0.16}"/>
+      </pattern>
+      <filter id="gl" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="5.5"/>
+      </filter>
     </defs>
-    <rect width="320" height="200" fill="url(#bg)"/><rect width="320" height="200" fill="url(#dots)"/>${draw()}
+    <rect width="320" height="200" fill="url(#bg)"/>
+    <rect width="320" height="200" fill="url(#pt)"/>
+    ${scenes[topicId](p, dark)}
   </svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(image);
 }
 
-export const posters = {
-  'TP-001': print(sound, '#241944', '#573b9d', '#f5eaff', '#a08aff'),
-  'TP-002': print(heat, '#471924', '#d24930', '#ffefaa', '#ff714c'),
-  'TP-003': print(motion, '#092e29', '#16644f', '#ccffca', '#68daa1'),
-  'TP-004': print(circuit, '#38230f', '#93511a', '#fff2b4', '#ffb531'),
-  'TP-005': print(gears, '#32172e', '#732e61', '#ffd1dc', '#dd5e9d'),
-  'TP-006': print(digital, '#0c2a31', '#14635f', '#ccfff5', '#2bdcc1'),
-};
+export const posters = Object.fromEntries(
+  Object.keys(PALETTES).map((id) => [id, renderPoster(id, 'dark')]),
+);
+export const postersLight = Object.fromEntries(
+  Object.keys(PALETTES).map((id) => [id, renderPoster(id, 'light')]),
+);

@@ -47,20 +47,31 @@ function inspect(dir, id, meta) {
     'audio/male.json',
     'audio/female.mp3',
     'audio/female.json',
-    'illustration/scene.mjs',
-    'illustration/cover.png',
   ];
-  const present = assets.filter(has);
+  const image = 'illustration/cover.png';
+  const darkImage = 'illustration/cover-dark.png';
+  const description = 'illustration/alt.txt';
+  const present = [...assets, image].filter(has);
   if (present.some((x) => x.startsWith('audio/'))) row.audio = '未齐';
-  if (present.some((x) => x.startsWith('illustration/'))) row.art = '未齐';
-  if (present.includes(assets[4]) && present.includes(assets[5])) {
-    if (
-      readFileSync(path(assets[5])).subarray(0, 8).toString('hex') ===
-        '89504e470d0a1a0a' &&
-      read(path(assets[4])).trim()
-    )
+  row.alt = has(description)
+    ? read(path(description)).replaceAll('\r\n', '\n').trim()
+    : '';
+  const hasDark = existsSync(path(darkImage));
+  if (present.includes(image) || hasDark || row.alt) row.art = '未齐';
+  if (present.includes(image)) {
+    const pngHash = (file) => {
+      const png = readFileSync(path(file));
+      if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
+        row.issues.push('图解 PNG 无效 ' + file);
+        return;
+      }
+      return hash(png);
+    };
+    row.coverSha256 = pngHash(image);
+    if (hasDark) row.darkCoverSha256 = pngHash(darkImage);
+    if (!row.alt) row.issues.push('缺少图解替代文字');
+    if (row.alt && row.coverSha256 && (!hasDark || row.darkCoverSha256))
       row.art = '齐全';
-    else row.issues.push('插画文件无效');
   }
   for (const [gender, voice] of [
     ['male', 'Ryan'],
@@ -117,9 +128,12 @@ function inspect(dir, id, meta) {
         id,
         meta.title,
         scriptHash,
+        row.coverSha256,
+        ...(hasDark ? [row.darkCoverSha256] : []),
+        row.alt,
         ...assets.map((file) =>
           hash(
-            /\.(json|mjs)$/.test(file)
+            file.endsWith('.json')
               ? read(path(file)).replaceAll('\r\n', '\n')
               : readFileSync(path(file)),
           ),
@@ -192,21 +206,19 @@ export function inventory(root, preview = false) {
 
 export function moduleSource({ topics, entries }) {
   const imports = [],
-    scenes = [],
     items = [];
-  entries.forEach(({ folder, id, title, scriptHash, voices }, i) => {
+  entries.forEach((entry, i) => {
+    const { folder, id, title, scriptHash, voices, alt, darkCoverSha256 } = entry;
     const file = (name) =>
       JSON.stringify('/content/concepts/' + folder + '/' + name);
     const url = (name) => file(name + '?url&no-inline');
     imports.push(
       'import cover' + i + ' from ' + url('illustration/cover.png') + ';',
     );
-    scenes.push(
-      JSON.stringify(id) +
-        ':()=>import(' +
-        file('illustration/scene.mjs') +
-        ')',
-    );
+    if (darkCoverSha256)
+      imports.push(
+        'import darkCover' + i + ' from ' + url('illustration/cover-dark.png') + ';',
+      );
     const pair = voices.map(({ gender, ...v }) => {
       const key = gender + i;
       imports.push(
@@ -222,8 +234,11 @@ export function moduleSource({ topics, entries }) {
         JSON.stringify(id) +
         ',term:' +
         JSON.stringify(title) +
+        ',alt:' +
+        JSON.stringify(alt) +
         ',cover:cover' +
         i +
+        (darkCoverSha256 ? ',darkCover:darkCover' + i : '') +
         ',voices:[' +
         pair.join(',') +
         ']}',
@@ -231,9 +246,7 @@ export function moduleSource({ topics, entries }) {
   });
   return (
     imports.join('\n') +
-    '\nexport const scenes={' +
-    scenes.join(',') +
-    '}; export const items={' +
+    '\nexport const items={' +
     items.join(',') +
     '}; export const groups=' +
     JSON.stringify(topics) +

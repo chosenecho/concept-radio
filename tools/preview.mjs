@@ -21,10 +21,11 @@ export function installPreview(server, root) {
       res.end(folders.length ? '编号重复' : '找不到该概念目录');
       return;
     }
-    const candidates =
-      kind === 'audio'
-        ? ['male.mp3', 'female.mp3']
-        : ['scene.mjs', 'cover.png'];
+    const candidates = kind === 'audio' ? ['male.mp3', 'female.mp3'] : ['cover.png', 'cover-dark.png'];
+    const altPath = join(base, folder, kind, 'alt.txt');
+    const alt = kind === 'illustration' && existsSync(altPath)
+      ? readFileSync(altPath, 'utf8').trim()
+      : '';
     const files = Object.fromEntries(
       candidates
         .filter((f) => existsSync(join(base, folder, kind, f)))
@@ -45,7 +46,7 @@ export function installPreview(server, root) {
     res.setHeader('Content-Type', 'text/html;charset=utf-8');
     res.end(
       page.replace('__PREVIEW__', () =>
-        JSON.stringify({ folder, kind, files }).replaceAll('<', '\\u003c'),
+        JSON.stringify({ folder, kind, files, alt }).replaceAll('<', '\\u003c'),
       ),
     );
   });

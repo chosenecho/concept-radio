@@ -1,7 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { adjacent, moveId } from '../src/player/queue';
 import { createStorage } from '../src/app/storage';
-import { progressAt } from '../src/illustrations/progress';
 afterEach(() => vi.unstubAllGlobals());
 
 it('wraps previous and next within the selected queue', () => {
@@ -216,12 +215,4 @@ it('preserves the legacy state in memory when a backup cannot be written', () =>
     'concept-radio-v3-backup',
     raw,
   );
-});
-
-it('tracks the active recording when seeking between subtitle cues', () => {
-  const scene = { alt: 'test', beats: [[1, 0.6]] as const, draw() {} };
-  const episode = { duration: 8, cues: [{ start: 0 }, { start: 4 }] };
-  expect(progressAt(scene, episode, 6)).toBeCloseTo(0.8);
-  expect(progressAt(scene, episode, 2)).toBeCloseTo(0.3);
-  expect(progressAt(scene, episode, 8)).toBe(1);
 });

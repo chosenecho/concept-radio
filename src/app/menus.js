@@ -2,6 +2,7 @@ import { escapeHtml } from './artwork';
 import { tracks, lists } from './views';
 import { speeds, modes } from './storage';
 import { moveId } from '../player/queue';
+import { themeModes, getThemePref, setThemePref } from './theme';
 
 export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
   const { openSheet, closeSheet } = nav;
@@ -18,13 +19,13 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
   function createList() {
     openSheet({
       title: '新建歌单',
-      body: '<form class="playlist-create" data-create-list><label for="playlist-name">歌单名称</label><input id="playlist-name" maxlength="30" placeholder="例如：散步时听" required><small>创建后可以从任意主题添加概念</small><button class="create-confirm" type="submit">创建歌单</button></form>',
+      body: '<form class="playlist-create" data-create-list><label for="playlist-name">歌单名称</label><input id="playlist-name" maxlength="30" placeholder="例如：散步时听" required><small>创建后可以从任意主题添加概念</small><div class="sheet-actions"><button type="button" data-action="closeSheet()">取消</button><button class="create-confirm" type="submit">创建歌单</button></div></form>',
     });
     sheet.querySelector('#playlist-name')?.focus();
   }
   function confirmCreateList() {
-    let field = sheet.querySelector('#playlist-name'),
-      name = field?.value.trim();
+    const field = sheet.querySelector('#playlist-name');
+    const name = field?.value.trim();
     if (!name) {
       field?.focus();
       return;
@@ -33,19 +34,36 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     changed();
   }
   function addItem(k, i, j) {
-    let id = i + ',' + j;
+    const id = i + ',' + j;
     if (!contains(custom[k].ids, id)) custom[k].ids.push(id);
     changed();
   }
   function createFromSheet(i, j) {
-    let name = prompt('给歌单取个名字');
-    if (name && name.trim()) {
-      custom.push({ name: name.trim().slice(0, 30), ids: [i + ',' + j] });
-      changed();
+    openSheet({
+      title: '新建歌单并加入',
+      body:
+        '<form class="playlist-create" data-create-from-sheet="' +
+        i +
+        ',' +
+        j +
+        '"><label for="playlist-name">歌单名称</label><input id="playlist-name" maxlength="30" placeholder="例如：通勤常听" required><small>将同时加入《' +
+        escapeHtml(tracks[i][j]) +
+        '》</small><div class="sheet-actions"><button type="button" data-action="closeSheet()">取消</button><button class="create-confirm" type="submit">创建并加入</button></div></form>',
+    });
+    sheet.querySelector('#playlist-name')?.focus();
+  }
+  function confirmCreateFromSheet(id) {
+    const field = sheet.querySelector('#playlist-name');
+    const name = field?.value.trim();
+    if (!name) {
+      field?.focus();
+      return;
     }
+    custom.push({ name: name.slice(0, 30), ids: [id] });
+    changed();
   }
   function options(i, j, index) {
-    let own = ui.album === -2;
+    const own = ui.album === -2;
     openSheet({
       title: escapeHtml(tracks[i][j]),
       body:
@@ -67,7 +85,7 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
             index +
             ',-1)">在歌单中上移</button><button class="track" data-action="listMove(' +
             index +
-            ',1)">在歌单中下移</button><button class="track" data-action="removeFromList(' +
+            ',1)">在歌单中下移</button><button class="track is-danger" data-action="removeFromList(' +
             index +
             ')">从歌单移除</button>'
           : ''),
@@ -84,23 +102,49 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
   function playlistMenu() {
     openSheet({
       title: '管理歌单',
-      body: '<button class="track" data-action="renameList()">重命名</button><button class="track" data-action="deleteList()">删除歌单</button>',
+      body: '<button class="track" data-action="renameList()">重命名</button><button class="track is-danger" data-action="deleteList()">删除歌单</button>',
     });
   }
   function renameList() {
-    let x = prompt('歌单名称', custom[ui.selected].name);
-    if (x && x.trim()) custom[ui.selected].name = x.trim().slice(0, 30);
+    const current = custom[ui.selected].name;
+    openSheet({
+      title: '重命名歌单',
+      body:
+        '<form class="playlist-create" data-rename-list><label for="playlist-name">新名称</label><input id="playlist-name" maxlength="30" value="' +
+        escapeHtml(current) +
+        '" required><div class="sheet-actions"><button type="button" data-action="closeSheet()">取消</button><button class="create-confirm" type="submit">保存</button></div></form>',
+    });
+    const field = sheet.querySelector('#playlist-name');
+    field?.focus();
+    field?.select();
+  }
+  function confirmRenameList() {
+    const field = sheet.querySelector('#playlist-name');
+    const name = field?.value.trim();
+    if (!name) {
+      field?.focus();
+      return;
+    }
+    custom[ui.selected].name = name.slice(0, 30);
     changed();
   }
   function deleteList() {
-    if (!confirm('确定删除这个歌单？')) return;
+    openSheet({
+      title: '删除歌单',
+      body:
+        '<p class="sheet-note">确定删除歌单「<b>' +
+        escapeHtml(custom[ui.selected].name) +
+        '</b>」吗？不会影响正式节目或正在播放的队列。</p><div class="sheet-actions"><button type="button" data-action="closeSheet()">取消</button><button type="button" class="danger-confirm" data-action="confirmDeleteList()">确认删除</button></div>',
+    });
+  }
+  function confirmDeleteList() {
     closeSheet();
     custom.splice(ui.selected, 1);
     persist();
     nav.back();
   }
   function addToList(i = state.q, j = state.n) {
-    let id = i + ',' + j;
+    const id = i + ',' + j;
     openSheet({
       title: '加入歌单',
       body:
@@ -121,7 +165,7 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
                   '</small></button>',
               )
               .join('')
-          : '<p>还没有歌单，先创建一个</p>') +
+          : '<p class="sheet-note">还没有歌单，先创建一个。</p>') +
         '<button class="track" data-action="createFromSheet(' +
         i +
         ',' +
@@ -133,10 +177,10 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     openSheet({
       title: '播放队列 · ' + state.playIds.length,
       body:
-        '<button data-action="queueClear()">清空其余内容</button>' +
+        '<button data-action="queueClear()" style="color:var(--muted);font-size:0.8125rem;">清空其余内容</button>' +
         state.playIds
           .map((id, i) => {
-            let [a, b] = id.split(',').map(Number);
+            const [a, b] = id.split(',').map(Number);
             return (
               '<div class="queue-row"><button class="grow" data-action="selectQueue(' +
               i +
@@ -160,14 +204,14 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     });
   }
   function enqueue(i, j, next) {
-    let id = i + ',' + j,
-      at = state.playIds.indexOf(id);
+    const id = i + ',' + j;
+    const at = state.playIds.indexOf(id);
     if (id === key()) {
       closeSheet();
       return;
     }
     if (at >= 0) state.playIds.splice(at, 1);
-    let current = state.playIds.indexOf(key());
+    const current = state.playIds.indexOf(key());
     state.playIds.splice(next ? current + 1 : state.playIds.length, 0, id);
     closeSheet();
     persist();
@@ -189,7 +233,7 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     popup();
   }
   function selectQueue(i) {
-    let [a, b] = state.playIds[i].split(',').map(Number);
+    const [a, b] = state.playIds[i].split(',').map(Number);
     closeSheet();
     start(a, b, true);
   }
@@ -226,7 +270,27 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
         .join(''),
     });
   }
+  function themeMenu() {
+    const pref = getThemePref();
+    openSheet({
+      title: '外观模式',
+      body: themeModes
+        .map(
+          ([id, label]) =>
+            '<button class="track" data-action="setTheme(&quot;' +
+            id +
+            '&quot;)">' +
+            label +
+            (pref === id ? ' ✓' : '') +
+            '</button>',
+        )
+        .join(''),
+    });
+  }
   function playerMenu() {
+    const pref = getThemePref();
+    const themeLabel =
+      themeModes.find(([id]) => id === pref)?.[1] ?? '跟随系统';
     openSheet({
       title: '播放设置',
       body:
@@ -234,6 +298,8 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
         (state.voice === 'Ryan' ? '男声 · Ryan' : '女声 · Serena') +
         '</small></button><button class="track" data-action="modeMenu()">播放顺序 <small>' +
         state.mode +
+        '</small></button><button class="track" data-action="themeMenu()">外观模式 <small>' +
+        themeLabel +
         '</small></button>',
     });
   }
@@ -259,6 +325,9 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
   return {
     confirmCreateList,
     createList,
+    confirmCreateFromSheet,
+    confirmRenameList,
+    confirmDeleteList,
     addItem,
     createFromSheet,
     options,
@@ -276,9 +345,15 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     selectQueue,
     speedMenu,
     modeMenu,
+    themeMenu,
     playerMenu,
     voiceMenu,
     closeSheet,
+    setTheme(value) {
+      setThemePref(value);
+      if (sheet.open) closeSheet();
+      if (!ui.full) draw();
+    },
     setVoice(value) {
       closeSheet();
       playback.setVoice(value);

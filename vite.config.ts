@@ -40,26 +40,20 @@ export default defineConfig(({ mode, command }) => {
             }
           });
         },
-        generateBundle(_, bundle) {
+        generateBundle() {
           if (!published) return;
           const { topics, entries } = published;
-          const scenes = Object.values(bundle).flatMap((b) =>
-            b.type === 'chunk' &&
-            b.facadeModuleId
-              ?.replaceAll('\\', '/')
-              .endsWith('/illustration/scene.mjs')
-              ? ['/' + b.fileName]
-              : [],
-          );
           this.emitFile({
             type: 'asset',
             fileName: 'catalog.json',
             source: JSON.stringify({
               topics,
-              entries: entries.map(({ id, title, finalHash, voices }) => ({
+              entries: entries.map(({ id, title, finalHash, coverSha256, darkCoverSha256, voices }) => ({
                 id,
                 title,
                 revision: finalHash,
+                coverSha256,
+                darkCoverSha256,
                 audio: Object.fromEntries(
                   voices.map((v: { voice: string; sha256: string }) => [
                     v.voice,
@@ -67,7 +61,6 @@ export default defineConfig(({ mode, command }) => {
                   ]),
                 ),
               })),
-              scenes,
             }),
           });
         },

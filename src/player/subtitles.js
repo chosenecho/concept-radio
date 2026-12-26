@@ -1,4 +1,4 @@
-import { escapeHtml } from '../app/artwork';
+import { escapeHtml, icon } from '../app/artwork';
 import { cueAt } from './position';
 
 export function createPanels({ entry, position, topicName, stage, seek }) {
@@ -35,7 +35,9 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
       escapeHtml(entry().term) +
       '</h1><small>' +
       escapeHtml(topicName()) +
-      '</small></div><button aria-label="加入歌单" data-action="addToList()">＋</button></div><button class="subtitle-preview" data-action="setPanel(1)"><span id="subtitle-line">' +
+      '</small></div><button aria-label="加入歌单" data-action="addToList()">' +
+      icon('plus') +
+      '</button></div><button class="subtitle-preview" data-action="setPanel(1)"><span id="subtitle-line">' +
       escapeHtml(parts[current]) +
       '</span><small>左滑查看完整字幕</small></button></div><div class="reading-panel"><div class="reading-heading"><h1>' +
       escapeHtml(entry().term) +

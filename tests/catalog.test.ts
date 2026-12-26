@@ -57,20 +57,38 @@ it('shares assets across topics, separates review, invalidates stale deliveries'
       }),
     );
   }
-  writeFileSync(join(dir, 'illustration/scene.mjs'), 'export const beats=[]');
   writeFileSync(
     join(dir, 'illustration/cover.png'),
     Buffer.from('89504e470d0a1a0a', 'hex'),
   );
   expect(inventory(root, true).entries).toHaveLength(0);
   meta({ script });
+  const alt = join(dir, 'illustration/alt.txt');
+  expect(inventory(root, true).entries).toHaveLength(0);
+  writeFileSync(alt, '  ');
+  expect(inventory(root, true).rows[0].issues).toContain('缺少图解替代文字');
+  writeFileSync(alt, '示例图');
   const pending = inventory(root, true);
   expect(pending.entries).toHaveLength(1);
   expect(pending.topics).toHaveLength(2);
   expect(inventory(root).entries).toHaveLength(0);
   meta({ script, final: pending.rows[0].finalHash });
-  expect(moduleSource(inventory(root))).toContain('illustration/scene.mjs');
-  writeFileSync(join(dir, 'illustration/scene.mjs'), 'export const beats=[];');
+  const source = moduleSource(inventory(root));
+  expect(source).toContain('illustration/cover.png');
+  expect(source).toContain('示例图');
+  expect(source).not.toContain('import(');
+  const dark = join(dir, 'illustration/cover-dark.png');
+  writeFileSync(dark, 'broken');
+  expect(inventory(root, true).entries).toHaveLength(0);
+  writeFileSync(dark, Buffer.from('89504e470d0a1a0a02', 'hex'));
+  expect(inventory(root).entries).toHaveLength(0);
+  expect(moduleSource(inventory(root, true))).toContain('illustration/cover-dark.png');
+  rmSync(dark);
+  writeFileSync(alt, '改图意');
+  expect(inventory(root).entries).toHaveLength(0);
+  writeFileSync(alt, '示例图');
+  expect(inventory(root).entries).toHaveLength(1);
+  writeFileSync(join(dir, 'illustration/cover.png'), Buffer.from('89504e470d0a1a0a01', 'hex'));
   expect(inventory(root).entries).toHaveLength(0);
   writeFileSync(join(dir, 'script.txt'), 'C');
   expect(inventory(root, true).rows[0]).toMatchObject({

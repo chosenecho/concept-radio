@@ -39,9 +39,7 @@ def fixture(root):
         folder = root / "content/concepts" / (key + "-测试" + str(i))
         art = folder / "illustration"
         art.mkdir(parents=True)
-        (art / "scene.mjs").write_text(
-            f'export const alt="fixture{i}", beats=[[1,0.25]]; export function draw(ctx,t){{ctx.fillRect(0,0,640*t,40)}}'
-        )
+        (art / "alt.txt").write_text(f'fixture{i} "<&>"', encoding="utf8")
         subprocess.run(
             [
                 "ffmpeg",
@@ -50,7 +48,7 @@ def fixture(root):
                 "-f",
                 "lavfi",
                 "-i",
-                "color=black:s=64x40",
+                "color=black:s=64x40" if i == 1 else "color=blue:s=64x40",
                 "-frames:v",
                 "1",
                 str(art / "cover.png"),
@@ -125,13 +123,12 @@ def review(root):
 
 
 def independent(root, browser):
-    # No topics or final review. One voice alone and one animation alone.
+    # No topics or final review. One voice alone and one illustration alone.
     first, second = sorted((root / "content/concepts").iterdir())
     for source in [
         first / "illustration",
         first / "audio/female.mp3",
         second / "audio",
-        second / "illustration/cover.png",
     ]:
         source.rename(root / source.name)
     with review(root) as url:
@@ -141,17 +138,16 @@ def independent(root, browser):
         page.wait_for_function("document.querySelector('audio')?.duration>0")
         assert page.locator("audio").count() == 1
         page.goto(url + "preview/illustration/CR-0002")
-        page.locator("#toggle").click()
-        page.wait_for_function("document.querySelector('input').valueAsNumber>0")
-        page.locator("#toggle").click()
-        page.locator("input").fill("500")
-        assert page.locator("output").inner_text() == "50.0%"
+        page.wait_for_function("document.querySelector('#illustration img').naturalWidth === 64")
+        assert page.locator("#description").inner_text() == 'fixture2 "<&>"'
+        assert not page.locator("canvas").count()
+        page.goto(url + "preview/illustration/CR-0001")
+        page.get_by_text("图解待制作", exact=True).wait_for()
         page.close()
     for target in [
         first / "illustration",
         first / "audio/female.mp3",
         second / "audio",
-        second / "illustration/cover.png",
     ]:
         (root / target.name).rename(target)
     print("PASS independent audio and illustration")
@@ -257,7 +253,9 @@ def checks(browser, url):
     page.get_by_text("男声", exact=False).first.click()
     click("上一个")
     page.wait_for_function("document.querySelector('audio').currentTime>=11.9")
-    page.locator('canvas[data-scene="CR-0001"]').wait_for()
+    image = page.locator('img.illustration[data-concept="CR-0001"]')
+    image.wait_for()
+    assert image.get_attribute("alt") == 'fixture1 "<&>"'
     click("暂停")
     # Chromium can decode the last frame slightly before the nominal duration.
     page.locator("[data-seek]").press("End")

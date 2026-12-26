@@ -1,22 +1,25 @@
 import { topics as library } from './catalog';
 import { symbol } from './symbols';
-import { posters } from './posters';
+import { posters, postersLight } from './posters';
 const paths = {
-  search: 'M10 3a7 7 0 1 0 .01 0M15 15l6 6',
-  play: 'M7 4L20 12 7 20Z',
-  pause: 'M6 5H10V19H6ZM14 5H18V19H14Z',
-  next: 'M4 5L15 12 4 19ZM18 5V19',
-  prev: 'M20 5L9 12 20 19ZM6 5V19',
-  queue: 'M3 5H21M3 12H13M3 19H13M17 10L22 15 17 20Z',
-  back: 'M15 4L7 12 15 20',
-  down: 'M4 8L12 16 20 8',
-  close: 'M5 5L19 19M19 5L5 19',
-  wave: 'M3 10V14M8 6V18M13 3V21M18 7V17M22 11V13',
-  heart: 'M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z',
+  search: 'M10.5 3.5a7 7 0 1 0 .01 0M15.8 15.8l5 5',
+  play: 'M7 4.5L19.5 12 7 19.5Z',
+  pause: 'M6.5 5H10V19H6.5ZM14 5H17.5V19H14Z',
+  next: 'M4.5 5.5L14.5 12 4.5 18.5ZM18.5 5.5V18.5',
+  prev: 'M19.5 5.5L9.5 12 19.5 18.5ZM5.5 5.5V18.5',
+  queue: 'M3.5 6H20.5M3.5 12H12.5M3.5 18H12.5M17 10.5L21 14.5 17 18.5',
+  back: 'M15 4.5L7.5 12 15 19.5',
+  down: 'M5 8.5L12 15.5 19 8.5',
+  close: 'M6 6L18 18M18 6L6 18',
+  wave: 'M3 10.5V13.5M7.5 6.5V17.5M12 3.5V20.5M16.5 7.5V16.5M21 10.5V13.5',
+  heart: 'M12 20.5L3.6 12.2C-.6 6.8 5.2 1.2 12 7.2C18.8 1.2 24.6 6.8 20.4 12.2Z',
+  sliders: 'M4 7h9m4 0h3M4 17h3m4 0h9M15 4.5v5M9 14.5v5',
+  plus: 'M12 5v14M5 12h14',
+  chevron: 'M9.5 6.5L15 12l-5.5 5.5',
 };
 export function icon(k, solid = false) {
   return (
-    '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="' +
     (solid || ['play', 'pause', 'prev', 'next'].includes(k)
       ? 'currentColor'
       : 'none') +
@@ -28,9 +31,6 @@ export function icon(k, solid = false) {
 export function conceptArt(i, j, cls = 'concept-thumb') {
   const topic = library[i];
   return symbol(topic.entries[j].id, topic.id, cls);
-}
-export function sceneStill(i, j) {
-  return `<img class="scene-still" alt="" src="${library[i].entries[j].cover}">`;
 }
 export function escapeHtml(s) {
   const d = document.createElement('div');
@@ -48,6 +48,15 @@ export const button = (label, k, action, c = '') =>
   icon(k) +
   '</button>';
 export function poster(i, cls = 'poster') {
-  const src = posters[library[i].id] ?? library[i].entries[0].cover;
+  const topic = library[i];
+  const dark = posters[topic.id];
+  const light = postersLight[topic.id];
+  if (dark && light) {
+    return (
+      `<img class="${cls} poster-dark" alt="" loading="lazy" src="${dark}">` +
+      `<img class="${cls} poster-light" alt="" loading="lazy" src="${light}">`
+    );
+  }
+  const src = dark ?? topic.entries[0].cover;
   return `<img class="${cls}" alt="" loading="lazy" src="${src}">`;
 }

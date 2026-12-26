@@ -1,5 +1,5 @@
 // One silhouette per concept, drawn on a 24-unit grid. The larger
-// teaching illustrations stay in the player, including its still frame.
+// teaching illustrations stay in the player.
 const paths = {
   'CR-0001': 'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
   'CR-0002':

@@ -8,7 +8,16 @@ import { items, lists, tracks, renderPage, time, stage } from './views';
 import { createPlayback } from '../player/playback';
 import { createPanels } from '../player/subtitles';
 import { bindGestures, bindFilterDrag } from '../player/gestures';
-import { mountScene } from '../illustrations/mount';
+import { initTheme } from './theme';
+
+const TOPIC_AMBIENT = {
+  'TP-001': '#7458d6',
+  'TP-002': '#d95738',
+  'TP-003': '#1f8a64',
+  'TP-004': '#c27b19',
+  'TP-005': '#b53f7b',
+  'TP-006': '#148f89',
+};
 
 const main = document.querySelector('main');
 const sheet = document.querySelector('dialog');
@@ -113,6 +122,10 @@ const scroll = new Map();
 let filterOffset = 0;
 function draw(top) {
   preview = null;
+  document.documentElement.style.setProperty(
+    '--ambient',
+    TOPIC_AMBIENT[topics[state.q]?.id] ?? '#7458d6',
+  );
   filterOffset = main.querySelector('.filters')?.scrollLeft ?? filterOffset;
   const old = main.querySelector('section');
   if (old?.dataset.page) scroll.set(old.dataset.page, old.scrollTop);
@@ -135,13 +148,6 @@ function draw(top) {
   sync();
   status(playback.media.phase, playback.media.active);
   if (action && !sheet.open) nav.focus(action, 'section button');
-  mountScene(
-    main.querySelector('.scene-frame canvas'),
-    playback.entry(),
-    audio,
-    () => panels.currentPanel() === 0,
-    () => state.pos,
-  );
 }
 function expand() {
   if (ui.full) return;
@@ -232,6 +238,18 @@ document.addEventListener('click', (event) => {
   if (Object.hasOwn(actions, name))
     actions[name](...JSON.parse('[' + args + ']'));
 });
+main.addEventListener(
+  'error',
+  ({ target }) => {
+    if (!(target instanceof HTMLImageElement) || !target.matches('.illustration'))
+      return;
+    const description = document.createElement('p');
+    description.className = 'illustration-description';
+    description.textContent = target.alt;
+    target.replaceWith(description);
+  },
+  true,
+);
 main.addEventListener('input', ({ target }) => {
   if (target.matches('[data-seek]')) {
     preview = target.valueAsNumber;
@@ -257,9 +275,18 @@ sheet.addEventListener('submit', (event) => {
   if (event.target.matches('[data-create-list]')) {
     event.preventDefault();
     actions.confirmCreateList();
+  } else if (event.target.matches('[data-create-from-sheet]')) {
+    event.preventDefault();
+    actions.confirmCreateFromSheet(event.target.dataset.createFromSheet);
+  } else if (event.target.matches('[data-rename-list]')) {
+    event.preventDefault();
+    actions.confirmRenameList();
   }
 });
 bindGestures(main, () => ui.full, panels.currentPanel, panels.setPanel, expand);
+initTheme(() => {
+  if (!ui.full) draw();
+});
 setInterval(() => {
   if (playback.media.active) playback.checkpoint();
 }, 3000);

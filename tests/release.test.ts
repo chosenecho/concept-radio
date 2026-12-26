@@ -54,6 +54,8 @@ afterEach(() => {
 function candidate(ids: string[], ryan = 'ryan') {
   write('fixture/assets/' + ryan + '.mp3', ryan);
   write('fixture/assets/serena.mp3', 'serena');
+  write('fixture/assets/cover.png', 'image');
+  write('fixture/assets/cover-dark.png', 'dark');
   write(
     'fixture/catalog.json',
     JSON.stringify({
@@ -65,9 +67,10 @@ function candidate(ids: string[], ryan = 'ryan') {
         id,
         title: id,
         revision: sha(id + ryan),
+        coverSha256: sha('image'),
+        darkCoverSha256: sha('dark'),
         audio: { Ryan: sha(ryan), Serena: sha('serena') },
       })),
-      scenes: [],
     }),
   );
 }
@@ -121,6 +124,12 @@ it('restores a verified version without rebuilding and refuses a changed archive
 }, 30000);
 
 it('rejects unmatched audio and changed bytes at an immutable asset URL', () => {
+  candidate(['CR-0001']);
+  write('fixture/assets/cover-dark.png', 'wrong');
+  expect(release('check', 1)).toContain('深色图解');
+  candidate(['CR-0001']);
+  write('fixture/assets/cover.png', 'wrong');
+  expect(release('check', 1)).toContain('静态图解');
   candidate(['CR-0001']);
   write('fixture/assets/ryan.mp3', 'wrong');
   expect(release('check', 1)).toContain('Ryan');

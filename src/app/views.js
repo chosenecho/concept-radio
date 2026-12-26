@@ -2,10 +2,10 @@ import {
   icon,
   escapeHtml,
   conceptArt,
-  sceneStill,
   poster,
   button as btn,
 } from './artwork';
+import { resolvedTheme } from './theme';
 import { libraryViews } from './library';
 import { topics as library } from './catalog';
 
@@ -16,10 +16,14 @@ export const time = (s) =>
   Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
 export function stage(q, n) {
+  const { id, cover, darkCover = cover, alt } = library[q].entries[n];
+  const light = escapeHtml(cover);
+  const dark = escapeHtml(darkCover);
+  const src = resolvedTheme() === 'dark' ? dark : light;
   return (
-    '<div class="stage"><div class="scene-frame">' +
-    sceneStill(q, n) +
-    '<canvas hidden width="800" height="500" role="img"></canvas></div></div>'
+    '<div class="stage">' +
+    `<img class="illustration" data-concept="${id}" width="1280" height="800" src="${src}" data-light="${light}" data-dark="${dark}" alt="${escapeHtml(alt)}" draggable="false">` +
+    '</div>'
   );
 }
 export function renderPage(state, ui, panels, on, listIds) {
@@ -72,7 +76,9 @@ export function renderPage(state, ui, panels, on, listIds) {
       '<header class="player-top">' +
       btn('收起', 'down', 'collapse()') +
       panelTabs() +
-      '<button aria-label="播放设置" data-action="playerMenu()">⋯</button></header>' +
+      '<button aria-label="播放设置" data-action="playerMenu()">' +
+      icon('sliders') +
+      '</button></header>' +
       playerCenter() +
       '<div class="player-controls"><input type=range step="0.01" aria-label="进度" max="' +
       duration(q, n) +

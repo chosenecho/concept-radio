@@ -101,6 +101,9 @@ def main():
         cover = folder / "illustration/cover.png"
         if args.stdin or cover.exists():
             validate_cover(cover)
+        dark_cover = cover.with_name("cover-dark.png")
+        if dark_cover.exists():
+            validate_cover(dark_cover)
         for voice in ("male", "female"):
             path = folder / "audio" / (voice + ".mp3")
             if not args.stdin and not path.exists():
