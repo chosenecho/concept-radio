@@ -285,7 +285,8 @@ sheet.addEventListener('submit', (event) => {
 });
 bindGestures(main, () => ui.full, panels.currentPanel, panels.setPanel, expand);
 initTheme(() => {
-  if (!ui.full) draw();
+  // Only the appearance controls need new labels. Keep the search input mounted.
+  if (main.querySelector('.theme-seg')) draw();
 });
 setInterval(() => {
   if (playback.media.active) playback.checkpoint();

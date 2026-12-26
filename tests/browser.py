@@ -100,8 +100,15 @@ def exercise(browser, url, width):
             page.mouse.up()
             assert filters.evaluate("el => el.scrollLeft > 10") == (end == left)
             assert filters.locator("button").first.get_attribute("aria-pressed") == "true"
+    search = page.locator("#search")
+    search.focus()
     for theme in ["dark", "light"]:
         page.emulate_media(color_scheme=theme)
+        page.wait_for_function(
+            """color => document.querySelector('meta[name="theme-color"]').content === color""",
+            arg="#0c0c0f" if theme == "dark" else "#faf9f6",
+        )
+        assert search.evaluate("input => document.activeElement === input")
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
     page.locator("#search").fill(catalog["entries"][0]["title"])
     assert page.locator("#results .row").count() >= 1
