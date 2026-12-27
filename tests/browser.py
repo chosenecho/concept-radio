@@ -66,10 +66,7 @@ def exercise(browser, url, width):
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
     if not catalog["entries"]:
-        if catalog.get("articles"):
-            page.locator('a[href="#read"]').wait_for()
-        else:
-            page.get_by_text("暂无节目", exact=True).wait_for()
+        page.get_by_text("暂无节目", exact=True).wait_for()
         assert not page.locator("footer,canvas,audio[src],.topicLink").count()
         assert not errors, errors
         page.close()
@@ -250,42 +247,35 @@ def verify_illustrations(browser, url):
     print("PASS", len(checked), "static illustrations, missing image fallback")
 
 
-def verify_reading(browser, url):
-    articles = catalog.get("articles", [])
-    if not articles:
+def verify_audio_only(browser, url):
+    assert not catalog.get("articles") and not catalog.get("readingTopics")
+    if not catalog["entries"]:
         return
-    page = browser.new_page(viewport={"width": 320, "height": 700})
-    page.set_default_timeout(5000)
-    page.goto(url)
-    if catalog["topics"]:
-        search = page.locator("#search")
-        search.fill(articles[-1]["title"])
-        page.locator('#results a[href="#read/' + articles[-1]["id"] + '"]').click()
-        page.get_by_label("阅读书签", exact=True).click()
-        page.reload()
-        assert page.get_by_label("阅读书签", exact=True).get_attribute("aria-pressed") == "true"
-        page.locator(".read-bar a").click()
-    else:
-        page.locator('a[href="#read"]').first.click()
-    page.locator(".read-library").wait_for()
-    ids = {link.split("/")[-1] for link in page.locator(".read-list a").evaluate_all(
-        "links => links.map(link => link.hash)"
-    )}
-    assert ids == {entry["id"] for entry in articles}
-    entry = articles[-1]
-    page.fill(".read-tools input", entry["id"])
-    page.keyboard.press("Enter")
-    assert page.locator(".read-story h1").inner_text() == entry["title"]
-    for mode, key in [("light", "coverSha256"), ("dark", "darkCoverSha256")]:
-        page.select_option(".read-bar select", mode)
-        src = page.locator(".read-story img").evaluate("async i => {await i.decode();return i.src}")
-        assert hashlib.sha256(page.request.get(src).body()).hexdigest() == entry[key]
-    assert page.locator(".read-story p").first.inner_text().strip()
-    assert page.evaluate("document.querySelector('#reader').scrollWidth <= innerWidth")
-    page.go_back()
-    assert page.locator(".read-tools input").input_value() == entry["id"]
-    page.close()
-    print("PASS", len(ids), "articles, search, themes and Back")
+    for theme in ("light", "dark"):
+        page = browser.new_page(color_scheme=theme)
+        page.set_default_timeout(5000)
+        legacy = {"marks": ["CR-0174"], "last": "CR-0174", "topics": ["TP-013"],
+                  "likes": [catalog["entries"][0]["id"]]}
+        page.add_init_script(f"localStorage.setItem('concept-radio-shelf-v1', JSON.stringify({json.dumps(legacy)}))")
+        page.goto(url + "#read/CR-0174")
+        page.locator("#search").wait_for()
+        icon = page.locator('link[rel="icon"][sizes="16x16"]').get_attribute("href")
+        assert page.request.get(url + icon.lstrip("/")).body().startswith(b"\x89PNG")
+        for width, height in [(320, 568), (390, 844), (844, 390), (699, 900),
+                              (700, 900), (768, 1024), (1440, 900), (1920, 1200)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert page.locator(".bottomnav button").all_inner_texts() == ["首页", "我的"]
+            box = page.locator("main").bounding_box()
+            assert box["width"] <= 760 and abs(2 * box["x"] + box["width"] - width) <= 1
+            assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth")
+        page.fill("#search", "CR-0174")
+        assert not page.locator('#reader, a[href^="#read"], #results .theme-seg').count()
+        page.locator(".bottomnav button").last.click()
+        assert not any(word in page.locator("main").inner_text() for word in ["图文", "书签", "上次阅读"])
+        page.locator('[data-action="collection(1)"]').click()
+        page.locator('.shelf-link[data-action^="playFrom"]').first.wait_for()
+        page.close()
+    print("PASS audio-only navigation, legacy links, likes and responsive layout")
 
 
 def verify(dist):
@@ -303,7 +293,7 @@ def verify(dist):
         for width in [390, 1280]:
             exercise(browser, f"http://127.0.0.1:{server.server_port}", width)
         verify_illustrations(browser, f"http://127.0.0.1:{server.server_port}/")
-        verify_reading(browser, f"http://127.0.0.1:{server.server_port}/")
+        verify_audio_only(browser, f"http://127.0.0.1:{server.server_port}/")
         browser.close()
         server.shutdown()
 

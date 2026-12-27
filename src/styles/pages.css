@@ -1,26 +1,23 @@
-/* A2 page patterns shared by listening and reading. */
 .bottomnav { gap: 4px; padding-inline: 10px; background:var(--sheet); }
-.bottomnav :is(a,button) {
+.bottomnav button {
   display:flex; align-items:center; justify-content:center; flex:1;
   flex-direction:column; min-height:52px; gap:3px; border-radius:var(--radius-md);
   font-size:.75rem; text-decoration:none; color:var(--muted);
 }
-.bottomnav .read-link { margin:0; background:none; }
-.bottomnav .active, #reader .bottomnav .active { background:var(--selected); color:var(--accent); }
+.bottomnav .active { background:var(--selected); color:var(--accent); }
 .brand button:first-of-type { margin-left:auto; }
 .brand h1 { font-size:1.375rem; }
 .brand > svg { width:32px; height:32px; }
 .search-wrap, .resume, .subtitle-preview, .queue-now,
-.library .shelf-link, .read-story, .last-reading .shelf-link, .topic-hero {
+.library .shelf-link, .topic-hero {
   background:var(--sheet); box-shadow:var(--card-shadow); border-radius:var(--radius-lg);
 }
 .search-wrap { border-radius:var(--radius-sm); }
-.search-wrap + #results > .theme-seg { margin-top:14px; }
-.shelf-link, .queue-now, #reading-mini {
+.shelf-link, .queue-now {
   display:flex; align-items:center; text-decoration:none; gap:12px; color:var(--ink);
   width:100%; min-height:58px; padding:12px; margin:8px 0;
 }
-.shelf-link span:not(.symbol), .queue-now span:not(.symbol), #reading-mini a { flex:1; }
+.shelf-link span:not(.symbol), .queue-now span:not(.symbol) { flex:1; }
 .shelf-link > svg { color:var(--muted); width:18px; }
 .tiny-cover { width:32%; border-radius:var(--radius-sm); }
 .hero.topic-hero { flex-direction:column; align-items:stretch; margin-bottom:10px; }
@@ -31,31 +28,13 @@
 .trackrow:last-child { border-radius:0 0 16px 16px; }
 .player .panel-tabs button.active { background:var(--selected); color:var(--accent); }
 .player .concept-info div { flex:1; }
-.concept-info button[aria-pressed=true], .read-bar button[aria-pressed=true] { color:var(--accent); }
+.concept-info button[aria-pressed=true] { color:var(--accent); }
 .player .subtitle-preview { padding:14px; text-align:center; justify-content:center; }
 .queue-now { background:var(--surface); }
 .queue-row .art { width:32px; }
 .queue-row .grow { overflow-wrap:anywhere; min-width:0; }
-#reader .read-story { padding:16px; margin-block:14px; }
-#reader .read-story img.read-poster { margin:0 0 14px; }
-#reader .start-reading { background:var(--accent); color:var(--on-accent); display:flex; gap:8px; justify-content:center; align-items:center; border-radius:24px; min-height:44px; margin-bottom:20px; }
-#reader .last-reading:not(:empty) { margin:20px 0; }
-#reader .read-bar select { margin-left:auto; }
-#reader .reader-controls { position:sticky; bottom:0; margin-top:auto; z-index:2; }
-#reader:has(.reader-controls) { padding-bottom:0; display:flex; flex-direction:column; }
-#reader > * { flex:none; }
-#reading-mini:not([hidden]) { margin:0; background:var(--sheet); border-top:1px solid var(--line); }
-#reader .reader-controls { background:var(--sheet); padding-bottom:env(safe-area-inset-bottom); }
-#reading-mini button:first-of-type { background:var(--accent); color:var(--on-accent); border-radius:50%; }
-#reading-mini[hidden] { display:none; }
 @media(max-height:650px) { .player .subtitle-preview { padding:5px; } }
-.read-groups.compact .read-list { display:none; }
-.read-groups.compact .read-heading { margin:0; }
-.read-groups.compact { gap:12px; }
-.read-groups.compact article { padding:12px; }
 .resume progress { display:block; width:100%; height:6px; margin-top:8px; }
-#reader .read-story figure img { aspect-ratio:8 / 5; }
-#reader .read-story .read-poster { aspect-ratio:8 / 5; }
 
 .state-card {
   display:grid;
@@ -79,7 +58,7 @@
 .state-card svg { width:144px; height:96px; display:block; }
 .state-card strong { font-size:1.0625rem; }
 .state-card p { margin:0 0 6px; color:var(--muted); font-size:var(--type-meta); }
-.state-card button, #reader .state-card a {
+.state-card button {
   display:inline-flex; align-items:center; min-height:44px;
   border-radius:var(--radius-pill); padding:0 18px;
   background:var(--selected); color:var(--accent); font-weight:600;

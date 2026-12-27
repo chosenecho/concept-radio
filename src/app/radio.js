@@ -61,7 +61,6 @@ const state = storage.restore();
 const ui = {
   tab: 'home',
   collectionTab: -1,
-  scope: 0,
   album: -1,
   selected: 0,
   full: false,
@@ -101,11 +100,6 @@ function status(phase, active) {
   main.dataset.playback = phase;
   const queueToggle = sheet.querySelector('.queue-now button');
   if (queueToggle) queueToggle.innerHTML = icon(active ? 'pause' : 'play');
-  const miniToggle = document.querySelector('#reading-mini [data-action="togglePlayback()"]');
-  if (miniToggle) {
-    miniToggle.innerHTML = icon(active ? 'pause' : 'play');
-    miniToggle.setAttribute('aria-label',active?'暂停':'播放');
-  }
   const toggle = main.querySelector('[data-action="togglePlayback()"]');
   if (toggle) {
     toggle.setAttribute('aria-label', active ? '暂停' : '播放');
@@ -115,13 +109,6 @@ function status(phase, active) {
 
 let preview = null;
 function sync() {
-  const mini = document.querySelector('#reading-mini');
-  if (mini) {
-    const entry = playback.entry();
-    mini.hidden = !state.recent.length && !audio.currentSrc;
-    mini.querySelector('b').textContent = entry.term;
-    mini.querySelector('small').textContent = time(state.pos) + ' / ' + time(entry.duration);
-  }
   const duration = playback.entry().duration;
   const value = preview ?? state.pos;
   const resume = main.querySelector('.resume progress');
@@ -255,11 +242,6 @@ const actions = {
     flip(shelf.likes, playback.entry().id);
     draw();
   },
-  searchScope(i) {
-    ui.scope = i;
-    ui.category = 0;
-    results();
-  },
   openTopic(i) {
     detail(i);
   },
@@ -294,7 +276,6 @@ const actions = {
   },
   clearSearch() {
     const input = main.querySelector('#search');
-    ui.scope = 0;
     input.value = ui.searchText = '';
     results();
     input.focus();
@@ -328,7 +309,6 @@ main.addEventListener('input', ({ target }) => {
   if (target.matches('[data-search]')) {
     ui.searchText = target.value;
     ui.category = 0;
-    if (!target.value) ui.scope = 0;
     results();
   }
 });
@@ -354,10 +334,6 @@ sheet.addEventListener('submit', (event) => {
     event.preventDefault();
     actions.confirmRenameList();
   }
-});
-window.addEventListener('reading-view', () => {
-  if (!main.hidden) draw();
-  else { sync(); status(playback.media.phase, playback.media.active); }
 });
 bindGestures(main, () => ui.full, panels.currentPanel, panels.setPanel, expand);
 initTheme(() => {

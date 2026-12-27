@@ -404,25 +404,3 @@
 .trackrow > button:last-child {
   color: var(--muted);
 }
-.read-link {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--touch);
-  padding: 0 12px;
-  border-radius: 22px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  background: var(--selected);
-  color: var(--accent);
-  text-decoration: none;
-}
-.brand .read-link svg {
-  width: 17px;
-  height: 17px;
-  stroke-width: 1.8;
-}
-.read-link:hover {
-  background: var(--surface-hover);
-}

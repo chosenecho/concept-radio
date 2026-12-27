@@ -10,7 +10,6 @@ import { resolvedTheme } from './theme';
 import { libraryViews } from './library';
 import { topics as library } from './catalog';
 
-import { readingCount } from 'virtual:radio';
 import { shareButton } from './share';
 export const lists = library.map((x) => x.name);
 export const tracks = library.map((x) => x.entries.map((t) => t.term));
@@ -176,7 +175,6 @@ export function renderPage(state, ui, panels, on, listIds) {
         '</footer><div class="bottomnav"><button class="' +
         (tab === 'home' ? 'active' : '') +
         '" data-action="switchTab(&quot;home&quot;)">' + icon('home') + '<span>首页</span></button>' +
-        (readingCount ? '<a href="#read" class="read-link">' + icon('book') + '<span>图文</span></a>' : '') +
         '<button class="' +
         (tab === 'mine' ? 'active' : '') +
         '" data-action="switchTab(&quot;mine&quot;)">' + icon('user') + '<span>我的</span></button></div>';

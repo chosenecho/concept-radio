@@ -17,6 +17,9 @@ export function sharePages({ topics, entries }) {
       source: `<!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
+<link rel="icon" href="/favicon.ico?v=a2-2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg?v=a2-2" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon-16.png?v=a2-2" type="image/png" sizes="16x16">
 <meta property="og:title" content="${title}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${base}/share/${id}/">

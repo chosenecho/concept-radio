@@ -1,12 +1,11 @@
 import { feedback } from './feedback';
 import { categories, topics as library } from './catalog';
-import { readingCount } from 'virtual:radio';
 import { icon, escapeHtml, conceptArt, poster } from './artwork';
 import { themeModes, getThemePref, resolvedTheme } from './theme';
-import { shelf, articleLink, searchReading, collections } from './shelf';
+import { shelf, collections } from './shelf';
 import { shareButton } from './share';
 export function libraryViews({
-  pos = 0, scope = 0, collectionTab = -1,
+  pos = 0, collectionTab = -1,
   category,
   moreFav,
   saved,
@@ -80,10 +79,10 @@ export function libraryViews({
   }
   function filtered() {
     let v = searchText.trim().toLowerCase();
-    let topics = lists
+    const topics = lists
       .map((name, i) => ({ name, i }))
       .filter((x) => allowed(x.i) && (!v || x.name.toLowerCase().includes(v)));
-    let ids = v
+    const ids = v
       ? lists
           .flatMap((_, i) => items(i))
           .filter((id) => {
@@ -91,11 +90,8 @@ export function libraryViews({
             return allowed(+i) && tracks[i][j].toLowerCase().includes(v);
           })
       : [];
-    const reading = v && scope !== 1 ? searchReading(v) : '';
-    if (v && scope === 2) { topics = []; ids = []; }
     return (
       (!v && recent.length ? '<header><h2>继续收听</h2></header><button class="resume" data-action="resumePlayer()">' + conceptArt(q,n,'resume-symbol') + '<span><b>' + escapeHtml(tracks[q][n]) + '</b><small>' + escapeHtml(lists[q]) + '</small><progress aria-label="收听进度" max="' + library[q].entries[n].duration + '" value="' + pos + '"></progress></span>' + icon('play') + '</button>' : '') +
-      (v && readingCount ? '<div class="theme-seg">' + ['全部','可听','图文'].map((t,i)=>`<button aria-pressed="${scope===i}" data-action="searchScope(${i})">${t}</button>`).join('') + '</div>' : '') +
       (!v ? '<header><h2>有声专题</h2><small>' + lists.length + ' 个专题</small></header>' : '') +
       (v ? '' : filters()) +
       (v && ids.length
@@ -123,12 +119,11 @@ export function libraryViews({
             })
             .join('')
         : '') +
-      reading +
       (v && topics.length ? '<header><h2>相关有声专题</h2></header>' : '') +
       '<div class=tiles>' +
       topics.map((x) => tile(x.i)).join('') +
       '</div>' +
-      (!reading && !topics.length && !ids.length
+      (!topics.length && !ids.length
         ? feedback('search','没找到相关内容','试试更短的关键词，或清除当前筛选。','重新搜索','clearSearch()')
         : '')
     );
@@ -153,9 +148,8 @@ export function libraryViews({
           icon('play') +
           '</button>'
         : '') +
-      articleLink(shelf.last,'上次阅读') +
       '<header><h2>我的收藏</h2></header>' +
-      ['收藏的专题','阅读书签','喜欢的短讲'].map((t,i)=>`<button class="shelf-link" data-action="collection(${i})">${icon(['heart','bookmark','playlist'][i])}<span>${t}</span><small>${[saved.size+shelf.topics.length,shelf.marks.length,shelf.likes.length][i]}</small>${icon('chevron')}</button>`).join('') +
+      ['收藏的专题','喜欢的短讲'].map((t,i)=>`<button class="shelf-link" data-action="collection(${i})">${icon(['heart','playlist'][i])}<span>${t}</span><small>${[saved.size,shelf.likes.length][i]}</small>${icon('chevron')}</button>`).join('') +
       '<header><h2>外观</h2><small>' +
       (resolvedTheme() === 'dark' ? '当前深色' : '当前浅色') +
       '</small></header>' +
