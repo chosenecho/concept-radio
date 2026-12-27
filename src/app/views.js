@@ -10,7 +10,6 @@ import { resolvedTheme } from './theme';
 import { libraryViews } from './library';
 import { topics as library } from './catalog';
 
-import { shareButton } from './share';
 export const lists = library.map((x) => x.name);
 export const tracks = library.map((x) => x.entries.map((t) => t.term));
 export const items = (i) => tracks[i].map((_, j) => i + ',' + j);
@@ -77,7 +76,7 @@ export function renderPage(state, ui, panels, on, listIds) {
     return (
       '<header class="player-top">' +
       btn('收起', 'down', 'collapse()') +
-      panelTabs() + shareButton(library[q].entries[n].id,'分享单篇') +
+      panelTabs() +
       '<button aria-label="播放设置" data-action="playerMenu()">' +
       icon('sliders') +
       '</button></header>' +
@@ -101,7 +100,6 @@ export function renderPage(state, ui, panels, on, listIds) {
   function views() {
     return libraryViews({
       category,
-      collectionTab: ui.collectionTab,
       moreFav,
       saved,
       searchText,
@@ -126,10 +124,10 @@ export function renderPage(state, ui, panels, on, listIds) {
       '<header>' +
       btn('返回', 'back', 'back()') +
       '<b>' +
-      (album >= 0 ? '专题' : album === -2 ? '歌单' : '最近收听') +
+      (album >= 0 ? '主题' : album === -2 ? '歌单' : '最近收听') +
       '</b>' +
       (album >= 0
-        ? shareButton(library[album].id,'分享专题') + '<button aria-label="' +
+        ? '<button aria-label="' +
           (saved.has(album) ? '取消收藏主题' : '收藏主题') +
           '" data-action="saveList(' +
           album +
@@ -149,7 +147,7 @@ export function renderPage(state, ui, panels, on, listIds) {
       (ids.length
         ? '<button class="play-all" data-action="playList()"><span class="round">' +
           icon('play') +
-          '</span><span><b>从头收听</b><small>从第一个概念开始</small></span></button>' +
+          '</span><span><b>播放全部</b><small>从第一个概念开始</small></span></button>' +
           rows(ids)
         : album === -3 ? feedback('history','还没有收听记录','从一段短讲开始，随时回来接着听。','去听短讲','resetSearch()')
           : feedback('playlist','歌单还是空的','在短讲的更多菜单里选择加入歌单。','选择短讲','resetSearch()'))

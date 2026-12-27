@@ -6,9 +6,7 @@ export function feedback(name, title, message, label, action) {
   const art = ['light', 'dark'].map(mode =>
     `<span class="state-${mode}" aria-hidden="true">${illustrations[`../assets/states/${mode}/${name}.svg`]}</span>`
   ).join('');
-  const button = action.startsWith('#')
-    ? `<a href="${action}">${label}</a>`
-    : `<button data-action="${action}">${label}</button>`;
+  const button = `<button data-action="${action}">${label}</button>`;
   return `<div class="state-card">${art}<strong>${title}</strong><p>${message}</p>${button}</div>`;
 }
 

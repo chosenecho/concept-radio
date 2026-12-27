@@ -257,7 +257,7 @@ def verify_audio_only(browser, url):
         legacy = {"marks": ["CR-0174"], "last": "CR-0174", "topics": ["TP-013"],
                   "likes": [catalog["entries"][0]["id"]]}
         page.add_init_script(f"localStorage.setItem('concept-radio-shelf-v1', JSON.stringify({json.dumps(legacy)}))")
-        page.goto(url + "#read/CR-0174")
+        page.goto(url + "?listen=CR-0005#read/CR-0174")
         page.locator("#search").wait_for()
         icon = page.locator('link[rel="icon"][sizes="16x16"]').get_attribute("href")
         assert page.request.get(url + icon.lstrip("/")).body().startswith(b"\x89PNG")
@@ -266,16 +266,27 @@ def verify_audio_only(browser, url):
             page.set_viewport_size({"width": width, "height": height})
             assert page.locator(".bottomnav button").all_inner_texts() == ["首页", "我的"]
             box = page.locator("main").bounding_box()
-            assert box["width"] <= 760 and abs(2 * box["x"] + box["width"] - width) <= 1
+            assert box["width"] == min(width, 440) and abs(2 * box["x"] + box["width"] - width) <= 1
             assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth")
+            assert page.locator(".tiles").first.evaluate(
+                "el => getComputedStyle(el).gridTemplateColumns.split(' ').length === 2"
+            )
+        assert not page.locator(".brand button, .resume, .share-panel, .player").count()
+        if page.locator(".filters button").count() > 1:
+            category = page.locator(".filters button").nth(1)
+            category.click()
+            page.fill("#search", "CR-0174")
+            assert category.get_attribute("aria-pressed") == "true"
+            page.get_by_label("清空搜索", exact=True).click()
+            assert category.get_attribute("aria-pressed") == "true"
         page.fill("#search", "CR-0174")
         assert not page.locator('#reader, a[href^="#read"], #results .theme-seg').count()
         page.locator(".bottomnav button").last.click()
         assert not any(word in page.locator("main").inner_text() for word in ["图文", "书签", "上次阅读"])
-        page.locator('[data-action="collection(1)"]').click()
-        page.locator('.shelf-link[data-action^="playFrom"]').first.wait_for()
+        assert not page.locator('.shelf-link, [data-action^="collection("]').count()
+        assert page.get_by_text("收藏的主题", exact=True).count() == 1
         page.close()
-    print("PASS audio-only navigation, legacy links, likes and responsive layout")
+    print("PASS audio-only navigation, legacy links, category search and 440px layout")
 
 
 def verify(dist):

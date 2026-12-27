@@ -1,5 +1,4 @@
 import { execFileSync } from 'node:child_process';
-import { sharePages } from './tools/share-pages.mjs';
 import { installPreview } from './tools/preview.mjs';
 import { defineConfig } from 'vitest/config';
 import { inventory, moduleSource } from './tools/content.mjs';
@@ -44,8 +43,6 @@ export default defineConfig(({ mode, command }) => {
         generateBundle() {
           if (!published) return;
           const { topics, entries } = published;
-          for (const page of sharePages(published))
-            this.emitFile({ type: 'asset', ...page });
           this.emitFile({
             type: 'asset',
             fileName: 'catalog.json',

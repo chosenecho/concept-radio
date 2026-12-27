@@ -1,5 +1,4 @@
 import { escapeHtml, icon } from '../app/artwork';
-import { shelf } from '../app/shelf';
 import { cueAt } from './position';
 
 export function createPanels({ entry, position, topicName, stage, seek }) {
@@ -36,9 +35,7 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
       escapeHtml(entry().term) +
       '</h1><small>' +
       escapeHtml(topicName()) +
-      '</small></div><button data-action="likeTrack()" aria-label="收藏短讲" aria-pressed="' +
-      shelf.likes.includes(entry().id) + '">' + icon('heart',shelf.likes.includes(entry().id)) +
-      '</button><button aria-label="加入歌单" data-action="addToList()">' +
+      '</small></div><button aria-label="加入歌单" data-action="addToList()">' +
       icon('plus') +
       '</button></div><button class="subtitle-preview" data-action="setPanel(1)"><span id="subtitle-line">' +
       escapeHtml(parts[current]) +
@@ -74,7 +71,7 @@ export function createPanels({ entry, position, topicName, stage, seek }) {
       (playerPanel === 1) +
       '" class="' +
       (playerPanel === 1 ? 'active' : '') +
-      '" data-action="setPanel(1)">文稿</button></div>'
+      '" data-action="setPanel(1)">字幕</button></div>'
     );
   }
 

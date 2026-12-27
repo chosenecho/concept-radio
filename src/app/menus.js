@@ -1,4 +1,4 @@
-import { escapeHtml, conceptArt, icon } from './artwork';
+import { escapeHtml, conceptArt } from './artwork';
 import { tracks, lists } from './views';
 import { speeds, modes } from './storage';
 import { moveId } from '../player/queue';
@@ -177,9 +177,6 @@ export function menus({ state, ui, sheet, nav, playback, storage, draw }) {
     openSheet({
       title: '播放队列 · ' + state.playIds.length,
       body:
-        '<div class="queue-now">' + conceptArt(state.q,state.n,'art') +
-        '<span><small>当前收听</small><b>' + escapeHtml(tracks[state.q][state.n]) + '</b></span>' +
-        '<button aria-label="播放或暂停" data-action="togglePlayback()">' + icon(playback.media.active?'pause':'play') + '</button></div>' +
         '<button data-action="queueClear()" style="color:var(--muted);font-size:0.8125rem;">清空其余内容</button>' +
         state.playIds
           .map((id, i) => {

@@ -1,7 +1,5 @@
 import { feedback, imageFailure } from './feedback';
 import { icon } from './artwork';
-import { secondsAt } from '../player/position';
-import { shareCard } from './share';
 import { topics } from './catalog';
 import { createStorage } from './storage';
 import { navigation } from './navigation';
@@ -11,8 +9,7 @@ import { items, lists, tracks, renderPage, time, stage } from './views';
 import { createPlayback } from '../player/playback';
 import { createPanels } from '../player/subtitles';
 import { bindGestures, bindFilterDrag } from '../player/gestures';
-import { shelf, flip } from './shelf';
-import { initTheme, setThemePref, resolvedTheme } from './theme';
+import { initTheme, resolvedTheme } from './theme';
 
 const TOPIC_AMBIENT = {
   'TP-001': '#7458d6',
@@ -60,7 +57,6 @@ const storage = createStorage(topics, () => {
 const state = storage.restore();
 const ui = {
   tab: 'home',
-  collectionTab: -1,
   album: -1,
   selected: 0,
   full: false,
@@ -76,7 +72,7 @@ const playback = createPlayback({
   sync,
   status,
   render(open) {
-    if (open && !ui.full && !main.hidden) expand();
+    if (open && !ui.full) expand();
     else draw();
   },
   failed() {
@@ -98,8 +94,6 @@ const panels = createPanels({
 
 function status(phase, active) {
   main.dataset.playback = phase;
-  const queueToggle = sheet.querySelector('.queue-now button');
-  if (queueToggle) queueToggle.innerHTML = icon(active ? 'pause' : 'play');
   const toggle = main.querySelector('[data-action="togglePlayback()"]');
   if (toggle) {
     toggle.setAttribute('aria-label', active ? '暂停' : '播放');
@@ -111,8 +105,6 @@ let preview = null;
 function sync() {
   const duration = playback.entry().duration;
   const value = preview ?? state.pos;
-  const resume = main.querySelector('.resume progress');
-  if (resume) resume.value = value;
   const progress = (value / duration) * 100 + '%';
   if (ui.full) {
     const input = main.querySelector('[data-seek]');
@@ -141,7 +133,6 @@ function results(offset) {
     items,
   }).filtered();
   const bar = target.querySelector('.filters');
-  if (!bar) return;
   const selected = bar.querySelector('[aria-pressed=true]');
   bar.scrollLeft = old;
   const bounds = bar.getBoundingClientRect();
@@ -207,7 +198,6 @@ function detail(album, selected = 0) {
 }
 function switchTab(tab) {
   if (ui.album !== -1) nav.back();
-  if (ui.collectionTab >= 0) nav.back();
   ui.tab = tab;
   draw();
 }
@@ -224,24 +214,6 @@ const actions = {
   collapse: nav.back,
   expand,
   switchTab,
-  shareCard: (id) => shareCard(nav,id),
-  resumePlayer() {
-    if (!playback.media.active) playback.togglePlayback();
-    expand();
-  },
-  toggleTheme() {
-    setThemePref(resolvedTheme()==='dark'?'light':'dark');
-    draw();
-  },
-  collection(i) {
-    if (ui.collectionTab < 0) nav.push(() => { ui.collectionTab = -1; draw(); });
-    ui.collectionTab = i;
-    draw(0);
-  },
-  likeTrack() {
-    flip(shelf.likes, playback.entry().id);
-    draw();
-  },
   openTopic(i) {
     detail(i);
   },
@@ -308,7 +280,6 @@ main.addEventListener('input', ({ target }) => {
   }
   if (target.matches('[data-search]')) {
     ui.searchText = target.value;
-    ui.category = 0;
     results();
   }
 });
@@ -348,23 +319,3 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) playback.checkpoint();
 });
 draw();
-
-// Shared links select a published item without starting audio or marking it heard.
-const linked = new URLSearchParams(location.search).get('listen') ||
-  location.pathname.match(/^\/share\/((?:TP|CR)-\d+)\/?$/)?.[1];
-if (linked) {
-  const i = topics.findIndex(t => t.id === linked || t.entries.some(e => e.id === linked));
-  if (i >= 0) {
-    history.replaceState(history.state, '', '/');
-    const j = topics[i].entries.findIndex(e => e.id === linked);
-    if (j < 0) detail(i);
-    else {
-      const e = topics[i].entries[j];
-      state.q = i;
-      state.n = j;
-      state.pos = secondsAt(e, state.voice, state.positions[e.id]);
-      if (!state.playIds.includes(i + ',' + j)) state.playIds = [i + ',' + j, ...state.playIds];
-      expand();
-    }
-  }
-}

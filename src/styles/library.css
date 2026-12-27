@@ -101,7 +101,7 @@
 .filters button {
   position: relative;
   flex: 0 0 auto;
-  min-width: auto;
+  min-width: var(--touch);
   min-height: var(--touch);
   padding: 0;
   white-space: nowrap;
