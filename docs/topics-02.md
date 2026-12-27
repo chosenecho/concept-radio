@@ -94,6 +94,6 @@
 
 ## 制作进度
 
-6 个专题的[封面](../src/app/posters.js)和 36 枚[概念图标](../src/app/symbols.js)已按编号绘制。全部篇目可在[图文阅读](https://radio.chosenecho.dpdns.org/#read)查看。图解可通过 [review 单篇预览](../README.md#本地运行)独立查看。
+6 个专题的[封面](../src/app/posters.js)和 36 枚[概念图标](../src/app/symbols.js)已按编号绘制。全部篇目可在[临时预览](https://radio.chosenecho.dpdns.org/#read)查看。图解可通过 [review 单篇预览](../README.md#本地运行)独立查看。
 
 配音与逐句时间轴暂缓。待音频齐全并完成联调、成品验收后，再按篇登记 `review.final`。

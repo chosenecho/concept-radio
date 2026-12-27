@@ -1,25 +1,24 @@
 .library header {
   margin: 22px 0 10px;
-  min-height: 36px;
+  min-height: var(--touch);
 }
 .library header:first-child {
   margin: 0 0 14px;
-  min-height: 40px;
+  min-height: var(--touch);
 }
 .brand {
   justify-content: flex-start;
   gap: 9px;
 }
-.brand svg {
+.brand > svg {
   width: 24px;
   height: 24px;
-  stroke-width: 2.3;
-  color: var(--ink);
+  color: var(--accent);
 }
 .library header button {
   font-size: 0.8125rem;
   color: var(--muted);
-  min-height: 36px;
+  min-height: var(--touch);
 }
 .library .create-list {
   color: var(--ink);
@@ -30,10 +29,12 @@
   align-items: center;
   background: var(--surface);
   color: var(--muted);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   transition: background-color 150ms var(--ease);
 }
 .search-wrap:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   background: var(--surface-hover);
 }
 .search-wrap > svg {
@@ -44,8 +45,8 @@
 #search {
   flex: 1;
   min-width: 0;
-  height: 42px;
-  min-height: 42px;
+  height: var(--touch);
+  min-height: var(--touch);
   border: 0;
   padding: 0 8px;
   border-radius: inherit;
@@ -101,7 +102,7 @@
   position: relative;
   flex: 0 0 auto;
   min-width: auto;
-  min-height: 40px;
+  min-height: var(--touch);
   padding: 0;
   white-space: nowrap;
   font-size: 0.875rem;
@@ -118,7 +119,7 @@
   opacity: 1;
 }
 .filters [aria-pressed='true'] {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 680;
 }
 .filters [aria-pressed='true']::after {
@@ -130,7 +131,7 @@
   width: 14px;
   height: 2px;
   border-radius: 2px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .tiles {
@@ -295,11 +296,11 @@
   grid-template-columns: repeat(3, 1fr);
   padding: 3px;
   gap: 2px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 .theme-seg button {
-  min-height: 36px;
+  min-height: var(--touch);
   min-width: 0;
   border-radius: 9px;
   font-size: 0.8125rem;
@@ -307,8 +308,8 @@
   color: var(--muted);
 }
 .theme-seg button[aria-pressed='true'] {
-  background: var(--page);
-  color: var(--ink);
+  background: var(--sheet);
+  color: var(--accent);
   font-weight: 680;
   box-shadow: 0 1px 4px var(--shadow);
 }
@@ -408,13 +409,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: var(--touch);
   padding: 0 12px;
   border-radius: 22px;
   font-size: 0.875rem;
   font-weight: 600;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--selected);
+  color: var(--accent);
   text-decoration: none;
 }
 .brand .read-link svg {

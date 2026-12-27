@@ -132,12 +132,6 @@ python -B -X utf8 tools/import_qwen.py --concept CR-0001 --batch $batch --check
 - tempo-1.3x 保存保调加速后的 MP3 及含 mp3Sha256 的同名元数据。已有此格式的成片直接导入，避免重复加速。导入会更新正式单篇 audio 目录，核对批次后再运行。--check 仅复核缓存和交付版本。
 - 估算句界必须逐句复核，修正后将对应音轨和 player-alignment 缓存的 timingQuality 从 estimated-review-required 改为 manually-reviewed。
 
-### 独立图文发布
-
-用户确认以图文形式发布后，运行 `npm.cmd run content -- CR-0073`，按篇将 reading 摘要登记到 concept.json 的 review.reading。它涵盖编号、标题、正文、深浅两张图解和替代文字。任何一项变更后需重新确认。图文需要编入专题，未确认的稿件不会随目录自动公开。
-
-图文阅读与有声成品分别验收。开放阅读不写入音轨或字幕，不替代口播稿和有声成品的确认。阅读入口使用 `#read`，单篇链接使用 `#read/CR-0073`。从播放器进入阅读时保留当前播放状态。
-
 ### 成品验收
 
 编入专题后，从联调模式首页逐篇核对图标与名称，再检查双声线与逐句字幕。检查篇图对应、换篇、替代文字和缺图时的连续播放。用户确认成品后，AI 再运行单篇盘点，将 final 摘要写入 review.final。改稿会使原审稿和录音失效。概念图标和专题封面属于前端，单独改动时复核受影响页面，无需改写成品摘要。

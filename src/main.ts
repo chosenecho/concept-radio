@@ -1,3 +1,4 @@
+import { feedback } from './app/feedback';
 import { topics } from './app/catalog';
 import { readingCount } from 'virtual:radio';
 
@@ -23,6 +24,7 @@ if (readingCount) {
     reader.hidden = !reading;
     if (!reading) {
       document.title = radioTitle;
+      window.dispatchEvent(new Event('reading-view'));
       main.querySelector<HTMLElement>('.read-link')?.focus({ preventScroll: true });
       return;
     }
@@ -31,7 +33,8 @@ if (readingCount) {
       const { showReading } = await import('./app/reader.js');
       if (!reader.hidden) showReading(reader, location.hash.split('/')[1]);
     } catch {
-      reader.innerHTML = '<p>图文加载失败，请刷新重试。</p><a href="#">返回电台</a>';
+      reader.innerHTML = feedback('offline','暂时无法连接','检查网络连接后，再试一次。','重新连接','reloadPage()');
+      reader.querySelector('button')!.onclick = () => location.reload();
     }
   }
   window.addEventListener('hashchange', route);

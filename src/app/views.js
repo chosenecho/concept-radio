@@ -1,3 +1,4 @@
+import { feedback } from './feedback';
 import {
   icon,
   escapeHtml,
@@ -9,6 +10,8 @@ import { resolvedTheme } from './theme';
 import { libraryViews } from './library';
 import { topics as library } from './catalog';
 
+import { readingCount } from 'virtual:radio';
+import { shareButton } from './share';
 export const lists = library.map((x) => x.name);
 export const tracks = library.map((x) => x.entries.map((t) => t.term));
 export const items = (i) => tracks[i].map((_, j) => i + ',' + j);
@@ -66,7 +69,7 @@ export function renderPage(state, ui, panels, on, listIds) {
           id +
           ',' +
           k +
-          ')">⋯</button></div>'
+          ')">' + icon('more') + '</button></div>'
         );
       })
       .join('');
@@ -75,7 +78,7 @@ export function renderPage(state, ui, panels, on, listIds) {
     return (
       '<header class="player-top">' +
       btn('收起', 'down', 'collapse()') +
-      panelTabs() +
+      panelTabs() + shareButton(library[q].entries[n].id,'分享单篇') +
       '<button aria-label="播放设置" data-action="playerMenu()">' +
       icon('sliders') +
       '</button></header>' +
@@ -99,6 +102,7 @@ export function renderPage(state, ui, panels, on, listIds) {
   function views() {
     return libraryViews({
       category,
+      collectionTab: ui.collectionTab,
       moreFav,
       saved,
       searchText,
@@ -123,10 +127,10 @@ export function renderPage(state, ui, panels, on, listIds) {
       '<header>' +
       btn('返回', 'back', 'back()') +
       '<b>' +
-      (album >= 0 ? '主题' : album === -2 ? '歌单' : '最近收听') +
+      (album >= 0 ? '专题' : album === -2 ? '歌单' : '最近收听') +
       '</b>' +
       (album >= 0
-        ? '<button aria-label="' +
+        ? shareButton(library[album].id,'分享专题') + '<button aria-label="' +
           (saved.has(album) ? '取消收藏主题' : '收藏主题') +
           '" data-action="saveList(' +
           album +
@@ -134,10 +138,10 @@ export function renderPage(state, ui, panels, on, listIds) {
           icon('heart', saved.has(album)) +
           '</button>'
         : album === -2
-          ? '<button aria-label="管理歌单" data-action="playlistMenu()">⋯</button>'
+          ? '<button aria-label="管理歌单" data-action="playlistMenu()">' + icon('more') + '</button>'
           : '<span></span>') +
-      '</header><div class="row hero">' +
-      (album >= 0 ? art(album) : icon(album === -2 ? 'queue' : 'wave')) +
+      '</header><div class="row hero' + (album>=0?' topic-hero':'') + '">' +
+      (album >= 0 ? art(album) : icon(album === -2 ? 'playlist' : 'history')) +
       '<div><h2>' +
       escapeHtml(name) +
       '</h2><small>' +
@@ -146,9 +150,10 @@ export function renderPage(state, ui, panels, on, listIds) {
       (ids.length
         ? '<button class="play-all" data-action="playList()"><span class="round">' +
           icon('play') +
-          '</span><span><b>播放全部</b><small>从第一个概念开始</small></span></button>' +
+          '</span><span><b>从头收听</b><small>从第一个概念开始</small></span></button>' +
           rows(ids)
-        : '<p class="empty">这里还没有概念，到首页选择并加入歌单吧</p>')
+        : album === -3 ? feedback('history','还没有收听记录','从一段短讲开始，随时回来接着听。','去听短讲','resetSearch()')
+          : feedback('playlist','歌单还是空的','在短讲的更多菜单里选择加入歌单。','选择短讲','resetSearch()'))
     );
   }
   return full
@@ -170,7 +175,9 @@ export function renderPage(state, ui, panels, on, listIds) {
         queue() +
         '</footer><div class="bottomnav"><button class="' +
         (tab === 'home' ? 'active' : '') +
-        '" data-action="switchTab(&quot;home&quot;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg><span>首页</span></button><button class="' +
+        '" data-action="switchTab(&quot;home&quot;)">' + icon('home') + '<span>首页</span></button>' +
+        (readingCount ? '<a href="#read" class="read-link">' + icon('book') + '<span>图文</span></a>' : '') +
+        '<button class="' +
         (tab === 'mine' ? 'active' : '') +
-        '" data-action="switchTab(&quot;mine&quot;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0z"/></svg><span>我的</span></button></div>';
+        '" data-action="switchTab(&quot;mine&quot;)">' + icon('user') + '<span>我的</span></button></div>';
 }

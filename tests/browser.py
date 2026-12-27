@@ -109,7 +109,7 @@ def exercise(browser, url, width):
         page.emulate_media(color_scheme=theme)
         page.wait_for_function(
             """color => document.querySelector('meta[name="theme-color"]').content === color""",
-            arg="#0c0c0f" if theme == "dark" else "#faf9f6",
+            arg="#0c0c0f" if theme == "dark" else "#f2f1ed",
         )
         assert search.evaluate("input => document.activeElement === input")
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
@@ -257,7 +257,16 @@ def verify_reading(browser, url):
     page = browser.new_page(viewport={"width": 320, "height": 700})
     page.set_default_timeout(5000)
     page.goto(url)
-    page.locator('a[href="#read"]').first.click()
+    if catalog["topics"]:
+        search = page.locator("#search")
+        search.fill(articles[-1]["title"])
+        page.locator('#results a[href="#read/' + articles[-1]["id"] + '"]').click()
+        page.get_by_label("阅读书签", exact=True).click()
+        page.reload()
+        assert page.get_by_label("阅读书签", exact=True).get_attribute("aria-pressed") == "true"
+        page.locator(".read-bar a").click()
+    else:
+        page.locator('a[href="#read"]').first.click()
     page.locator(".read-library").wait_for()
     ids = {link.split("/")[-1] for link in page.locator(".read-list a").evaluate_all(
         "links => links.map(link => link.hash)"

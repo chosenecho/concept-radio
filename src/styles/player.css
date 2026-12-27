@@ -31,7 +31,7 @@
 }
 .panel-tabs button {
   min-width: 58px;
-  min-height: 30px;
+  min-height: var(--touch);
   padding: 0 12px;
   border-radius: var(--radius-pill);
   font-size: 0.8125rem;
@@ -194,7 +194,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   padding: 0 14px;
-  min-height: 36px;
+  min-height: var(--touch);
   margin: 4px auto;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -222,7 +222,7 @@
   border-radius: 4px;
   background: linear-gradient(
     to right,
-    var(--ink) var(--progress, 0%),
+    var(--accent) var(--progress, 0%),
     var(--track) var(--progress, 0%)
   );
 }
@@ -231,7 +231,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
   margin-top: -4px;
 }
 .player input::-moz-range-track {
@@ -241,14 +241,14 @@
 }
 .player input::-moz-range-progress {
   height: 4px;
-  background: var(--ink);
+  background: var(--accent);
 }
 .player input::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
 }
 .times {
   display: flex;
@@ -277,8 +277,8 @@
   height: 21px;
 }
 .go {
-  width: 66px;
-  height: 66px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--on-accent);

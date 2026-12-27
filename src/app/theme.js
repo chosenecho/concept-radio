@@ -30,7 +30,7 @@ export function applyTheme(pref = getThemePref()) {
   const image = document.querySelector('img.illustration');
   if (image && image.getAttribute('src') !== image.dataset[eff])
     image.src = image.dataset[eff];
-  const barColor = eff === 'dark' ? '#0c0c0f' : '#faf9f6';
+  const barColor = eff === 'dark' ? '#0c0c0f' : '#f2f1ed';
   document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => {
     tag.content = barColor;
   });

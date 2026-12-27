@@ -1,23 +1,24 @@
-/* Finalized Luminous Optical Design Tokens — symmetrical Light & Dark. */
+/* A2 · 湖青 — shared light and dark foundations. */
 :root {
   color-scheme: light dark;
 
-  --bg-outer: light-dark(#f2f1ed, #050507);
-  --page: light-dark(#faf9f6, #0c0c0f);
-  --surface: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.065));
+  --bg-outer: light-dark(#f2f1ed, #0c0c0f);
+  --page: light-dark(#f2f1ed, #0c0c0f);
+  --surface: light-dark(#f2f4f3, #26262c);
   --surface-hover: light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.1));
-  --glass-bar: light-dark(rgba(250, 249, 246, 0.84), rgba(16, 16, 20, 0.8));
+  --glass-bar: light-dark(rgba(242, 241, 237, 0.84), rgba(16, 16, 20, 0.8));
   --sheet: light-dark(#ffffff, #19191d);
   --ink: light-dark(#141417, #f5f5f7);
   --ink-soft: light-dark(#3b3b42, #d4d4da);
   --muted: light-dark(#62626c, #aaa9b5);
-  --line: light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.09));
+  --line: light-dark(#e5e8e6, #333339);
   --line-strong: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.18));
-  --accent: light-dark(#141417, #ffffff);
-  --on-accent: light-dark(#ffffff, #0c0c0f);
+  --accent: light-dark(#00746c, #6be0cc);
+  --selected: light-dark(#dff5ef, #193c39);
+  --on-accent: light-dark(#ffffff, #08302d);
   --soft: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1));
   --track: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.18));
-  --danger: light-dark(#c8322b, #ff726a);
+  --danger: light-dark(#b43441, #ff939b);
   --shadow: light-dark(rgba(15, 15, 25, 0.08), rgba(0, 0, 0, 0.45));
   --cover-shadow: light-dark(
     0 12px 24px -14px rgba(15, 15, 25, 0.24),
@@ -92,9 +93,22 @@
   --tp-29-soft: light-dark(rgba(194, 36, 41, 0.1), rgba(249, 144, 148, 0.13));
 
   /* Shared radii & motion */
-  --radius-sm: 11px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --type-page: 1.625rem;
+  --type-title: 1.1875rem;
+  --type-body: 1rem;
+  --type-meta: 0.8125rem;
+  --touch: 44px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --card-shadow: 0 6px 22px light-dark(#1628210b, #0002);
   --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
 
