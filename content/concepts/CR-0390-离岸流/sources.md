@@ -1,0 +1,1 @@
+沙坝缺口处碎波少，两边增水大，沿岸流汇合后转向外海｜美国国家气象局《Rip Current Science》When waves break along a shoreline、Channelized rip currents 两段 https://www.weather.gov/safety/ripcurrent-science 和 Job Dronkers《Rip current》Morphodynamic rips 节图一相邻文字 https://www.coastalwiki.org/wiki/Rip_current ｜仅以沙坝缺口型离岸流为例，未断言所有缺口都有急流，也未限定所有离岸流都依赖沙坝。

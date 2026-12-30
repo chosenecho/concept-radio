@@ -1,0 +1,2 @@
+- 生态位的内容｜OpenStax [Biology, Community Ecology](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/community-ecology/) 的 Resources are often limited 段｜生态位包括获取资源的方式和与其他物种的关系。
+- 鸟类行为｜奥杜邦学会野外指南 [Mallard](https://www.audubon.org/field-guide/bird/mallard) 与 [Great Blue Heron](https://www.audubon.org/field-guide/bird/great-blue-heron) 的 Feeding Behavior、Diet｜绿头鸭能倒立取食植物种子，大蓝鹭能在浅水伺机迅速出嘴捕鱼。

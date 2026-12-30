@@ -2,6 +2,8 @@
   "id": "CR-0100",
   "title": "等温变化",
   "review": {
-    "reading": "d1542bfe1e2f7468c87142b3c66e99408b9d8df7b50833b554a643d1a9cd16b6"
+    "script": "59f3c5892c0f3303a1bdb2f84febbed7fdef01d26e43ac89c28a72b01f1b6d0d",
+    "reading": "d1542bfe1e2f7468c87142b3c66e99408b9d8df7b50833b554a643d1a9cd16b6",
+    "final": "a4ef6841ff6f3c985245e3470588c186e1b2db4aebd0eef0925c33c5b47b9364"
   }
 }

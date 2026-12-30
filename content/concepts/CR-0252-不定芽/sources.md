@@ -1,0 +1,2 @@
+- 不定芽的形成位置｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 图 5 及 Adventitious buds 段｜伤口周围愈伤组织能形成不定芽，断口附近也有原先休眠的芽。
+- 树桩原有芽萌发｜宾州州立大学 [What Makes Some Tree Species Prolific Stump Sprouters?](https://extension.psu.edu/what-makes-some-tree-species-prolific-stump-sprouters) 的 Stump sprouts come about 段｜根颈等处可有受伤后萌发的长期潜伏芽。

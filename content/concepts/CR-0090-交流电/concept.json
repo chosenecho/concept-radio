@@ -2,6 +2,8 @@
   "id": "CR-0090",
   "title": "交流电",
   "review": {
-    "reading": "b7fa9911416480fb9a8a39c764cfd5fd2d877e57e3e74f119bb715c723dbe755"
+    "script": "f6c0a1d60d4a683feed2c530934fb7f66f29c499025d2b26840af92076002cff",
+    "reading": "b7fa9911416480fb9a8a39c764cfd5fd2d877e57e3e74f119bb715c723dbe755",
+    "final": "1d11fa12feef522f352120674cf3bc3ef5e9d1f12936869c65192e1412092ee6"
   }
 }

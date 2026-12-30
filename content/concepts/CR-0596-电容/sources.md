@@ -1,0 +1,1 @@
+单板电荷与电容｜[OpenStax，University Physics Vol.2，§8.1 电容定义](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance)及[纽约州立大学石溪分校，Cellular Neurophysiology，§3.1 法拉定义](https://neurotext.library.stonybrook.edu/C3/C3_1/C3_1.html)｜1 F = 1 C/V，1 μF = 10⁻⁶ F。Q = CU，100 μF × 5 V = 500 μC，200 μF × 5 V = 1000 μC。

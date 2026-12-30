@@ -1,0 +1,3 @@
+- 同群迁留与越冬生存｜Zúñiga 等 [Migration confers winter survival benefits in a partially migratory songbird](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5697929/fullTextXML) 摘要、图 3 与讨论｜该种群南迁个体的估计越冬生存概率较高，留守者可能有占地优势。
+- 个体差异｜马普学会[同项研究说明](https://www.mpg.de/11778765/migration-pays-off-for-songbirds)关于雄鸟段｜先占繁殖地为可能解释。
+- 独立研究｜Linek 等 [Energetic costs of the migratory lifestyle](https://www.icarus.mpg.de/121994/news_publication_23459460_transferred) 研究对象段｜德国南部乌鸫中既有南迁者也有全年留在繁殖地的个体。

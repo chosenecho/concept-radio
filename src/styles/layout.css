@@ -181,6 +181,9 @@ img {
   width: 56%;
   height: 56%;
 }
+.symbol[style] {
+  --symbol-soft: color-mix(in srgb, currentColor var(--symbol-tint), transparent);
+}
 .symbol[data-topic='TP-001'] {
   --symbol-ink: var(--tp-1-ink);
   --symbol-soft: var(--tp-1-soft);

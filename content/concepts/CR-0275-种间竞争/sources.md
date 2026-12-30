@@ -1,0 +1,3 @@
+- 共享有限资源｜OpenStax [Biology, Community Ecology](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/community-ecology/) 的 Resources are often limited 段｜不同物种可能争用有限资源。
+- 间接竞争｜CT State Northwestern [General Ecology §15.1](https://bio.libretexts.org/Courses/CT_State_Northwestern/General_Ecology_Ecology/Chapter_15%253A_Competition/15.1%253A_Introduction_and_Types_of_Competition) 的 Exploitation Competition 节｜共同消耗资源可间接使双方受损。
+- 食物例证｜Eldridge [Aquatic Invertebrates Important for Waterfowl Production](https://digitalcommons.unl.edu/icwdmwfm/16/) 摘要｜螺类可成为水鸟的食物。

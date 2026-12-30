@@ -1,0 +1,1 @@
+尾节点回接首节点｜[NIST《Dictionary of Algorithms and Data Structures》circular list](https://xlinux.nist.gov/dads/HTML/circularlist.html) Definition，[《Hello 算法》链表](https://raw.githubusercontent.com/krahets/hello-algo/main/docs/chapter_array_and_linkedlist/linked_list.md) 环形链表段｜把单向链表的尾节点连回头节点，沿后继链接可回到起点。

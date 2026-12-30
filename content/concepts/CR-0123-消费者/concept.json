@@ -2,6 +2,8 @@
   "id": "CR-0123",
   "title": "消费者",
   "review": {
-    "reading": "c4544a221f8118ff58fd205d6943fdf1f082dba6a5df27d57ccd9d3b8b81f240"
+    "script": "4d6d8efaeca1c537250c83cc65e954f89a3287322e538fa96fdeaa233e325290",
+    "reading": "c4544a221f8118ff58fd205d6943fdf1f082dba6a5df27d57ccd9d3b8b81f240",
+    "final": "1329a6df660016d2d8c58608c6a44913a5ac3a5ab8613bebe50381cb88beedcc"
   }
 }

@@ -1,0 +1,1 @@
+由序号直接求项值｜[Wolfram MathWorld《Arithmetic Series》](https://mathworld.wolfram.com/ArithmeticSeries.html) 式一和 [Rod Pierce《Arithmetic Sequences and Sums》](https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html) 通项公式后 n−1 的解释｜首项不加公差，从第 1 排到第 10 排经历 9 次增加，11＋2×(10−1)＝29 座。

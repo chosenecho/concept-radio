@@ -1,0 +1,1 @@
+直角边与斜边的平方关系｜[AMSI《Pythagoras’ Theorem》](https://www.amsi.org.au/teacher_modules/pythagoras_theorem.html) Motivation 与 [Wolfram MathWorld《Right Triangle》](https://mathworld.wolfram.com/RightTriangle.html) 式一｜梯长作斜边，高度平方为 5²−3²＝16 平方米，取正根得 4 米，3²＋4²＝25。

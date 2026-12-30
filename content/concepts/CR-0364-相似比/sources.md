@@ -1,0 +1,1 @@
+相似比与放大倍数｜[AMSI《Scale Drawings and Similarity》](https://www.amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html) Scale drawings 和 [Wolfram MathWorld《Similar》](https://mathworld.wolfram.com/Similar.html) ratio of magnification｜新比旧，各对应长度之比相同。18÷12＝1.5，8 厘米 × 1.5＝12 厘米，复验 18∶12＝12∶8。

@@ -1,0 +1,1 @@
+桡动脉搏动与脉搏波传播｜俄勒冈州立大学《Anatomy & Physiology 2e》图20.2.2，Ganong’s Review of Medical Physiology 第24版第30章 The Heart as a Pump 脉搏波速段，Frontiers in Physiology《Pressure-wave propagation is not blood transport》doi 10.3389/fphys.2026.2006079 的 palpable radial pulse 段｜脉搏波速远高于血液平均流速，手腕处波到达早于该次射出的血液。

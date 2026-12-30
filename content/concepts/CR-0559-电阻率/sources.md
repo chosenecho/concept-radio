@@ -1,0 +1,1 @@
+材料电阻率与导线电阻｜[OpenStax，University Physics Vol.2，§9.3，图9.15及圆柱导体公式](https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance)及[东田纳西州立大学，Online Lab: Resistivity，第1页](https://faculty.etsu.edu/butner/courses/phys2021/Resistivity_Online_Lab.pdf#page=1)｜均匀导线 R = ρL/A，温度、材料及截面积不变，0.2 Ω × (2 km ÷ 1 km) = 0.4 Ω。

@@ -1,0 +1,1 @@
+月影与可见区域｜NASA [Why Do Eclipses Happen?](https://science.nasa.gov/eclipses/geometry/) 的 Total Solar Eclipse 末段，OpenStax [Astronomy 2e, 4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon) 图4.21、4.22及 Between Earth’s rotation 段｜同一时刻，半影内只遮住部分日面，影外没有日食。地球自转、月球公转使月影在地面移动。

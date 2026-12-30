@@ -1,0 +1,1 @@
+视直径小于太阳时的亮环｜NASA [Types of Solar Eclipses](https://science.nasa.gov/eclipses/types/) 的 Annular Solar Eclipse，OpenStax [Astronomy 2e, 4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon) 图4.21位置4、Eclipses of the Sun 首段｜月面视直径较小时，即使圆心重合，月面也不能盖全日面，外围保留一圈明亮日面。

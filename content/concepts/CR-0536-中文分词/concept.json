@@ -1,0 +1,8 @@
+{
+  "id": "CR-0536",
+  "title": "中文分词",
+  "review": {
+    "script": "8d7addff7230b68c76371efa904b4f62e440d4c563999410e93e9687024234aa",
+    "final": "8bfe1b2bea748e77864eecf58c9be48600cddc0918958d74ac7f82f7ff442a2e"
+  }
+}

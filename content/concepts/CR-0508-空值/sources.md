@@ -1,0 +1,3 @@
+表示未知｜PostgreSQL 17 [§9.2 Comparison Functions and Operators](https://www.postgresql.org/docs/17/functions-comparison.html) 的 The null value represents an unknown value 说明，Microsoft Learn [《NULL and UNKNOWN》](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/null-and-unknown-transact-sql?view=sql-server-ver16) 首段｜列允许空值时可用 NULL 暂记未知。
+
+原行赋实值｜PostgreSQL 17 [《UPDATE》](https://www.postgresql.org/docs/17/sql-update.html) Description 首段及 [§2.8 Updates](https://www.postgresql.org/docs/17/tutorial-update.html) 的 UPDATE weather 示例与结果，SQLite [《UPDATE》§2 Details](https://www.sqlite.org/lang_update.html) 的 For each affected row 段｜按条件选中已有行，给指定列赋新值，未指定的列保留原值。

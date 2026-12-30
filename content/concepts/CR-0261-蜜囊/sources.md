@@ -1,0 +1,2 @@
+- 储存和回送｜阿肯色大学 [About Honey Bees](https://www.uaex.uada.edu/farm-ranch/special-programs/beekeeping/about-honey-bees.aspx) 的 Honey crop 段｜蜜囊可膨大，肌肉瓣关闭时阻止花蜜继续进入消化部位，能经口回送。
+- 采集蜂向其他工蜂交蜜｜北卡罗来纳州立大学 [How Do Bees Make Honey?](https://news.ncsu.edu/2013/06/how-do-bees-make-honey/) 的 forager 与 processor 段｜蜜囊暂存花蜜，采集蜂回巢后转交。

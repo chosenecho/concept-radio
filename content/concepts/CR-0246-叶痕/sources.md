@@ -1,0 +1,2 @@
+- 位置｜弗吉尼亚理工大学推广部 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 图 3 及上文｜叶脱落后通常在腋芽下方留下叶痕。
+- 小点由来｜伊利诺伊大学 [Digital Flowers, Vegetative 28](https://www.life.illinois.edu/help/digitalflowers/Vegetative/28.htm) 的 Bundle scars 条｜维管束断口在叶痕表面可呈小点、色斑或凸起。

@@ -1,0 +1,2 @@
+过冷雨滴碰冷物开始结冰，区别于空中已冻结的冰粒｜世界气象组织《国际云图》Supercooled Rain https://cloudatlas.wmo.int/en/supercooled-rain.html 和威斯康星大学麦迪逊分校《What are ice pellets?》首段及以 Ice storms occur 开头的第三段 https://wxguys.ssec.wisc.edu/2013/02/04/what-are-ice-pellets/ ｜讨论雪融型冻雨，未将物面日后结冰当作冻雨。
+冷层厚度、温度、融化是否完全影响再冻结｜宾州州立大学 METEO 3《Types of Winter Precipitation》sleet 与 freezing rain 对照 https://courses.ems.psu.edu/meteo3/node/2017 和美国国家气象局路易维尔站 Sleet 段 https://www.weather.gov/lmk/winter-precip ｜厚冷层增加空中冻结机会，残冰更有利，未断言必然。

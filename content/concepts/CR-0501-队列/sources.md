@@ -1,0 +1,1 @@
+普通队列先进先出｜[NIST《Dictionary of Algorithms and Data Structures》queue](https://xlinux.nist.gov/dads/HTML/queue.html) Definition，[Pat Morin《Open Data Structures》](https://opendatastructures.org/ods-java/1_2_Interfaces.html) §1.2.1 图 1.1 及 FIFO 段｜从队尾加入，移除时按加入顺序从头取。

@@ -1,0 +1,1 @@
+额定功率下放电时长｜[桑迪亚国家实验室，SAND2010-0815，PDF第42页 Discharge duration](https://www.energy.gov/sites/prod/files/2016/10/f33/sandia_energy_storage_report_sand2010-0815_Feb_2010.pdf#page=42)和[美国国家可再生能源实验室，Storage Futures Study，PDF第8页交流侧示例](https://www.nrel.gov/docs/fy22osti/80583.pdf#page=8)｜可用净送电量与额定送电功率均按交流侧计，1800000 kWh ÷ 300000 kW = 6 h。

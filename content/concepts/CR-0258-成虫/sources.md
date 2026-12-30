@@ -1,0 +1,3 @@
+- 成蝶体型｜[Alabama Butterfly Atlas, Life Cycle](https://alabama.butterflyatlas.usf.edu/lifecycle) 的 When the chrysalis splits 段｜成蝶展翅干硬后不再继续长大。
+- 成体大小与幼虫食物｜Monarch Joint Venture [Growth and Development](https://monarchjointventure.org/monarch-biology/growth-and-development) 的 Adult 和食物质量段｜幼虫食物影响成蝶大小，成虫外形改变很少，体重仍能变化。
+- 花蜜供能｜康奈尔大学 [Migratory Threats Faced by the Monarch Butterfly](https://cals.cornell.edu/news/2017/03/qa-migratory-threats-faced-monarch-butterfly) 的 nectar 段｜花蜜是成蝶飞行的能量来源。

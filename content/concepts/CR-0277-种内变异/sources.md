@@ -1,0 +1,2 @@
+- 同种不同色型｜剑桥大学基督学院 [Melanism & Moths](https://darwin200.christs.cam.ac.uk/melanism-moths) 的 Before Pollution In Britain 段｜浅色带斑点型与黑色型均属桦尺蛾。
+- 同一家系与繁殖｜Heredity [Linkage map of the peppered moth](https://pmc.ncbi.nlm.nih.gov/articles/PMC3668655/) 的 family no. 16 段与[同一家系早期报告](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878321/)摘要｜浅色雌蛾和杂合黑色雄蛾可有后代，回交记录与同一家系出现两种色型相符。

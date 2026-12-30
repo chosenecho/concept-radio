@@ -1,0 +1,1 @@
+电阻发热｜[OpenStax，University Physics Vol.2，第9章小结 §9.5](https://openstax.org/books/university-physics-volume-2/pages/9-summary)和[弗吉尼亚大学，PHYS632，Power dissipation resistors，第16页](https://galileo.phys.virginia.edu/classes/632.ral5q.summer06/Lecture1-16_Powerpoints/lecture_6_mat/PHYS632_C6_26_Cur_Resist.pdf#page=16)｜稳恒直流与固定电阻下 Q = I²Rt，时长均60 s，热量比 (5 A ÷ 10 A)² = 25/100 = 1/4。

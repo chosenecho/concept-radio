@@ -1,0 +1,8 @@
+{
+  "id": "CR-0581",
+  "title": "功率温度系数",
+  "review": {
+    "script": "0e63cc96d52de14f5599d592deb4dda6ccf1e1aa785a069a3e50060c46f0c501",
+    "final": "34dc887aff9cae85ca4cdf715e156d21ee086f50b87f6caa0613469212ca8cc7"
+  }
+}

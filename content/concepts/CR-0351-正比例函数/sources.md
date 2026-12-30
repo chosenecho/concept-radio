@@ -1,0 +1,2 @@
+固定非零倍数｜[Wolfram MathWorld《Directly Proportional》](https://mathworld.wolfram.com/DirectlyProportional.html) 首段及 [Rod Pierce《Directly Proportional and Inversely Proportional》](https://www.mathsisfun.com/algebra/directly-inversely-proportional.html) Constant of Proportionality｜正比例关系为 y＝kx，k 非零。
+恒流注水｜[OpenStax《College Physics》12.1](https://pressbooks.bccampus.ca/collegephysics/chapter/flow-rate-and-its-relation-to-velocity/) 图一前定义｜流量每分钟 3 升，2 分钟和 4 分钟分别注入 6 升和 12 升。

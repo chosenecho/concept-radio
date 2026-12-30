@@ -1,0 +1,1 @@
+对应距离同倍变化｜[AMSI《Scale Drawings and Similarity》](https://www.amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html) 放缩与形状及 [Wolfram MathWorld《Similar》](https://mathworld.wolfram.com/Similar.html) 首段｜原样放大时所有对应距离的比相等。本例竖向为 10÷8＝1.25 倍，横向为 12÷12＝1 倍。上下各裁去 1 厘米后高度为 10−1−1＝8 厘米。

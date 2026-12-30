@@ -1,0 +1,2 @@
+- 花色与采蜜回报｜Grüter 等 [Flower constancy in honey bee workers depends on ecologically realistic rewards](https://pubmed.ncbi.nlm.nih.gov/21430217/) 摘要｜在所考察的回报范围内，蓝色或黄色与较高回报关联时，工蜂更常连续选择该色。
+- 选择可改变｜Insects 2025 [Honey Bee Foraging Decisions Are Shaped by Floral Trait Distinctiveness and Perception of Gains or Losses](https://www.mdpi.com/2075-4450/16/9/884) 摘要｜回报下降和颜色可辨程度影响之后的选择，原有偏好可以调整。

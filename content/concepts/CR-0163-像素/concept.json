@@ -2,6 +2,8 @@
   "id": "CR-0163",
   "title": "像素",
   "review": {
-    "reading": "db566c54f42f7ceb64df26d9d60ca6d888521451c75b1aa8af9dfd6bb6a71e03"
+    "script": "23b7359dfc54e1188bd4849915f524818bdc14872bfa8754d20f21194dc4207a",
+    "reading": "db566c54f42f7ceb64df26d9d60ca6d888521451c75b1aa8af9dfd6bb6a71e03",
+    "final": "cc9b0c626724017dde0f489470f4f7f7c11a413321ac45b0d78328664aed7f1a"
   }
 }

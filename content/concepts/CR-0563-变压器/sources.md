@@ -1,0 +1,1 @@
+双绕组互感｜[美国能源部，DOE-HDBK-1011/4-92，Transformer Theory Summary，PDF第60页](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf#page=60)与[OpenStax，University Physics Vol.2，§15.6 Transformers，铁芯磁通段](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers)｜共铁芯双绕组，穿过次级的磁通变化产生感应电压，闭合负载回路才有负载电流。

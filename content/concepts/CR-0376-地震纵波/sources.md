@@ -1,0 +1,1 @@
+纵波沿传播方向交替压缩、拉伸，通常最先到台｜USGS《The Science of Earthquakes》How can scientists tell where the earthquake happened? 图注及正文 https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes 和 BGS《How are earthquakes detected?》Seismic waves 表 P 行 https://www.bgs.ac.uk/discovering-geology/earth-hazards/earthquakes/how-are-earthquakes-detected/ ｜普通地壳岩石中的直达纵波，竖直上行为本例条件。

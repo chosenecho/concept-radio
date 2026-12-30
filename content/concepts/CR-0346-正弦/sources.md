@@ -1,0 +1,2 @@
+定角边比及正弦求高｜[AMSI《Introductory Trigonometry》](https://www.amsi.org.au/teacher_modules/Introductory_trigonometry.html) Content、Special Angles 例 a、Finding Angles 与 [Rod Pierce《Finding a Side in a Right Triangle》](https://www.mathsisfun.com/algebra/trig-finding-side-right-triangle.html) 正弦公式｜同一锐角的对边与斜边之比不变。
+特殊角值｜[Wolfram MathWorld《Trigonometry Angles》](https://mathworld.wolfram.com/TrigonometryAngles.html) 30° 行｜4 米 × sin30°＝4 米 × 1/2＝2 米。

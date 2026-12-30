@@ -1,0 +1,2 @@
+- 同期、同地、同种｜宾州州立大学 [Organisms and Their Environment](https://ecosystems.psu.edu/outreach/youth/sftrc/lesson-plans/wildlife/k-5/organisms) 的 Populations 段｜种群包括同地同期生活的该物种全部个体。
+- 空间边界与繁殖联系｜OpenStax [Biology, The Scope of Ecology](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/the-scope-of-ecology/) 的 Population Ecology 节｜同种个体共同生活、繁殖，种群范围可有自然或人工边界。

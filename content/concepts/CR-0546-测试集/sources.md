@@ -1,0 +1,1 @@
+独立测试与准确率｜Google《Machine Learning Crash Course》Dividing datasets 中 representative、duplicates 段，scikit-learn《Common pitfalls》§12.2 Data leakage 和《accuracy_score》返回值说明｜留出独立且有代表性的测试样本，定型后对比预测和标签，准确率是分类正确的样本比例。

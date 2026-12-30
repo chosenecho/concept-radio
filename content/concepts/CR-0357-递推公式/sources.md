@@ -1,0 +1,1 @@
+递推关系与初始项｜[Wolfram MathWorld《Recurrence Relation》](https://mathworld.wolfram.com/RecurrenceRelation.html) 首段、[《Arithmetic Series》](https://mathworld.wolfram.com/ArithmeticSeries.html) 式一及 [Rod Pierce《Sequences》](https://www.mathsisfun.com/algebra/sequences-series.html) Fibonacci Sequence 节末递推公式与初值｜本例用上一项加 2，11＋2＝13，13＋2＝15，15＋2＝17，单位为座。

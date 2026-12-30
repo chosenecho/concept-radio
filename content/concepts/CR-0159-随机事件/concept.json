@@ -2,6 +2,8 @@
   "id": "CR-0159",
   "title": "随机事件",
   "review": {
-    "reading": "9eb5bd998119d7acf740a8b89ba77b87af1572d95dfe0987d0f3842fd985d000"
+    "script": "0a5f7ee01ea485a5e2f68fc1f7eaf2962a17c7ed38d4e073871c3440e6a94dcf",
+    "reading": "9eb5bd998119d7acf740a8b89ba77b87af1572d95dfe0987d0f3842fd985d000",
+    "final": "b1348c4cc082be2ac62beead6469fbeaf154dade3b6e5a81b3820617235bb08a"
   }
 }

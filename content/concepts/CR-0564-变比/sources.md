@@ -1,0 +1,1 @@
+空载电压比与匝数｜[重庆大学，第二章变压器，§2.2 第21页，变压器的电压比及变压原理](https://www.cee.cqu.edu.cn/__local/2/38/EC/BD8BBD5483DD926951EA2B95668_AF57B00F_1515C9.pdf#page=21)及[OpenStax，University Physics Vol.2，§15.6 Transformers，理想变压器](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers)｜每匝交链同一磁通，取一次侧除以空载二次侧的电压有效值之比。送端匝数比1/10，输出为输入10倍，受端匝数比10，输出为其输入1/10。

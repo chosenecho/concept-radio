@@ -1,0 +1,3 @@
+地点与遮挡｜NASA [Moon Essentials: Parallax](https://science.nasa.gov/svs/moon-essentials-parallax/) 开头，OpenStax [Astronomy 2e, 4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon) 首段及图4.21｜月球近，观测地点改变使其相对太阳的视位置改变。
+
+两地实况｜北京日报孙乐琪 [“金环日食”6月21日凌空 中国境内再现同样奇观需十年后](https://www.beijing.gov.cn/ywdt/gzdt/202006/t20200622_1929933.html) 北京天文馆朱进说明段，央广网张佳琪 [夏至日遇上“金边日食” 北京地区可观测到“日偏食”](https://news.cnr.cn/dj/20200621/t20200621_525138932.shtml) 首段及照片说明，西藏自治区文化和旅游厅转载中国西藏网 [西藏阿里：全力做好日环食观测直播气象保障服务](https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202006/t20200622_158260.html) 首段｜2020年6月21日，阿里部分地区在环食带内，北京仅可见偏食。

@@ -1,0 +1,1 @@
+结合层的热弯曲方向｜[OpenStax，University Physics Vol.2，§1.3 图1.6](https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion)及[亚利桑那州立大学，Bimetallic strip，Description](https://pirt.asu.edu/demos/4A30.10)｜起初等长、升温相同、接合面无相对滑动，膨胀较大的材料在外弧。断路器应用见[施耐德，What Is a Circuit Breaker，Thermal trip](https://www.se.com/us/en/work/featured-articles/what-is-a-circuit-breaker/)。

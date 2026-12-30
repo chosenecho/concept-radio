@@ -1,0 +1,1 @@
+两锐角互余｜[Wolfram MathWorld《Complementary Angles》](https://mathworld.wolfram.com/ComplementaryAngles.html) 前两段及 [Rod Pierce《Complementary Angles》](https://www.mathsisfun.com/geometry/complementary-angles.html) Right triangle｜平面三角形内角和扣除直角后余 90°，60°＋30°＝70°＋20°＝90°。

@@ -2,6 +2,8 @@
   "id": "CR-0097",
   "title": "分子热运动",
   "review": {
-    "reading": "1e92806c964a46c6f96a7348a69808562ed2cc93a133e9efa566121fc8713e8c"
+    "script": "c7e9fc53c02a2323ccb296415094da0ceafba7976f2fd3dfcd838256ea6d30c7",
+    "reading": "1e92806c964a46c6f96a7348a69808562ed2cc93a133e9efa566121fc8713e8c",
+    "final": "da50b70fa687c7f2d6bfc768f7f1d9a0d4ea0f34b661dca5b7d2ee3b08ad0da2"
   }
 }

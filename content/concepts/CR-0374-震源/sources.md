@@ -1,0 +1,1 @@
+震源指起始位置，破裂可由一端向外扩展｜日本气象厅「震源域とは何ですか？」 https://www.jma.go.jp/jma/kishou/know/faq/faq7.html 和 Earle 11.1 图 11.1.2–4 及相邻说明 https://opentextbc.ca/physicalgeology2ed/chapter/11-1-what-is-an-earthquake/ ｜几十公里、先后数秒属假设情境，破裂区有面积，起点不必在中心。局部滑动改变邻区受力，只说可能接着滑动。

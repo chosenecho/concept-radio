@@ -1,0 +1,2 @@
+容量测量｜[麻省理工学院电动汽车团队，A Guide to Understanding Battery Specifications，第2页 Capacity or Nominal Capacity](https://mit.edu/evt/summary_battery_specifications.pdf#page=2)及[马里兰大学 CALCE，Testing，Charge/Discharge Cycling、Rate Capability](https://web.calce.umd.edu/batteries/testing.htm)｜规定温度、放电电流与放电终点，2000 mA × 5 h = 10000 mAh。
+两端电流｜[ADI，MAXREFDES1257，第2页 Boost Converter](https://www.analog.com/media/en/reference-design-documentation/reference-designs/maxrefdes1257.pdf#page=2)｜升压时输出侧平均电流小于输入侧。

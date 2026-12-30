@@ -1,0 +1,1 @@
+锈层不致密、漆膜破损后水氧可继续接触铁｜OpenStax Chemistry 2e §17.6 图17.16和相邻两段 https://openstax.org/books/chemistry-2e/pages/17-6-corrosion ，伊利诺伊大学 Physics Van, Effects of Rust，flaky powder 与 moisture 段 https://van.physics.illinois.edu/ask/listing/494 。限普通裸铁或碳钢潮湿暴露、未重新涂装。

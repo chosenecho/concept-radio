@@ -1,0 +1,1 @@
+固定电阻放电｜[OpenStax，University Physics Vol.2，§10.5 RC Circuits，图10.38和放电段](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits)与[南卫理公会大学，Worksheet 7，RC时间常数](https://www.physics.smu.edu/tneumann/110X_Summer2025/intro/1106/worksheet7/)｜τ = RC = 10000 Ω × 100 × 10⁻⁶ F = 1 s。10 V × exp(−1) ≈ 3.679 V，剩36.79%。改为20000 Ω后同电压电流减半，τ = 2 s。

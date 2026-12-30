@@ -1,0 +1,2 @@
+- 帝王蝶幼虫的食物｜亚利桑那州立大学 [Monarch Life Cycle](https://askabiologist.asu.edu/monarch-life-cycle) 的 Egg、Larva 段｜常先食卵壳再吃叶，随取食长大。
+- 取食与化蛹前变化｜[Alabama Butterfly Atlas, Life Cycle](https://alabama.butterflyatlas.usf.edu/lifecycle) 的 pre-pupal phase 段及 Monarch Joint Venture [Life Cycle](https://monarchjointventure.org/monarch-biology/life-cycle/) 总述｜幼虫末龄停止进食，常离开取食处另找位置化蛹。

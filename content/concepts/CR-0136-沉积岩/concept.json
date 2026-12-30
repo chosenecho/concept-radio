@@ -2,6 +2,8 @@
   "id": "CR-0136",
   "title": "沉积岩",
   "review": {
-    "reading": "d22308d5b33dea7291a05d60e31dfdebfc981bc008c58361c090c0ceaf2daad2"
+    "script": "d077bcb0219228b87f7d3261f191700ed70f11237f5432667cb93fe440f0311d",
+    "reading": "d22308d5b33dea7291a05d60e31dfdebfc981bc008c58361c090c0ceaf2daad2",
+    "final": "c5bfae568085b4c027190b5bf596ec28e22f6754e96d1b6c0f56bbdc4b74e65f"
   }
 }

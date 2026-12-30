@@ -1,0 +1,3 @@
+- 地区常驻｜东莞市林业局[《身边的林业》](https://lyj.dg.gov.cn/mhlh/content/post_4302915.html)留鸟段及北京青年报[《迁徙季，这些名词了解一下》](https://www.bjcc.gov.cn/article/600469559.html)留鸟段｜常年在同一地区活动，麻雀是常见例子。
+- 物种及地区差异｜英国鸟类学信托 [Tree Sparrow](https://www.bto.org/learn/about-birds/birdfacts/tree-sparrow) 概述｜树麻雀常在农田边缘活动，也有个体季节移动记录。
+- 个体辨认｜美国地质调查局 [Federal Bands](https://www.usgs.gov/labs/bird-banding-laboratory/science/science-topics/federal-bands) 首段｜唯一编号可识别不同个体。

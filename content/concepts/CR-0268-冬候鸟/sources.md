@@ -1,0 +1,3 @@
+- 越冬地与繁殖地｜吉林省林草局[《吉林湿地》白鹤条](https://jllc.jl.gov.cn/ztzl/jlsd/jlsd_sdxc/sdxc_sddw/)｜白鹤在鄱阳湖越冬，次年春季返回西伯利亚。
+- 食物｜国家林草局刊载[《白鹤“口粮”刺苦草在鄱阳湖野外培育取得进展》](https://www.forestry.gov.cn/c/www/dzbhdt/531580.jhtml)｜水生植物块茎是鄱阳湖白鹤的重要越冬食物。
+- 水深限制｜Animals 2024 [Response of Siberian Cranes to Hydrological Changes](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10812764/fullTextXML) 引言与 Criteria for Evaluating Factor Classification｜浅水适合觅食，深水使白鹤难以触及食物。

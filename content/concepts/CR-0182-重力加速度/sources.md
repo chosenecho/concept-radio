@@ -1,0 +1,1 @@
+重力加速度的量值和方向｜[OpenStax §3.5 Free Fall 重力加速度取值段](https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall) 与 [NASA Glenn Ballistic Flight Equations，Motion 中 V=V₀−gt](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ballistic-flight-equations/)｜近地短距离忽略地点差异，真空管可下落距离须大于19.6米。向下为正，g约9.8米每二次方秒，从静止起1秒、2秒末速度约9.8、19.6米每秒。预期答：每秒向下的速度增加约每秒九点八米。

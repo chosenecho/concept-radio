@@ -1,0 +1,1 @@
+胶束为表活聚集体，与分散的分子共存｜IUPAC Gold Book, micelle https://goldbook.iupac.org/terms/view/M03889 。达到一定浓度在水中形成，尾向内头向外｜ETH Zürich, Lecture 3 Surfactant Science 图3.2及相邻段 https://ethz.ch/content/dam/ethz/special-interest/chab/icb/shih-lab-dam/documents/IEM-lecture/Lecture_03.pdf#page=7 ，Science in School 图二 https://scienceinschool.web.cern.ch/article/2012/soap/ 。限水溶液常见球形胶束，成团不需要油滴，也未声称全部分子成团。

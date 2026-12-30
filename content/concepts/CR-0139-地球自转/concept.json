@@ -2,6 +2,8 @@
   "id": "CR-0139",
   "title": "地球自转",
   "review": {
-    "reading": "4396ab2a6d327bed254055b63c02918dc18f2263ae8b3e06a9d5f462c6c7da83"
+    "script": "05bd6d53509f93d2bc67a28d1da1648081e305c5b755f43a680e746905b9589f",
+    "reading": "4396ab2a6d327bed254055b63c02918dc18f2263ae8b3e06a9d5f462c6c7da83",
+    "final": "949e9e2c501c7284dd270d65cba57ab150769ca46fd1d80a163a169554e91ce4"
   }
 }

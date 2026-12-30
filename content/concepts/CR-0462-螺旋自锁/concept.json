@@ -1,0 +1,8 @@
+{
+  "id": "CR-0462",
+  "title": "螺旋自锁",
+  "review": {
+    "script": "f416391ae2eaef635fc1deeedb0c2045eea579ba80afb113b29f1d1d2815b472",
+    "final": "b5873ca92fc03609c35d3c390c9f858801225cd5fff8de1966e117eee9a64539"
+  }
+}

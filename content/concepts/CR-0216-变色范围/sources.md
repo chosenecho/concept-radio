@@ -1,0 +1,1 @@
+变色范围、混色与甲基橙的两种形态｜OpenStax Chemistry 2e §14.7 Acid-Base Indicators 图14.19之前甲基橙、颜色与比例段 https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations ；Jim Clark, Chemguide Acid-Base Indicators, Methyl orange 及平衡段 https://www.chemguide.co.uk/physical/acidbaseeqia/indicators.html 。限定甲基橙在通常变色区间的两形态近似，不把中间色等同于中性。

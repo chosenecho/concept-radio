@@ -1,0 +1,1 @@
+毛束偏转与神经放电｜UTHealth Houston《Neuroscience Online》II.12 图12.1、12.5、12.6，Casey L. Henley《Foundations of Neuroscience》§29 Transduction，Cochlea.eu《IHCs: physiology》Acoustic stimulation 段｜毛束朝较长一侧偏转使阳离子内流，去极化促进递质释放，听神经纤维产生动作电位。

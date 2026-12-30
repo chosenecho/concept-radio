@@ -1,0 +1,2 @@
+逆温是某一层内气温随高度上升，暖空气可移到原有冷空气上方｜英国气象局《What is a temperature inversion?》首两段 https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/temperature-inversion 和美国国家气象局路易维尔站《What is a temperature inversion?》成因段 https://www.weather.gov/lmk/inversion ｜只讲暖空气移入这一种成因，零下二度、零上三度是气球假设读数，逆温无需跨过零度。
+冷暖空气密度与暖空气爬升｜美国大学大气研究联盟 UCAR《Weather Fronts》Cold Front、Warm Front https://scied.ucar.edu/learning-zone/how-weather-works/weather-fronts 和宾州州立大学 METEO 3《Types of Winter Precipitation》overrunning 剖面段 https://courses.ems.psu.edu/meteo3/node/2017 ｜比较相近气压，抬升不等于空气团自身升温。

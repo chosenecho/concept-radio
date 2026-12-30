@@ -1,0 +1,1 @@
+从不同对象中有序选取且不重复｜[Mississippi College《Permutations》](https://math.mc.edu/travis/mathbook/HTML/Permutations.html) 定理 3.3.2 与 [Whitman College《Combinatorics and Graph Theory》§1.2](https://www.whitman.edu/mathematics/cgt_online/book/section01.02.html) 例 1.2.2｜从左到右枚举 AB、AC、AD、BA、BC、BD、CA、CB、CD、DA、DB、DC，共 4×3＝12 种。

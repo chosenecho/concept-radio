@@ -1,0 +1,3 @@
+- 参照方向｜北卡罗来纳州立大学 [The Honey Bee Dance Language](https://content.ces.ncsu.edu/honey-bee-dance-language) 的 Direction 节｜竖直巢脾向上指向太阳方位，向下指向相反方位，日内随太阳位置改变。
+- 相对角转换｜亚利桑那州立大学 [Bee Waggle Dance](https://askabiologist.asu.edu/games-sims/bee-dance-game/introduction.html) 的 Direction 节｜相对竖直向上的角度，对应巢外相对太阳的方位角。
+- 方位复核｜太阳在东时偏转零度指向东，太阳在西时相反方向仍为东。

@@ -1,0 +1,1 @@
+载流限度及热损伤｜[美国国家标准与技术研究院，OSAC Lexicon，Overload](https://www.nist.gov/glossary-term/28691)、[密歇根州立大学，College Physics II，Thermal Hazards](https://openbooks.lib.msu.edu/collegephysics2/chapter/electric-hazards-and-the-human-body-2/)与[OpenStax，第9章小结 §9.5](https://openstax.org/books/university-physics-volume-2/pages/9-summary)｜长期超过导线载流量可能导致危险过热，给定电阻发热功率为 I²R，发热超过散热则升温。

@@ -2,6 +2,8 @@
   "id": "CR-0082",
   "title": "动滑轮",
   "review": {
-    "reading": "94b1a4a302f19f0ee5b9cc36710413554e94c7e25bd35d8be85d7b9b82b03b46"
+    "script": "c09592bcea4a84bd068c26035b6c8586c701b162733e45fc292cb31b6d97b5dd",
+    "reading": "94b1a4a302f19f0ee5b9cc36710413554e94c7e25bd35d8be85d7b9b82b03b46",
+    "final": "fa90625435835978edb094cde9fd6909b4509dd505758f6c54f2e55fbb3eb7bf"
   }
 }

@@ -1,0 +1,1 @@
+空穴的等效电荷与运动｜[麻省理工学院，3.024 Lecture 16，第4页](https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/MIT3_024S13_2012lec16.pdf#page=4)及[密歇根大学，EECS 320，How Do Holes Move，第12页](https://www.eecs.umich.edu/courses/eecs320/f00/bk7ch03.pdf#page=12)｜价带中的空位表现为带一个正元电荷的载流子，运动方向与相邻电子补位方向相反。

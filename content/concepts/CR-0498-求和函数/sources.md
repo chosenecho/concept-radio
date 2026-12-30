@@ -1,0 +1,1 @@
+求和函数忽略区域内的空白格｜[LibreOffice《SUM》](https://help.libreoffice.org/latest/en-US/text/scalc/01/func_sum.html) Syntax 后 empty cell 说明，[Exceljet《Excel SUM function》](https://exceljet.net/functions/sum-function) Notes，[Microsoft《SUM function》](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89) 开头 A2:A10 范围例｜显式给定区域后，空白不截断后续数值的求和。

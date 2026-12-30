@@ -1,0 +1,1 @@
+气血屏障的薄侧层次｜Virginia Tech《Pulmonary Physiology for Pre-Clinical Students》第1章图1.1及 Primary Objective: Gas Exchange，俄勒冈州立大学《Anatomy & Physiology 2e》§22.1 alveolar cells 段，MSD 手册《Exchanging Oxygen and Carbon Dioxide》开篇｜肺泡表面覆液，薄处氧依次穿过肺泡上皮、薄基膜、毛细血管内皮进入血液。

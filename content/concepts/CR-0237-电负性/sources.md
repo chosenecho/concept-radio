@@ -1,0 +1,1 @@
+成键吸电子倾向与共用电子偏移｜OpenStax Chemistry 2e §7.2 Electronegativity 定义 https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding ，UCLA Illustrated Glossary of Organic Chemistry, Polar 水的例子 https://www.chem.ucla.edu/~harding/IGOC/P/polar.html ，亚利桑那大学 Chemistry Tutorial 电负性和电子分布段 https://biology.arizona.edu/biochemistry/tutorials/chemistry/page3.html 。限水分子氧氢键的电子分布，部分电荷不等于整电子转移。

@@ -2,6 +2,8 @@
   "id": "CR-0077",
   "title": "阿基米德原理",
   "review": {
-    "reading": "7637c44a2d7db184fa1a1213f204efad4b5f9b17f7ced24022c2919f40c0fdac"
+    "script": "3e2201ab98708721d1eb245a3e5e68522cebcb0de28bd29acf46a550a0879606",
+    "reading": "7637c44a2d7db184fa1a1213f204efad4b5f9b17f7ced24022c2919f40c0fdac",
+    "final": "a393aed8ef309dbff31190c3ec6bb312d82d841a877641e4bb89757036b2676e"
   }
 }

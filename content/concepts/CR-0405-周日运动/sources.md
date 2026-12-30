@@ -1,0 +1,1 @@
+地球自转与星轨｜OpenStax [Astronomy 2e, 2.1 The Sky Above](https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above) 图2.3、图2.4长曝光图注，NASA [What is the North Star and How Do You Find It?](https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/) 的 Polaris is located 段｜随地面转动的相机记录恒星绕天极的视运动，长曝光积成弧线。

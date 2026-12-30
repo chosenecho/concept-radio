@@ -1,0 +1,1 @@
+氢键供受体与方向｜IUPAC Gold Book, hydrogen bond https://goldbook.iupac.org/terms/view/HT07050 ，普渡大学 Hydrogen Bonding 水分子示意 https://www.chem.purdue.edu/gchelp/liquids/hbond.html 。运动中形成和断开｜Yale Teachers Institute 16.04.01 Water and Life & Phase Changes of Water 液态段 https://teachersinstitute.yale.edu/curriculum/units/2016/4/16.04.01/3 。取液态水中典型氧氢间氢键，方向和距离合宜时形成，保留分子内部氧氢共价键。

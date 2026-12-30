@@ -1,0 +1,2 @@
+融化层是固态降水融化的高度区间｜NOAA WDTD《Height of Bright Band Top & Bottom》Product Creation https://vlab.noaa.gov/web/wdtd/-/height-of-bright-band-top-bottom 和宾州州立大学 METEO 3《Types of Winter Precipitation》暖层及末段暖锋剖面说明 https://courses.ems.psu.edu/meteo3/node/2017 ｜定义按发生融化的区间，不把整层零上空气都叫融化层。
+融化需热量，暖层越暖、越厚越有利于完全融化｜美国国家气象局路易维尔站《Determining Winter Precipitation Type》Freezing Rain、Sleet、Melting 段 https://www.weather.gov/lmk/winter-precip 和宾州州立大学上述暖层剖面说明 ｜湿润空气中比较同样大小雪花，边缘先融见英国气象局《Snow》 https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/snow 。不设统一厚度门槛。

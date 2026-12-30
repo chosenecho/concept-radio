@@ -1,0 +1,1 @@
+单位新增面积所需界面功｜IUPAC Gold Book, surface tension https://goldbook.iupac.org/terms/view/S06192 、surface work https://goldbook.iupac.org/terms/view/S06193 ，同温可逆扩展口径。降低张力促进破滴｜Pieter Walstra, Principles of Emulsion Formation，印刷页77摘要 https://pure.tue.nl/ws/portalfiles/portal/4399621/361680.pdf#page=84 。相同油量、近球形油滴，其他条件相近，表活能及时吸附；搅动做功仅一部分用于扩大界面。

@@ -1,0 +1,2 @@
+一次项与常数项｜[AMSI《Introduction to Coordinate Geometry》](https://www.amsi.org.au/teacher_modules/Introduction_to_coordinate_geometry.html) The equation y = mx + c 与 [Wolfram MathWorld《Polynomial Degree》](https://mathworld.wolfram.com/PolynomialDegree.html) 首段｜次数为一要求一次项系数非零，常数项可为零。
+水量验算｜[OpenStax《College Physics》12.1](https://pressbooks.bccampus.ca/collegephysics/chapter/flow-rate-and-its-relation-to-velocity/) 图一前定义｜每分钟 3 升，2 分钟后 3×2＋5＝11 升，4 分钟后 3×4＋5＝17 升。

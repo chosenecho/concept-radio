@@ -91,6 +91,7 @@
   --tp-28-soft: light-dark(rgba(29, 105, 159, 0.1), rgba(144, 205, 249, 0.13));
   --tp-29-ink: light-dark(#c22429, #f99094);
   --tp-29-soft: light-dark(rgba(194, 36, 41, 0.1), rgba(249, 144, 148, 0.13));
+  --symbol-tint: 11%;
 
   /* Shared radii & motion */
   --space-1: 4px;

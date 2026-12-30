@@ -1,0 +1,2 @@
+能量收支｜[OpenStax，Concepts of Biology，§4.1 热力学第一定律](https://openstax.org/books/concepts-biology/pages/4-1-energy-and-metabolism)｜能量在传递和形式转化中守恒。
+损耗范围｜[Anker，Where Does the Energy Go，Power Bank Circuit Loss 与 Device Charging Loss](https://service.anker.com/eu/article-description/Why-is-the-Rated-Capacity-of-Power-Banks-Lower-Than-Expected)及[小米 PB100DPD-IN，Cell Capacity](https://www.mi.com/in/product/xiaomi-power-bank-4i-10000mah/specs/)｜37 Wh 为实例规格量级。假设实际从电芯端放出37 Wh、全程合计损失7 Wh，则净存37 − 7 = 30 Wh。30 ÷ 20 = 1.5，首次充满后还可存10 Wh。

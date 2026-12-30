@@ -1,0 +1,1 @@
+抽水与发电循环｜[美国能源部，How Pumped Storage Hydropower Works，双水库工作过程](https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works)及[抚顺市政府，辽宁清原抽水蓄能电站，电网剩余电能转化为势能段](https://www.fushun.gov.cn/zwgk/002003/20231211/4405bcbc-4f8f-49ef-bd08-58f176a260b2.html)｜电驱水泵提升水位储存重力势能，放水驱动水轮发电机组。

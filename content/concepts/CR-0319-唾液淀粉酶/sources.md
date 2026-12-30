@@ -1,0 +1,1 @@
+口腔分解淀粉与甜味｜夏威夷大学《Human Nutrition: 2020 Edition》第4章 Digestion and Absorption of Carbohydrates 口腔消化段，俄勒冈州立大学《Anatomy & Physiology 2e》§23.3、§23.7 表23.8，IUBMB 酶分类 EC 3.2.1.1 Reaction｜咀嚼使淀粉与唾液混合，唾液淀粉酶水解糖链内部部分连接，生成物包括有甜味的麦芽糖。

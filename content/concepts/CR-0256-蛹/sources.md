@@ -1,0 +1,2 @@
+- 翅和飞行肌发育｜Monarch Joint Venture [Growth and Development](https://monarchjointventure.org/monarch-biology/growth-and-development) 的 Larva、Pupa 段及 [Life Cycle](https://monarchjointventure.org/monarch-biology/life-cycle/) 的 Pupa 段｜幼虫体内已有形成翅的细胞团，蛹期翅与肌肉发育，末期鳞片显色。
+- 观察翅纹与展翅｜[Alabama Butterfly Atlas, Life Cycle](https://alabama.butterflyatlas.usf.edu/lifecycle) 的 Chrysalis 及成蝶出蛹段｜近羽化时可隔蛹壳见翅，出蛹后展开。

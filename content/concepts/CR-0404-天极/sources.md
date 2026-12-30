@@ -1,0 +1,1 @@
+地轴与天极｜OpenStax [Astronomy 2e, 2.1 The Sky Above](https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above) 的 Celestial Poles and Celestial Equator、图2.5a，内布拉斯加大学林肯分校 NAAP [Celestial Equatorial Coordinate System](https://astro.unl.edu/naap/motion1/cec_units.html) 的 Declination – Celestial Equator｜地球自转轴分别指向南北天极。在地理北极，北天极在天顶，南天极在天底。

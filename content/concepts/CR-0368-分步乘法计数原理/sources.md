@@ -1,0 +1,1 @@
+每个前项选择都有相同数量的后续选择｜[Oscar Levin《Discrete Mathematics: An Open Introduction》§1.1](https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html) Multiplicative Principle 和 [Whitman College《Combinatorics and Graph Theory》§1.2](https://www.whitman.edu/mathematics/cgt_online/book/section01.02.html) 两枚骰子例｜红队 A、B 与蓝队 C、D、E 可配成 AC、AD、AE、BC、BD、BE，2×3＝6 种。

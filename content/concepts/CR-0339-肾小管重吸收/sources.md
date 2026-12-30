@@ -1,0 +1,1 @@
+近端小管转运及水的渗透｜俄勒冈州立大学《Anatomy & Physiology 2e》表25.3、图25.5.2，TeachMePhysiology《The Proximal Convoluted Tubule》Water 段及《Water Filtration and Reabsorption》PCT 段｜近端通常收回约三分之二的滤过水，钠等溶质转运形成局部渗透梯度，水随之被动移出，回到管周血管。

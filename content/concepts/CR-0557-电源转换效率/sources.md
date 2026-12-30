@@ -1,0 +1,2 @@
+效率定义｜[田纳西大学，Power Electronics，效率公式](https://potenntial.eecs.utk.edu/About/PowerElectronics.php)｜输出功率除以输入功率，统计同一时段的能量比得整体效率。
+损耗来源｜[ADI，An Efficiency Primer for Switch-Mode, DC-DC Converter Power Supplies，Switching Component Losses](https://www.analog.com/en/resources/technical-articles/an-efficiency-primer-for-switchmode-dcdc-converter-power-supplies.html)与[德州仪器，How to Design a Boost Converter Using the LM5156，第7页电感和开关选型](https://www.ti.com/lit/an/snva941a/snva941a.pdf#page=7)｜核实导通和切换损耗。9 Wh ÷ 10 Wh = 90%，10 Wh − 9 Wh = 1 Wh。

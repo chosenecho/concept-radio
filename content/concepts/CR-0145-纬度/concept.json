@@ -2,6 +2,8 @@
   "id": "CR-0145",
   "title": "纬度",
   "review": {
-    "reading": "14fd04b72dca4aa2caaa941a7ff9bac9a3a6b4da825d37697b4ff32dd3b7f39d"
+    "script": "daa198cea1296d6b7c68c17084f93e0b1f86c30aee905d51004f0181dcdad596",
+    "reading": "14fd04b72dca4aa2caaa941a7ff9bac9a3a6b4da825d37697b4ff32dd3b7f39d",
+    "final": "ea408d4e2df28ce182e865a43eb397ed5a46d8269781d1f61f8a769a34f63afb"
   }
 }

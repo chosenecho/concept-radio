@@ -1,0 +1,1 @@
+读数同氢离子活度的负常用对数关系｜USGS Measurement of pH 第10页定义及稀水和高离子强度水的对比 https://pubs.usgs.gov/tm/09/a6.4/tm9a6.4.pdf#page=10 ；OpenStax Chemistry 2e §14.2 pH and pOH 开头 p-function 和水合氢离子浓度式 https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh 。严格对应活度，足够稀的水溶液才用摩尔浓度近似。验算读数四、五、三分别约为 10⁻⁴、10⁻⁵、10⁻³ 摩尔每升，四比五为十，三比五为百。

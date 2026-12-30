@@ -1,0 +1,1 @@
+主动脉瓣启闭与反向流动｜俄勒冈州立大学《Anatomy & Physiology 2e》§19.3 Ventricular Diastole，Klabunde《CV Physiology》Cardiac Cycle 第5期开篇 small backflow，美国 NHLBI《How Blood Flows through the Heart》aortic valve 项｜左室压力下降后主动脉侧相对高压，关闭时伴短暂少量回流，瓣叶贴合阻止大量倒流。

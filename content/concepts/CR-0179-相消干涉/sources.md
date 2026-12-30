@@ -1,0 +1,1 @@
+完全相消的幅度和相位条件｜[OpenStax §16.5 图16.21及式前后](https://openstax.org/books/university-physics-volume-1/pages/16-5-interference-of-waves) 与 [西蒙菲莎大学 Cancellation 首两段](https://www.sfu.ca/sonic-studio-webdav/handbook/Cancellation.html)｜线性条件下只论两同频纯音在同一接收点的声压。反相时剩余幅度为两幅度差的绝对值，等幅才为零，不推及全空间。预期答：耳边两音等幅、相位错开半个周期，时时一正一负大小相等，合声压才持续为零。

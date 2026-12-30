@@ -1,0 +1,1 @@
+多感觉整合形成风味｜美国 NIDCD《Taste Disorders》flavor 与 aromas 段，UTHealth Houston《Neuroscience Online》II.9 图9.1前文，耶鲁大学《Yale team charts flavor’s favored flow》糖果例，Henley《Foundations of Neuroscience》图33.4｜进食中味觉、嗅觉及质地等共同形成风味，鼻后香气有助区分甜度相同的糖果。

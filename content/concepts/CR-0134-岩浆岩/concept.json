@@ -2,6 +2,8 @@
   "id": "CR-0134",
   "title": "岩浆岩",
   "review": {
-    "reading": "fa80182bf2a285a0cbf6ca9d65b2c25a8b208e2f9e795d31c6e30ce558e76099"
+    "script": "f2766001090488e41eec9fc7b7522a79bc66db84f92a741abaea0f42aa965e57",
+    "reading": "fa80182bf2a285a0cbf6ca9d65b2c25a8b208e2f9e795d31c6e30ce558e76099",
+    "final": "debd2dacb5e96ef77a2e82990e536ea70f6e06f388150930bd709be5a59e3fbe"
   }
 }

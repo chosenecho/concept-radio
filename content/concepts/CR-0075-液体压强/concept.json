@@ -2,6 +2,8 @@
   "id": "CR-0075",
   "title": "液体压强",
   "review": {
-    "reading": "17f64c4a75ffa95d51da11acb54fcf74a5af577a77c1e8a7ad9cc33a4541b3ff"
+    "script": "263525fc4338da1cc59c60bd593f369465cc783e5246d5f32ba698d8752f9c3f",
+    "reading": "17f64c4a75ffa95d51da11acb54fcf74a5af577a77c1e8a7ad9cc33a4541b3ff",
+    "final": "2d0bfc93a2fa72eb8587aa2b71fd0457cfff989ecdcac0e2a0c1571170e11507"
   }
 }

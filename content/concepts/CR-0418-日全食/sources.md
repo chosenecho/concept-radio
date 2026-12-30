@@ -1,0 +1,1 @@
+日冕的来源与显现｜NASA Space Place [What Is the Sun's Corona?](https://spaceplace.nasa.gov/sun-corona/en/) 开篇及全食照片说明，OpenStax [Astronomy 2e, 4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon) 图4.23与前段｜日冕为太阳最外层大气，向亮面以外延伸很远，平时光弱，全食阶段明亮日面被遮挡后可显出白色轮廓。

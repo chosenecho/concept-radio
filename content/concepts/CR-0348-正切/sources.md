@@ -1,0 +1,2 @@
+正切与高度｜[AMSI《Introductory Trigonometry》](https://www.amsi.org.au/teacher_modules/Introductory_trigonometry.html) The Tangent Ratio、练习二答案及 [Rod Pierce《Finding a Side in a Right Triangle》](https://www.mathsisfun.com/algebra/trig-finding-side-right-triangle.html) 正切公式｜对边除以邻边，故水平距离乘正切得高度。
+特殊角值｜[Wolfram MathWorld《Trigonometry Angles》](https://mathworld.wolfram.com/TrigonometryAngles.html) 45° 行｜2 米 × tan45°＝2 米，与等腰直角三角形两直角边等长相符。

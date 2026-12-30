@@ -1,0 +1,1 @@
+支气管分级及肺门位置例外｜Virginia Tech《Pulmonary Physiology for Pre-Clinical Students》第1章 The Bronchial Tree 图1.4，美国 NHLBI《The Respiratory System》bronchioles 段，TeachMeAnatomy《The Tracheobronchial Tree》Right main bronchus 项｜左右主支气管分支通向各肺叶、肺段，右上叶支气管可在入肺门前分出。

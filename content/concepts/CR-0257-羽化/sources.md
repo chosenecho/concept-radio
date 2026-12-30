@@ -1,0 +1,3 @@
+- 羽化与展翅｜亚利桑那州立大学 [Monarch Life Cycle](https://askabiologist.asu.edu/monarch-life-cycle) 的 Adult 段｜刚出蛹时翅小且皱，体液泵入翅脉后展开，硬化后飞行。
+- 体液与翅脉｜华盛顿州立大学 [What are butterfly wings made of?](https://askdruniverse.wsu.edu/2022/03/30/butterfly-wings-made/) 的 hemolymph 段｜血淋巴经翅脉流动支持展翅。
+- 附着位置｜[Alabama Butterfly Atlas, Life Cycle](https://alabama.butterflyatlas.usf.edu/lifecycle) 的 When the chrysalis splits 段｜出蛹后常附着旧蛹壳等待展翅和硬化。

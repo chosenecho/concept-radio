@@ -1,0 +1,1 @@
+平抛落地时间与水平初速度无关｜[OpenStax §4.3 式4.19至4.22、解题策略第2至3步](https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion) 与 [NASA Glenn Ballistic Flight Equations，Motion](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ballistic-flight-equations/)｜等半径球同高同时水平飞出到同一水平面，忽略空气和其他接触。取球心实际降高h，初始竖直速度为零，t=√(2h/g)与水平速度无关；x=v水平t，故水平射程比2∶1。预期答：两颗同时落地，快球只在水平方向多飞一倍。

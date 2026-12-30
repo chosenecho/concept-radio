@@ -1,0 +1,3 @@
+彗核成分与受热｜NASA [Comet Facts](https://science.nasa.gov/solar-system/comets/facts/) 的 Each comet has a frozen part 段，月球与行星研究所 [Sky Tellers - Meteors](https://www.lpi.usra.edu/education/skytellers/meteors/) 的 Comets as Meteoroid Sources｜彗核含冰、尘埃和岩石颗粒，靠近太阳受热。
+
+升华带尘与回落｜ESA [Exposed water ice detected on comet’s surface](https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Exposed_water_ice_detected_on_comet_s_surface) 的 Based on observations of the gas 及其后两段、insufficient velocity 段，Physics Today [Comets and the early solar system](https://physicstoday.aip.org/features/comets-and-the-early-solar-system) 的 Dust is initially pushed away 段｜升华气体能拖走夹杂的尘粒，速度不足时可回落。

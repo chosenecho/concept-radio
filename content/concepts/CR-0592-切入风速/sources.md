@@ -1,0 +1,1 @@
+起转与输出｜[科罗拉多州立大学，Colorado Wind for Schools，第20页](https://extension.colostate.edu/docs/energy/k12/wind-for-schools.pdf#page=20)、[Whitby 等，2021，第56页 Cut-in speed](https://tethys.pnnl.gov/sites/default/files/publications/Whitby-et-al-2021.pdf#page=56)及[佐治亚理工学院，Electric Motors，发电机负载反转矩段](https://physicsbook.gatech.edu/Motors_and_Generators)｜带载发电需要克服反转矩，部分机组切入前可空转。例中2 m/s低于假设切入值3 m/s。

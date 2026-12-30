@@ -1,0 +1,1 @@
+天球与方位投影｜OpenStax [Astronomy 2e, 2.1 The Sky Above](https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above) 的 The Celestial Sphere、图2.3及后文，内布拉斯加大学林肯分校 NAAP [Celestial Equatorial Coordinate System](https://astro.unl.edu/naap/motion1/cec_units.html) 的 The Celestial Sphere｜天体远近各异，视线方向可以投到同一假想球面。

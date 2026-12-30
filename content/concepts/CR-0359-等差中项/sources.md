@@ -1,0 +1,1 @@
+等差中项与两端平均数｜[Wolfram MathWorld《Arithmetic Progression》](https://mathworld.wolfram.com/ArithmeticProgression.html) 首段、[Rod Pierce《Arithmetic Sequences and Sums》](https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html) 首节及 [《How to Find the Mean》](https://www.mathsisfun.com/mean.html) 开头｜由 m−a＝b−m 得 m＝(a＋b)÷2。代入 (17＋21)÷2＝19 座，19−17＝21−19＝2 座。

@@ -1,0 +1,2 @@
+- 冠层光照与秋季红色｜威斯康星大学推广部 [Leaf Color Change in Autumn](https://hort.extension.wisc.edu/articles/leaf-color-change-autumn/) 的 Anthocyanins、Red pigments 段｜向阳叶往往更红，冠内阴处红色素少，原有黄色易显。
+- 物种和光照条件｜伊利诺伊大学推广部 [Why do tree leaves change color in autumn?](https://extension.illinois.edu/blogs/good-growing/2019-10-08-why-do-tree-leaves-change-color-autumn) 的 Anthocyanin 节及犹他州立大学 [What Causes Autumn Leaves to Change Color?](https://extension.usu.edu/news/ask-an-expert-what-causes-autumn-leaves-to-change-color) 的 Anthocyanin 段｜部分枫树秋季能合成红色色素，光照影响合成量。

@@ -2,6 +2,8 @@
   "id": "CR-0140",
   "title": "地球公转",
   "review": {
-    "reading": "d2a6b663de9b458b601bd47d30b0e065949f73412ff49d8c855d6ce4b926ee78"
+    "script": "d9107a3aea8246dea5ac1618193680b830ee8029ab5dd24dcb23d591af25694d",
+    "reading": "d2a6b663de9b458b601bd47d30b0e065949f73412ff49d8c855d6ce4b926ee78",
+    "final": "c11fb1f881fc8542a9e70966edbf5742869907590054924931c5e74e4f6e8567"
   }
 }

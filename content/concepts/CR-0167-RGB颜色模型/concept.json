@@ -2,6 +2,8 @@
   "id": "CR-0167",
   "title": "RGB颜色模型",
   "review": {
-    "reading": "0c285120fbe6e21d22af7f29ec5ab38ebbb6ac3a0abf1844281d4152413f4a0e"
+    "script": "2aa33dedee1970c5bd2c3dbdb15195259116a5a6a213ba83ab65bbab2eda512a",
+    "reading": "0c285120fbe6e21d22af7f29ec5ab38ebbb6ac3a0abf1844281d4152413f4a0e",
+    "final": "d9e361dbfd18a7c501549d420d5e9d0416fa0aa3794930302ca2bcd1da87df3e"
   }
 }

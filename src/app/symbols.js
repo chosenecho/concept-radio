@@ -1,4 +1,5 @@
 import { paths03 } from './symbols03.js';
+import { palettes, paths as paths04 } from './art04/index.js';
 
 // One silhouette per concept, drawn on a 24-unit grid. The larger
 // teaching illustrations stay in the player.
@@ -113,9 +114,14 @@ const paths = {
   'CR-0072':
     'M12 3a9 9 0 1 0 .01 0M4 12h.1M8 8h.1m0 4h.1m0 4h.1M12 6v12M17 12h.1',
   ...paths03,
+  ...paths04,
 };
 
 export function symbol(id, topic, cls) {
   const path = paths[id] ?? paths['CR-0001'];
-  return `<span class="symbol ${cls}" data-topic="${topic}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></span>`;
+  const colors = palettes[topic];
+  const style = colors
+    ? ` style="--symbol-ink:light-dark(${colors.light[2]},${colors.dark[3]})"`
+    : '';
+  return `<span class="symbol ${cls}" data-topic="${topic}"${style} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></span>`;
 }

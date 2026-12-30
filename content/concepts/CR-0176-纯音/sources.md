@@ -1,0 +1,1 @@
+单频和正弦声压｜[美国声学学会 ASA pure tone 2.49及12.02](https://asastandards.org/terms/pure-tone/) 与 [西蒙菲莎大学 Sine Wave 正弦公式、单一频率](https://www.sfu.ca/sonic-studio-webdav/handbook/Sine_Wave.html)｜只取理想稳态，排除启停。正弦过中值斜率绝对值最大，极值处为零。400 Hz 即每秒400周期，800 Hz是2倍频，合成波虽仍每秒重复400次，却有两个非零频率分量。预期答：固定点声压须按单一频率正弦变化，长音是否平稳不足以判断。

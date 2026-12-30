@@ -2,6 +2,8 @@
   "id": "CR-0084",
   "title": "机械效率",
   "review": {
-    "reading": "87f32f951b8b0c667cc2731d6fedbe5e43907c86e7ab82d6e1761cf57f9d777d"
+    "script": "8513f9799b5ae9c0da1adaee68509a39b7c6a2233d0694d3ea846e67706083d3",
+    "reading": "87f32f951b8b0c667cc2731d6fedbe5e43907c86e7ab82d6e1761cf57f9d777d",
+    "final": "110cdca4f514e510d9b63054b186601dc870ae6d24493f81523330284e514e10"
   }
 }

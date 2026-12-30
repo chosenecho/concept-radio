@@ -1,0 +1,1 @@
+直流功率峰值｜[宾夕法尼亚州立大学，AE 868，PV Module Performance Characteristics，组件电流电压曲线及 MPP](https://courses.ems.psu.edu/ae868/node/518)及[弗吉尼亚理工大学，Photovoltaic Generator，第3章第17页 A点](https://vtechworks.lib.vt.edu/bitstream/handle/10919/35878/Chapt_3.pdf#page=4)｜短路端电压为零，开路端电流为零，均匀固定光照、片温不变时，普通组件的电压电流乘积在中间达到最大。

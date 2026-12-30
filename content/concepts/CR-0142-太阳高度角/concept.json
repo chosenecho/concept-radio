@@ -2,6 +2,8 @@
   "id": "CR-0142",
   "title": "太阳高度角",
   "review": {
-    "reading": "22d8807fcb287b0cff76637976a9ac4bec5310147633d0e51a85e090d026c185"
+    "script": "920bde310542c013c54192f6d09cec3e3554f8e9d81a436061584adf13f76594",
+    "reading": "22d8807fcb287b0cff76637976a9ac4bec5310147633d0e51a85e090d026c185",
+    "final": "07b7fa632fd49eb9057c3277679cc7b0b86a540e64abca00e1c4f33679ebd86d"
   }
 }

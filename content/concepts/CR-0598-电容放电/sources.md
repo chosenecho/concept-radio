@@ -1,0 +1,1 @@
+断电后的通路及电流方向｜[杜克大学，PHY152，电容充放电电流方向问答](https://webhome.phy.duke.edu/~schol/phy152/faqs/faq6/node10.html)及[奥本大学，ENGR1110 Lab 3，第6页电容与串联灯支路](https://www.eng.auburn.edu/~sjreeves/Classes/ENGR1110/lab3.pdf#page=6)｜电源支路断开后，按约定电流方向由正极板经电阻、灯流向负极板，两板净电荷的绝对值减小。

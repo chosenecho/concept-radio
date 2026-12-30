@@ -1,0 +1,2 @@
+固定乘积｜[Wolfram MathWorld《Inversely Proportional》](https://mathworld.wolfram.com/InverselyProportional.html) 首段及 [Rod Pierce《Directly Proportional and Inversely Proportional》](https://www.mathsisfun.com/algebra/directly-inversely-proportional.html) Inversely Proportional 固定工作量例题｜y＝k/x，k 与 x 均非零。
+注水时间｜[OpenStax《College Physics》12.1](https://pressbooks.bccampus.ca/collegephysics/chapter/flow-rate-and-its-relation-to-velocity/) 图一前定义｜待补 12 升，流量每分钟 3 升和 6 升，分别用 4 分钟和 2 分钟，3×4＝6×2＝12 升。

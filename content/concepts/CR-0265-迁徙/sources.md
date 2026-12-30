@@ -1,0 +1,2 @@
+- 季节往返｜东莞市林业局[《身边的林业》](https://lyj.dg.gov.cn/mhlh/content/post_4302915.html)鸟类迁徙、候鸟段｜繁殖地与越冬地之间有规律地季节性移动。
+- 灰雁春秋行程｜Zhang 等 [Exploring potential environmental drivers of migration phenology in two Mongolian Plateau-nesting goose species](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12351783/fullTextXML) 方法、图 1 和表 1｜记录在蒙古高原繁殖、长江中下游越冬的灰雁春秋往返与途中停歇。

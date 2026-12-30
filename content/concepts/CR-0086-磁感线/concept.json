@@ -2,6 +2,8 @@
   "id": "CR-0086",
   "title": "磁感线",
   "review": {
-    "reading": "e1fea4825431da55f22e894e2a5e25f1af3f26e7f04aa6cacd3dc3487ebb07a2"
+    "script": "947c9933ec0897a0f85e5214857613348bf00ee9b29ba02eefcb5eab0e49e315",
+    "reading": "e1fea4825431da55f22e894e2a5e25f1af3f26e7f04aa6cacd3dc3487ebb07a2",
+    "final": "3bcee77ec50393e1e97204b589b4319de6b0fa97abdcd797c5d2fe5d75d013b7"
   }
 }

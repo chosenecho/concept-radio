@@ -1,0 +1,1 @@
+醋酸只部分电离，水接收氢离子｜OpenStax Chemistry 2e §4.2 Acid-Base Reactions 图4.6前后 https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions ，Jim Clark, Chemguide Strong and Weak Acids，弱酸 ethanoic acid 段 https://www.chemguide.co.uk/physical/acidbaseeqia/acids.html 。限质子转移定义和食醋常见浓度，不报固定电离百分数；水中质子以水合形式表示。

@@ -1,0 +1,1 @@
+黑体色度与冷暖｜[国际照明委员会 CIE，国际照明词汇17-23-068 定义与注1、2](https://www.cie.co.at/eilvterm/17-23-068)及[加州大学戴维斯分校照明技术中心，2016 Nonresidential Lighting Guide，第20页 Color Characteristics](https://cltc.ucdavis.edu/sites/g/files/dgvnsk12206/files/media/documents/2016_Title24_Nonresidential_Lighting_Guide_170419_web.pdf#page=20)｜在规定色度图上取最近的黑体色度对应温度，2700 K 属暖白，相比之下5000 K 偏冷。

@@ -1,0 +1,1 @@
+入射速度和受激发光｜哈佛与史密松天体物理中心 [Light: Gemini Meteor](https://iyl.cfa.harvard.edu/geminid.html) 的 Geminid Meteor 英文首段，俄勒冈大学 [Meteor](https://pages.uoregon.edu/jschombe/glossary/meteor.html) 第1至3段｜地球大气入射速度通常每秒11至72千米，例中每秒几十千米符合量级。高速碰撞使物质脱离、汽化，蒸气与周围空气的原子获得能量后可发光。

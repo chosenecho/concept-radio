@@ -40,5 +40,6 @@ __pycache__/
 
 # Production batches, previews, browser evidence and local archives
 /.local/
+/.scratch/hundred/
 /.playwright-cli/
 .ruff_cache/

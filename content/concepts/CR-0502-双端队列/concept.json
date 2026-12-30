@@ -1,0 +1,8 @@
+{
+  "id": "CR-0502",
+  "title": "双端队列",
+  "review": {
+    "script": "43ff5f04d127f664a848aeb6bdea04a3d4b354ef2e48ce1a8e9d6fce28beab11",
+    "final": "1792c3de34a7eb104401215fd5ab93e95e77dce42463ffddda491d41d450c445"
+  }
+}

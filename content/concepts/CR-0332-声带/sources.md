@@ -1,0 +1,1 @@
+声带振动与气流脉冲｜新南威尔士大学《Voice Acoustics》puffs of air 及声门振动分相图，美国 NIDCD《How Does the Human Body Produce Voice and Speech?》声带下方气压段，Weill Cornell Medicine《Normal Voice Function》发声段｜呼气提供能量，气压推开声带，组织弹性促进回位，声门周期性改变通过的气流量。

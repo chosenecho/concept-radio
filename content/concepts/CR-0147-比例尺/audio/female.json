@@ -1,0 +1,34 @@
+{
+  "voice": "Serena",
+  "gender": "female",
+  "sha256": "e095ac6852a86416abf62cb43f4009fdcad372c3d8f89ec4c9883a5f49c5a010",
+  "ends": [
+    [
+      4.92,
+      8.56,
+      11.8,
+      17.64,
+      22.08,
+      27.52,
+      31.36,
+      38.36,
+      42.215
+    ]
+  ],
+  "lengths": [
+    26,
+    18,
+    17,
+    31,
+    22,
+    28,
+    23,
+    40,
+    20
+  ],
+  "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "tempoFactor": 1.3,
+  "scriptSha256": "bd6aa55174c58761002d1becf85227f8b341e72914d403f69be365aff0337ded",
+  "alignment": "Qwen3-ForcedAligner-0.6B",
+  "timingQuality": "forced-aligned"
+}

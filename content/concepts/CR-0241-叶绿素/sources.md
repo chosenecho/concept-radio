@@ -1,0 +1,2 @@
+- 叶绿素吸光与制糖｜洛克菲勒大学 [Dyes and Pigments](https://rockedu.rockefeller.edu/component/dyes-and-pigments/) 的 Chlorophyll 段｜吸收红蓝光，光能用于由二氧化碳和水合成糖。
+- 叶色｜OpenStax [Biology 2e §8.2](https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis) 图 8.14 及相邻段落｜红蓝光吸收强，绿光较多反射或透过。

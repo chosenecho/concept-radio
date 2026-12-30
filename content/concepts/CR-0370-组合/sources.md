@@ -1,0 +1,1 @@
+无序选取与消除重复｜[Oscar Levin《Combinations and Permutations》](https://discrete.openmathbooks.org/dmoi3/sec_counting-combperm.html) 从排列导出组合数的推导和 [Wolfram MathWorld《Combination》](https://mathworld.wolfram.com/Combination.html) 四取二示例｜每对可按两种顺序选出，12÷2＝6，枚举 AB、AC、AD、BC、BD、CD。

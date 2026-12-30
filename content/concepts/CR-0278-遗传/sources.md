@@ -1,0 +1,3 @@
+- 家系和显性关系｜Heredity [Linkage map of the peppered moth](https://pmc.ncbi.nlm.nih.gov/articles/PMC3668655/) 的 family no. 16 段｜记有杂合黑色雄蛾与浅色雌蛾的家系，黑色版本为显性。
+- 色型范围｜Nuffield [Selection in action – peppered moths](https://practicalbiology.org/evolution/modelling-natural-selection/selection-in-action-peppered-moths.html) 的 morphs 段｜黑色 carbonaria 通常对浅色 typica 显性，另有中间型。
+- 遗传关系复核｜例中母方只传浅色版本，父方能传黑色或浅色版本，后代有可能同时取得两份浅色版本。

@@ -1,0 +1,1 @@
+碳酸氢根两性及在清水中的净效应｜普渡大学 Compounds That Could Be Either Acids or Bases，Practice Problem 8 之前两式及常数比较 https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch17/either.php ，佐治亚州立大学 HyperPhysics, Common Bases, Sodium Bicarbonate 段 https://hyperphysics.gsu.edu/hbase/Chemical/basecom.html 。前者实列两向反应，碱性倾向较大；限定清水常见用量。

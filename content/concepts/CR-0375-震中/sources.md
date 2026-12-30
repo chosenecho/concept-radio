@@ -1,0 +1,1 @@
+震中为震源垂直向上的地表投影，深度另记｜香港天文台《如何解读地震参数？》图一及前文 https://www.hko.gov.hk/sc/education/earth-science/earthquake/00694-How-to-interpret-seismic-parameters.html 和 Earle 11.3 图 11.3.3 https://opentextbc.ca/physicalgeology2ed/chapter/11-3-measuring-earthquakes/ ｜十公里为假设深度。倾斜断层出露点可离开震中｜Maricopa 开放教材图 5.3.1 说明 https://open.maricopa.edu/hazards2022/chapter/4-3/ ｜仅用山脚断层与震中分离说明垂直投影。

@@ -1,0 +1,1 @@
+项与顺序｜[Wolfram MathWorld《Sequence》](https://mathworld.wolfram.com/Sequence.html) 首段及 [Rod Pierce《Sequences》](https://www.mathsisfun.com/algebra/sequences-series.html) In Order、Like a Set｜项的序号标明位置，项值允许重复。前三排共 11＋13＋15＝39 座，交换后总数不变，第二排实际只有 13 座，多排了 15−13＝2 人。

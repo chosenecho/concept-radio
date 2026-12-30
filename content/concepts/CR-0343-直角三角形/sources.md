@@ -1,0 +1,1 @@
+直角三角形与各边名称｜[澳大利亚数学科学研究所 AMSI《Introductory Trigonometry》](https://www.amsi.org.au/teacher_modules/Introductory_trigonometry.html) Motivation、Naming the sides 与 [Wolfram MathWorld《Right Triangle》](https://mathworld.wolfram.com/RightTriangle.html) 首段和式一后说明｜直角对边为斜边，其余两边夹出九十度。

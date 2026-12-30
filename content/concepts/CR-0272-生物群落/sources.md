@@ -1,0 +1,3 @@
+- 群落范围｜OpenStax [Biology, The Scope of Ecology](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/the-scope-of-ecology/) 的 Community Ecology、Ecosystem Ecology 节｜包括同地不同物种及其相互作用，水和土壤属非生物成分。
+- 群落与非生物环境｜宾州州立大学 [Organisms and Their Environment](https://ecosystems.psu.edu/outreach/youth/sftrc/lesson-plans/wildlife/k-5/organisms) 的 community 段｜当地各种群组成群落，群落和非生物环境共同构成生态系统。
+- 草丛食物联系｜密西西比州立大学 [Plant Identification and Management](https://extension.msstate.edu/natural-resources/water-weeds/plant-identification-and-management) 的 Benefits of Aquatic Plants 节｜水草上及周边有鱼类取食的昆虫等。

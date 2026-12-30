@@ -1,0 +1,2 @@
+- 叶腋位置｜华盛顿州立大学 [Basic Botany](https://extension.wsu.edu/pnw-gardeners-handbook/basic-botany/) 图 4 及叶腋段｜叶和茎在连接处形成夹角，里面可有腋芽。
+- 侧枝发育及叶痕｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 图 1、3 及相邻正文｜腋芽可休眠或长成侧枝，落叶后叶痕在其下方。

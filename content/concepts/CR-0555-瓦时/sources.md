@@ -1,0 +1,2 @@
+能量单位｜[美国能源信息署，Measuring electricity，Electricity use over time is measured in Watthours](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php)和[麻省理工学院，电池规格指南，第2页 Energy or Nominal Energy](https://mit.edu/evt/summary_battery_specifications.pdf#page=2)｜1 W × 1 h = 1 Wh。
+同容量实物标签｜[小米 PB100DPD-IN，Cell Capacity](https://www.mi.com/in/product/xiaomi-power-bank-4i-10000mah/specs/)和[小米 PLM02ZM，电池能量](https://www.mi.com/battery2/specs)｜均为10000 mAh = 10 Ah。10 Ah × 3.7 V = 37 Wh，10 Ah × 3.85 V = 38.5 Wh，相差1.5 Wh。

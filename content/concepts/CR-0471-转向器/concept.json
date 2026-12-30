@@ -1,0 +1,8 @@
+{
+  "id": "CR-0471",
+  "title": "转向器",
+  "review": {
+    "script": "debfca8959ab7248780649c8ccf048d536de5f3b91607a637fb5bab249be9d69",
+    "final": "7f12413681f1e3f21e27e9151988db5fe81e3a507e82557124c85ebe036d4b0c"
+  }
+}

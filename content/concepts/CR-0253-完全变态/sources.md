@@ -1,0 +1,2 @@
+- 蝶的四阶段｜亚利桑那州立大学 [Monarch Life Cycle](https://askabiologist.asu.edu/monarch-life-cycle) 的 Egg 至 Adult 段｜从卵孵出幼虫，倒挂蜕皮化蛹，再羽化成蝶。
+- 完全变态及形态变化｜Monarch Joint Venture [Life Cycle](https://monarchjointventure.org/monarch-biology/life-cycle/) 总述及 Pupa 段｜四阶段依次发生，蛹期成虫器官继续发育。

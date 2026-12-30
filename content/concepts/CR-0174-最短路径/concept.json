@@ -2,6 +2,8 @@
   "id": "CR-0174",
   "title": "最短路径",
   "review": {
-    "reading": "d590553cc5ddbaf241664a910be24615c31e7adc3043c6815c706159e3a52eaf"
+    "script": "1c754e88f94d33642411d92d37b4fd50eee7bebad9c9c9be1e2ca17cdd86179c",
+    "reading": "d590553cc5ddbaf241664a910be24615c31e7adc3043c6815c706159e3a52eaf",
+    "final": "1020e2c5ec934660bb6ecb5ff5b4c8379737614e07ba247f7952ee9710c28728"
   }
 }

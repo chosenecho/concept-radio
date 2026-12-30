@@ -1,0 +1,1 @@
+长度倍数与周长｜[AMSI《Scale Drawings and Similarity》](https://www.amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html) 对应长度说明、[Wolfram MathWorld《Perimeter》](https://mathworld.wolfram.com/Perimeter.html) 定义和 rectangle 行及 [Rod Pierce《Perimeter》](https://www.mathsisfun.com/geometry/perimeter.html) 矩形例题｜各边同乘一个倍数，边长之和也乘这个倍数。2×(12＋8)＝40 厘米，2×(24＋16)＝80 厘米。

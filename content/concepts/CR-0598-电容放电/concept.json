@@ -1,0 +1,8 @@
+{
+  "id": "CR-0598",
+  "title": "电容放电",
+  "review": {
+    "script": "bc18180c78ccc29989ba9947aa3d5ee361c41f27a5ef46e406eba5d4a51f3f56",
+    "final": "6ca32e1be1f90508ca8949eed3ba07f8d6a47ac97556fc35267833c2b118022c"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "CR-0528",
+  "title": "丢包隐藏",
+  "review": {
+    "script": "338db28274e0e0d95a2fd6b5ab666fde4b1c65adc6eba8a1c7d2e406cc1f75ad",
+    "final": "1c1408a713d2400ce10d43901fa31e96e3fd7fe1cc5b1111c3f914da00ebd515"
+  }
+}

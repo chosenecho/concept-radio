@@ -1,0 +1,1 @@
+光生载流子分离和供电｜[加州大学伯克利分校课程资料，Solar Cells，§3.1 第39页](https://www.chu.berkeley.edu/wp-content/uploads/2020/01/solar_cells_pages_0-40.pdf#page=47)及[密歇根大学，Technology Brief 2: Solar Cells，第1页](https://em.eecs.umich.edu/emag7e/pdf/tb2.pdf#page=1)｜常规硅结电池，吸收足够能量的光子产生电子和空穴，结区电场使二者分离，外接负载可获得电流。

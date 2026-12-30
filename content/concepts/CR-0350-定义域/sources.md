@@ -1,0 +1,2 @@
+允许输入的集合｜[Wolfram MathWorld《Domain》](https://mathworld.wolfram.com/Domain.html) 第一种含义及 [Rod Pierce《Domain, Range and Codomain》](https://www.mathsisfun.com/sets/domain-range-codomain.html) Input and Output、WE can define the Domain｜取开始到刚满的全部时间。
+流量与水量｜[OpenStax《College Physics》12.1](https://pressbooks.bccampus.ca/collegephysics/chapter/flow-rate-and-its-relation-to-velocity/) 图一前定义｜20 升 ÷ 4 升每分钟＝5 分钟，2.5 分钟注入 10 升，6 分钟按算式得 24 升，超过容量。

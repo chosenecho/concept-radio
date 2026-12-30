@@ -1,0 +1,2 @@
+离开生浪风区后仍可传播，远处涌浪常较规则｜美国国家气象局术语表 Swell https://forecast.weather.gov/glossary.php?word=swell 和 Paul Webb《Introduction to Oceanography》10.2 图 10.2.3 及其前文 https://rwu.pressbooks.pub/webboceanography/chapter/10-2-waves-at-sea/ ｜例中波浪来自远洋风区，不用当地即时风力反推浪况。
+深水长波先到，传播中按波长分开｜盐湖城社区学院《An Introduction to Geology》第十二章 Winds blowing in a relatively constant direction 段 https://slcc.pressbooks.pub/introgeology/chapter/12-shorelines/ 和 Webb 10.2 同段 ｜只比较同场风暴生成的普通深水重力波，未推及浅水或多个风区叠加的所有海况。

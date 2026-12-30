@@ -1,0 +1,1 @@
+等效发热及均方根计算｜[福禄克，Why True-RMS，第2页](https://media.fluke.com/f241628a-8be3-4312-8bae-b106006681fa_original%20file.pdf#page=2)与[是德科技，InfiniiVision 2000 X-Series User’s Guide，第213页 DC RMS](https://www.keysight.com/us/en/assets/9018-03426/user-manuals/9018-03426.pdf#page=213)｜同一固定电阻、完整周期。四个等长区间电流为1、7、−1、−7 A，均值为0，均方值 (1+49+1+49)/4 = 25 A²，有效值5 A。

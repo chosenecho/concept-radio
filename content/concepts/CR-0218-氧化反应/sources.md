@@ -1,0 +1,1 @@
+铁氧化及电子在金属中传导｜佐治亚州立大学 HyperPhysics, Corrosion as an Electrochemical Process 首个半反应和下段 https://hyperphysics.gsu.edu/hbase/Chemical/corrosion.html ，OpenStax Chemistry 2e §17.6 anode 式 https://openstax.org/books/chemistry-2e/pages/17-6-corrosion 。验算 Fe → Fe²⁺ + 2e⁻，电荷零等于正二减二，仅取生成亚铁离子一步，不将其等同于最终铁锈。

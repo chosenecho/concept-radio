@@ -1,0 +1,1 @@
+载流子注入及辐射复合｜[罗姆，About LED Devices，Light emission by recombination](https://techweb.rohm.com/product/opto-electronics/led/16284/)和[佐治亚州立大学，HyperPhysics，Light Emitting Diodes，active region 段](https://hyperphysics.phy-astr.gsu.edu/hbase/Electronic/led.html)｜正向工作时，电子和空穴进入有源区，复合时能量可由光子带走。

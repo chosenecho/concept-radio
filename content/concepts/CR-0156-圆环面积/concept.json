@@ -2,6 +2,8 @@
   "id": "CR-0156",
   "title": "圆环面积",
   "review": {
-    "reading": "cee9f2fb52d7d059732fd2fc752d484aecc4c1434ef7ba53caba06e6bedfab7d"
+    "script": "47ca72af5e5d06e4d61a2e7c5ef136c8f6d95e834469bc129a37028395be9641",
+    "reading": "cee9f2fb52d7d059732fd2fc752d484aecc4c1434ef7ba53caba06e6bedfab7d",
+    "final": "5fab20d38440255f4d499efd0e8f68e79577d246f89048c8bb1de6ad95348962"
   }
 }

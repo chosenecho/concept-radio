@@ -1,0 +1,1 @@
+水平共同眼动｜UTHealth Houston《Neuroscience Online》III.8 图8.1、8.2，Douglas College《Human Anatomy and Physiology II》§14.1 图13，Henley《Foundations of Neuroscience》图31.8｜每眼六块肌肉牵动眼球，内直肌牵向鼻侧，外直肌牵向颞侧，双眼右转时右眼外展、左眼内收。

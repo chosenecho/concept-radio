@@ -1,0 +1,1 @@
+双端均可插入和移除｜[NIST《Dictionary of Algorithms and Data Structures》deque](https://xlinux.nist.gov/dads/HTML/deque.html) Definition，[Oracle Java 21《Deque》](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html) 首段及 Insert、Remove 方法表｜两端操作允许把不同点歌请求分别放在队首和队尾。

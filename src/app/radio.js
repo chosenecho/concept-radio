@@ -10,6 +10,7 @@ import { createPlayback } from '../player/playback';
 import { createPanels } from '../player/subtitles';
 import { bindGestures, bindFilterDrag } from '../player/gestures';
 import { initTheme, resolvedTheme } from './theme';
+import { palettes } from './art04/index.js';
 
 const TOPIC_AMBIENT = {
   'TP-001': '#7458d6',
@@ -148,9 +149,10 @@ const scroll = new Map();
 let filterOffset = 0;
 function draw(top) {
   preview = null;
+  const topicId = topics[state.q]?.id;
   document.documentElement.style.setProperty(
     '--ambient',
-    TOPIC_AMBIENT[topics[state.q]?.id] ?? '#7458d6',
+    TOPIC_AMBIENT[topicId] ?? palettes[topicId]?.light[3] ?? '#7458d6',
   );
   filterOffset = main.querySelector('.filters')?.scrollLeft ?? filterOffset;
   const old = main.querySelector('section');

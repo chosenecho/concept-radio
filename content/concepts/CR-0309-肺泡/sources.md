@@ -1,0 +1,1 @@
+肺泡分隔和交换面积｜Virginia Tech《Pulmonary Physiology for Pre-Clinical Students》第1章 Primary Objective: Gas Exchange、第7章 Surface area，俄勒冈州立大学《Anatomy & Physiology 2e》§22.1 肺泡段，MSD 手册《Exchanging Oxygen and Carbon Dioxide》气体交换图｜大量小肺泡形成很大的总表面积，周围紧贴毛细血管。

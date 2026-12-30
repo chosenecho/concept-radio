@@ -8,6 +8,9 @@ export default defineConfig(({ mode, command }) => {
   const root = resolve('content');
   const scan = () => inventory(root, command === 'serve' && mode === 'review');
   const published = command === 'build' ? scan() : null;
+  const omitFourthBatch = published &&
+    !published.topics.some(({ id }) => id >= 'TP-030') &&
+    !published.entries.some(({ id }) => id >= 'CR-0175');
   if (published?.entries.length) {
     execFileSync(
       'python',
@@ -24,10 +27,14 @@ export default defineConfig(({ mode, command }) => {
     plugins: [
       {
         name: 'concept-library',
+        enforce: 'pre',
         resolveId(id) {
           if (id === 'virtual:radio') return '\0virtual:radio';
+          if (omitFourthBatch && id === './art04/index.js') return '\0empty-art04';
         },
         load(id) {
+          if (id === '\0empty-art04')
+            return 'export const palettes = {}, scenes = {}, paths = {};';
           if (id === '\0virtual:radio')
             return moduleSource(published ?? scan());
         },
@@ -67,8 +74,10 @@ export default defineConfig(({ mode, command }) => {
       },
     ],
     test: { include: ['tests/**/*.test.ts'] },
+    // Keep the dependency scanner out of local model environments and previews.
+    optimizeDeps: { entries: ['index.html'] },
     server: {
-      watch: { ignored: ['**/.local/**', '**/local-tts/**'] },
+      watch: { ignored: ['**/.local/**', '**/.scratch/**', '**/local-tts/**'] },
       fs: {
         deny: [
           '.env',
@@ -76,6 +85,7 @@ export default defineConfig(({ mode, command }) => {
           '*.{crt,pem}',
           '**/.git/**',
           '**/.local/**',
+          '**/.scratch/**',
           '**/local-tts/**',
         ],
       },

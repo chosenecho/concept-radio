@@ -1,0 +1,8 @@
+{
+  "id": "CR-0526",
+  "title": "抖动缓冲区",
+  "review": {
+    "script": "dd240db48e8c5f985d783cdb402f8fd65e8aa8631f5f5603b44fc2551a2232cb",
+    "final": "fdd738a549fece736483813a12e1cdc713da1f0ccf0e7724d026cd919f77eb65"
+  }
+}

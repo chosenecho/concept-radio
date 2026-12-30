@@ -2,6 +2,8 @@
   "id": "CR-0105",
   "title": "熔点",
   "review": {
-    "reading": "74785cb96cc0f13247a10d997b17a1f8051f53403d89975dcee5a1b8acc68107"
+    "script": "91f44cab91473a36d1f3a923a7bcb738a7f45290344c3526cdfa41fafee8913f",
+    "reading": "74785cb96cc0f13247a10d997b17a1f8051f53403d89975dcee5a1b8acc68107",
+    "final": "8c154bda569a102b25c486b3857abd17152978f4a473939df4d4842ff1042afe"
   }
 }

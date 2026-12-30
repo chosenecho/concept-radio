@@ -2,6 +2,8 @@
   "id": "CR-0146",
   "title": "经度",
   "review": {
-    "reading": "3a7c8e38f9327aa24abccca5355895a62327de331c204002cb0dd6d6949eb29d"
+    "script": "ce49d968d371023349da6758dcb8febd0c3eb5baa647ff462539a908e429425b",
+    "reading": "3a7c8e38f9327aa24abccca5355895a62327de331c204002cb0dd6d6949eb29d",
+    "final": "8477c530ef2b1fce361aa7b01467b2f30873677ec26be0bef7ec32dc74875272"
   }
 }

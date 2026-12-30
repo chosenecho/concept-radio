@@ -1,0 +1,1 @@
+氧分压和净扩散｜俄勒冈州立大学《Anatomy & Physiology 2e》§22.4 Partial Pressures、Henry’s law、External Respiration，Virginia Tech《Pulmonary Physiology for Pre-Clinical Students》第7章 Partial Pressures、第8章图8.2｜体温稳定时血氧分压对应溶解氧浓度，肺泡氧分压高于刚流入的静脉血，氧净扩散入血直至平衡。

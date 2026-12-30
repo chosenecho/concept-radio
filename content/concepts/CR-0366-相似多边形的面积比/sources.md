@@ -1,0 +1,2 @@
+相似多边形面积比｜[克拉克大学《几何原本》卷六命题二十](https://mathcs.clarku.edu/~djoyce/java/elements/bookVI/propVI20.html) 与 [AMSI《Scale Drawings and Similarity》](https://www.amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html) The ratio of areas of similar triangles｜对应三角形的面积都乘相似比的平方，求和后多边形同样成立。
+矩形面积｜[Wolfram MathWorld《Rectangle》](https://mathworld.wolfram.com/Rectangle.html) 式一及 [Rod Pierce《What is Area?》](https://www.mathsisfun.com/geometry/area.html) 矩形例题｜12×8＝96 平方厘米，24×16＝384 平方厘米，384÷96＝4。

@@ -2,6 +2,8 @@
   "id": "CR-0101",
   "title": "等压变化",
   "review": {
-    "reading": "d1195d8806461f111299263916a89a16a61c4629d8d350a27cb19ad17f0089af"
+    "script": "5f8e1c1beb4cbaed729d7e887223e8bb682e892a9ab25488d9f31d2df0daa0fb",
+    "reading": "d1195d8806461f111299263916a89a16a61c4629d8d350a27cb19ad17f0089af",
+    "final": "e95925aa6f94450a7320e5614048c9746ef3c42ad70bfc9be8c1056a621dbcfd"
   }
 }

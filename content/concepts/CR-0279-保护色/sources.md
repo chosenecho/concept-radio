@@ -1,0 +1,3 @@
+- 浅色斑纹与地衣｜Communications Biology 2018 [Avian vision models and field experiments determine the survival value of peppered moth camouflage](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6123793/fullTextXML) 摘要、引言｜在鸟类视觉下浅色型较匹配地衣，熏黑背景上的显眼程度不同。
+- 黑色树皮背景｜牛津大学自然史博物馆 [Peppered Moth natural selection experiments](https://learningzone.oumnh.ox.ac.uk/peppered-moth-natural-selection-experiments)｜烟灰熏黑的树上深色型更具隐蔽性。
+- 停歇位置｜Cook 等 [Selective bird predation on the peppered moth](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3391436/fullTextXML) 表 1｜桦尺蛾常自然停歇在侧枝上。

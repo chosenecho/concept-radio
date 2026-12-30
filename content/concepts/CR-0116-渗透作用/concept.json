@@ -2,6 +2,8 @@
   "id": "CR-0116",
   "title": "渗透作用",
   "review": {
-    "reading": "d66dcdb756e1d8402a902fd8bdd0b40d0349bcdcfd0d5b524fa9dbca64512a3c"
+    "script": "92ada050ecdfabd40492fb899d5c13e8dd681f52c6c1af0711600d91e9b6bc10",
+    "reading": "d66dcdb756e1d8402a902fd8bdd0b40d0349bcdcfd0d5b524fa9dbca64512a3c",
+    "final": "2e7f9fba71a23890a2417595bcc9de16842347c9f9e425a4352fa876c68f9163"
   }
 }

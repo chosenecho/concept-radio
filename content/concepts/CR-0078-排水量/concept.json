@@ -2,6 +2,8 @@
   "id": "CR-0078",
   "title": "排水量",
   "review": {
-    "reading": "0a96e176d8e889d8505276b43bbbdf660358f20f4952635d2fed24f4c7d09cd5"
+    "script": "ecc50bce12e0f8a696dda3ae32ecc28bf41d2ee74ae8184222317917e5214b66",
+    "reading": "0a96e176d8e889d8505276b43bbbdf660358f20f4952635d2fed24f4c7d09cd5",
+    "final": "2300e0530d2731c023fa9ac39c4133d2be834e36e73522a856c5d06ee56de3aa"
   }
 }

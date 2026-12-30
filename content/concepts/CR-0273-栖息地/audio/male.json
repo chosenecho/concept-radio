@@ -1,0 +1,30 @@
+{
+  "voice": "Ryan",
+  "gender": "male",
+  "sha256": "98f4cece9dba0f17d201df15f923cf83809e898a932ddaee307caceca9019277",
+  "ends": [
+    [
+      5.72,
+      11.12,
+      15.8,
+      23.6,
+      30.12,
+      36.16,
+      42.53
+    ]
+  ],
+  "lengths": [
+    25,
+    21,
+    20,
+    35,
+    28,
+    28,
+    29
+  ],
+  "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "tempoFactor": 1.3,
+  "scriptSha256": "e7c6b06eb1f30ad595c58a7e267e29703d397961b5d1c73cc1304e7775f47089",
+  "alignment": "Qwen3-ForcedAligner-0.6B",
+  "timingQuality": "forced-aligned"
+}

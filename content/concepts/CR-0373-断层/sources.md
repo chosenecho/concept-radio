@@ -1,0 +1,2 @@
+断层相对位移，倾斜断面上方岩块可下滑｜Steven Earle《Physical Geology》第二版 12.3 图 12.3.4–5 及前文 https://opentextbc.ca/physicalgeology2ed/chapter/12-3-fracturing-and-faulting/ 和 USGS《The Science of Earthquakes》What is an earthquake? 正断层图注 https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes ｜以正断层为例，白色砂岩为原本连续的标志层，未断言所有断层都上下错动。
+受力变形与破裂｜Earle 11.1 图 11.1.1 前文 https://opentextbc.ca/physicalgeology2ed/chapter/11-1-what-is-an-earthquake/ 及英国地质调查局 BGS《What causes earthquakes?》开篇 https://www.bgs.ac.uk/discovering-geology/earth-hazards/earthquakes/what-causes-earthquakes/ ｜限定岩石脆性破裂后发生滑移的情形。

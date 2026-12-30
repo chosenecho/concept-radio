@@ -1,0 +1,1 @@
+名称与归属｜国家天文科学数据中心 [偶现流星（sporadic meteor）](https://nadc.china-vo.org/astrodict/termdetails?id=17703) 的《天文学名词（第三版）》依据，美国流星学会 [Meteor Shower FAQ](https://www.amsmeteors.org/faq/) 末两问，ESA [Comets: an overview](https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Comets_an_overview) 的 sporadic 段｜无法归入已知流星雨的流星称偶现流星。地球随时会遇到零散颗粒，预报也可能没列小流星雨。

@@ -1,0 +1,1 @@
+函数的单值性｜[Wolfram MathWorld《Function》](https://mathworld.wolfram.com/Function.html) 首段及 [Rod Pierce《What is a Function》](https://www.mathsisfun.com/sets/function.html) A Function is Special｜每个输入恰有一个输出，多个输入可有相同输出。关水区间从第 2 分钟至第 5 分钟，第 3、4 分钟水量均为 6 升。

@@ -2,6 +2,8 @@
   "id": "CR-0081",
   "title": "定滑轮",
   "review": {
-    "reading": "1518d02f5dff648bb507b71b04ddcdf8ae6eb514fb7a0e3e042ea462c69529f3"
+    "script": "a8170bbe53c7a3410972acd52c4c9d50518a78f5480398cd3da3ff29e8faf8ab",
+    "reading": "1518d02f5dff648bb507b71b04ddcdf8ae6eb514fb7a0e3e042ea462c69529f3",
+    "final": "9b710e5757f83621fbdcd56fc8283cce56a5b5ba6d25a9a949fcb64ebb88c2dc"
   }
 }

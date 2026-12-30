@@ -2,6 +2,8 @@
   "id": "CR-0150",
   "title": "坡度",
   "review": {
-    "reading": "6409735ed967d7ecda6c5d9c01d9a4ca9f847e04b1b35e3d09d91203cf95bcce"
+    "script": "53bd2f79b7d02ad750dfb8eb5f946f3d79a1ce133c699cc7c7414d277e8b3064",
+    "reading": "6409735ed967d7ecda6c5d9c01d9a4ca9f847e04b1b35e3d09d91203cf95bcce",
+    "final": "de79e54d7e3b7e3e7b705dc4efc6fbf11c9825e81330d6f6f6c3faf588ba28de"
   }
 }

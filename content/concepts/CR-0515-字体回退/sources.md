@@ -1,0 +1,1 @@
+缺字时的字体选择｜W3C《CSS Fonts Module Level 4》§5 Font Matching Algorithm 中 next family、missing character glyph 段，Microsoft Learn《Customize font selection with font fallback and font linking》Font fallback 段｜当前字体缺少字形可试用备用字体，全部缺失时可能显示缺字符号。

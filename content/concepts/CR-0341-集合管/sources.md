@@ -1,0 +1,1 @@
+集合管水通道与透水性｜俄勒冈州立大学《Anatomy & Physiology 2e》§25.2 common collecting ducts、§26.2 图26.2.2 及水通道移除段，TeachMePhysiology《Water Filtration and Reabsorption》AQP-2 段，诺贝尔奖官网《The Nobel Prize in Chemistry 2003》Popular information 的 vasopressin 段｜抗利尿激素促进主细胞管腔侧膜插入水通道蛋白二，激素减少时该处通道减少，水回收减少。

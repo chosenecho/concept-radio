@@ -1,0 +1,3 @@
+- 性别、数量和分工｜阿肯色大学 [About Honey Bees](https://www.uaex.uada.edu/farm-ranch/special-programs/beekeeping/about-honey-bees.aspx) 的 What are worker bees? 及 Worker bee lifespan｜工蜂是数量最多的雌蜂，春夏通常先做巢内工作，随后外出。
+- 年龄分工｜Zanni 等 [Access to shared food resources is key to the division of labour in honey bees](https://doi.org/10.1038/s42003-026-10680-4) 摘要｜年轻工蜂照料幼虫，较年长者采蜜采粉。
+- 巢内交蜜｜北卡罗来纳州立大学 [How Do Bees Make Honey?](https://news.ncsu.edu/2013/06/how-do-bees-make-honey/) 的 forager 与 processor 段｜采集蜂回巢向其他工蜂转交花蜜。

@@ -2,6 +2,8 @@
   "id": "CR-0168",
   "title": "阿尔法通道",
   "review": {
-    "reading": "dd8fb0af9d72be6d5f29fe0125769d38175327c5e19e5f2bd6770d57dc9d95cf"
+    "script": "0adca95b32116c3e914b9ca64e7586c016146c2c6e63f269f4964abd73e25dc0",
+    "reading": "dd8fb0af9d72be6d5f29fe0125769d38175327c5e19e5f2bd6770d57dc9d95cf",
+    "final": "bc8c2443267c137301e51969716631bd9f51b1c0b540c7e2ac1fba4815b289d5"
   }
 }

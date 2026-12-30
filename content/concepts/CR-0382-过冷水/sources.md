@@ -1,0 +1,2 @@
+过冷是低于冰点仍为液态，冰晶形成要有能继续长大的微小冰结构｜夏威夷大学开放教材《Atmospheric Processes and Phenomena》第七章 Supercooled Water and Ice Nuclei https://pressbooks-dev.oer.hawaii.edu/atmo/chapter/chapter-7-precipitation-processes/ 和英国气象局《Freezing rain》讲 ice nucleus 的段落 https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/freezing-rain ｜常压下略低于零摄氏度的雨滴，零下两摄氏度为假设，不把颗粒写成所有温度都必需。
+残冰使再冻结较容易｜美国国家气象局路易维尔站 Sleet 段 https://www.weather.gov/lmk/winter-precip ｜例中假设雪已完全融化。

@@ -2,6 +2,8 @@
   "id": "CR-0119",
   "title": "气孔",
   "review": {
-    "reading": "591dd7bd7f04a3d52eb25f18f9b340dd0453fe8d2d4909db1d7b98865c6c254a"
+    "script": "3a23fe28e39c4c8eacbdff26bb302d13fa3d8c09c326c003288b5955cec5276c",
+    "reading": "591dd7bd7f04a3d52eb25f18f9b340dd0453fe8d2d4909db1d7b98865c6c254a",
+    "final": "53ef2aaa518f512696bd26686479259089da29ac4f37e2921ce314ac4aa8099f"
   }
 }

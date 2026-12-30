@@ -1,0 +1,1 @@
+唾液分泌与糖的输送｜俄勒冈州立大学《Anatomy & Physiology 2e》图23.3.3，UTHealth Houston《Neuroscience Online》II.9 图9.1、9.2及 Taste solutes 段，Henley《Foundations of Neuroscience》图32.1，Schwieterman 等《Strawberry Flavor》引言 major soluble sugars 段｜成熟草莓含可溶的果糖和葡萄糖，溶质随液体到达味孔，并扩散至感受细胞表面。

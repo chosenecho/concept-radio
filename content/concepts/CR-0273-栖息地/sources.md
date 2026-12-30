@@ -1,0 +1,2 @@
+- 隐蔽与觅食｜密西西比州立大学 [Plant Identification and Management](https://extension.msstate.edu/natural-resources/water-weeds/plant-identification-and-management) 的 Benefits of Aquatic Plants 节｜水生植物给幼鱼提供藏身空间，其周围的无脊椎动物可供鱼取食。
+- 被捕食风险｜宾州州立大学 [Pond Fisheries Management](https://extension.psu.edu/pond-fisheries-management) 的 Submerged, rooted vegetation 段｜扎根的沉水植物有助于幼鱼躲避捕食。

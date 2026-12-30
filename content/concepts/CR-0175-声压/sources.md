@@ -1,0 +1,1 @@
+瞬时声压、压缩和稀疏｜[OpenStax University Physics 1 §17.1 图17.3及式17.1](https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves) 与 [西蒙菲莎大学声学手册 Sound Pressure 首段及图](https://www.sfu.ca/sonic-studio-webdav/handbook/Sound_Pressure.html)｜空气中普通声波，在同一点以无声时稳定气压为基准。验算 p声=p瞬时−p静，低于基准时差为负，绝对气压仍为正。预期答：气压在原值上下反复起伏，声压随之有正有负。

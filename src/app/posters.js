@@ -1,4 +1,5 @@
 import { palettes as palettes03, scenes03 } from './posters03.js';
+import { palettes as palettes04, scenes as scenes04 } from './art04/index.js';
 
 // Unified luminous optical SVG posters (8:5, 320x200).
 // Both dark and light variants are authored natively with userSpaceOnUse
@@ -56,6 +57,7 @@ const PALETTES = {
     light: ['#fff2f4', '#fbd4dc', '#9b1f41', '#db4e67', '#f7a3ae', '#b12b52'],
   },
   ...palettes03,
+  ...palettes04,
 };
 
 function fineGearPath(cx, cy, rp, teeth, addendum, dedendum, rotDeg = 0) {
@@ -486,6 +488,7 @@ const scenes = {
       </g><circle cx="145" cy="34" r="4.3" fill="url(#orb)"/>`;
   },
   ...scenes03,
+  ...scenes04,
 };
 
 function renderPoster(topicId, mode) {

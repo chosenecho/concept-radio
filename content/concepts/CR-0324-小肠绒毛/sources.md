@@ -1,0 +1,1 @@
+绒毛吸收面积及葡萄糖入血路线｜俄勒冈州立大学《Anatomy & Physiology 2e》§23.6 villi 段、§23.7 Carbohydrate Absorption，夏威夷大学《Human Nutrition: 2020 Edition》第4章 Absorption: Going to the Blood Stream，美国 NIDDK《Your Digestive System & How It Works》吸收段｜葡萄糖在肠腔侧随钠协同转运入上皮，在另一侧经易化扩散离开，再进入绒毛毛细血管。

@@ -2,6 +2,8 @@
   "id": "CR-0151",
   "title": "圆周率",
   "review": {
-    "reading": "9f40515fe0b8fbbee65ba3dec8a3bc80ed4cda2246082b0fd8bb118dd90993a7"
+    "script": "f486d9a530ef7ffcabbe7413e5bf28b24e394c24159176e3dfbb706d1f658370",
+    "reading": "9f40515fe0b8fbbee65ba3dec8a3bc80ed4cda2246082b0fd8bb118dd90993a7",
+    "final": "560991ea09323c0197fd8c215eaabf822c40495d18780ee222fedb2af9f7eacb"
   }
 }

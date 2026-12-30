@@ -1,0 +1,1 @@
+判断两比相等｜[Math.net《Proportion》](https://www.math.net/proportion) 首段及 [Rod Pierce《Proportions》](https://www.mathsisfun.com/algebra/proportions.html) 开头和 Sizes、[《Ratios》](https://www.mathsisfun.com/numbers/ratio.html) Using Ratios｜按相同次序用厘米比较，12∶8＝18∶12＝3∶2，交叉相乘 12×12＝8×18＝144。

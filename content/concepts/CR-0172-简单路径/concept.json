@@ -2,6 +2,8 @@
   "id": "CR-0172",
   "title": "简单路径",
   "review": {
-    "reading": "41260e76c0565ae04cc0a5227d2cc58d6f0adc8a7d858c287b2ea2bff22cd2d4"
+    "script": "c5ad9a1ed22aa078319abf1a587a842ad345fca732b43bd5354b01f4a3344595",
+    "reading": "41260e76c0565ae04cc0a5227d2cc58d6f0adc8a7d858c287b2ea2bff22cd2d4",
+    "final": "7ee52b07318f982fb8f05568bc482c96c4914a15f9bae7cc6f466c5b5941daaa"
   }
 }

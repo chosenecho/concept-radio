@@ -1,0 +1,2 @@
+- 动作和距离｜北卡罗来纳州立大学 [The Honey Bee Dance Language](https://content.ces.ncsu.edu/honey-bee-dance-language) 的 Distance 节｜沿直线摇摆再绕回，直线段持续时间通常随距离增加。
+- 持续时间与重复次数的区别｜Couvillon 等 [Intra-dance variation among waggle runs](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3507209/fullTextXML) 引言｜单次摇摆段时长表示距离，重复次数受资源质量影响，同一支舞的各段时长也有差异。

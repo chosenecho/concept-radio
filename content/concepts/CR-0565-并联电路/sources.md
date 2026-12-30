@@ -1,0 +1,1 @@
+并联等压与独立通断｜[OpenStax，University Physics Vol.2，§10.2 并联分支及汽车用电器例](https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel)和[The Physics Classroom，Electric Circuits，第15页家用并联题](https://www.physicsclassroom.com/getattachment/curriculum/circuits/circuit.pdf#page=15)｜同一对节点分出两条通路，忽略供电线压降，断开一条支路仍可给另一条供电。

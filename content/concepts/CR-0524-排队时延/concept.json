@@ -1,0 +1,8 @@
+{
+  "id": "CR-0524",
+  "title": "排队时延",
+  "review": {
+    "script": "8f0efa9c8088083ad5147dafe095c0b2db7d583335de2df35caa8f1acafb02ac",
+    "final": "b79152a60a5e7018c54da94c3059921fe912224e42330e3bdec5d9475aac442e"
+  }
+}

@@ -2,6 +2,8 @@
   "id": "CR-0099",
   "title": "热力学温度",
   "review": {
-    "reading": "115a463ba8d035fe8fe6d0a65d526307ba6cbb07e24a181ff58d7e23a7f82447"
+    "script": "04a93fc6df093b41e4d86dd17904af204e7ae6227c1868256b77f6d28f61fb13",
+    "reading": "115a463ba8d035fe8fe6d0a65d526307ba6cbb07e24a181ff58d7e23a7f82447",
+    "final": "d9e411934db913496d8ffdee9d4472161b6e3ef2d93801e07a5ee74b8da7bf74"
   }
 }

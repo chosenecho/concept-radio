@@ -2,6 +2,8 @@
   "id": "CR-0074",
   "title": "压强",
   "review": {
-    "reading": "602008796fa7a65e05326db0e917e844b3eee26743b000a4c7e2cb1c00948215"
+    "script": "969a38e230d368ca05abaf0574f0d8c519dad474f7e4affd9d8ab23a4363f7e2",
+    "reading": "602008796fa7a65e05326db0e917e844b3eee26743b000a4c7e2cb1c00948215",
+    "final": "ce0ae2cabb01885780a3d01a13f773c3ef81c14cc5ac4edff4f9217eeb4ce192"
   }
 }

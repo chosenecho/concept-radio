@@ -1,0 +1,1 @@
+活性炭内表面大、吸附有气味物质、容量有限｜EPA Overview of Drinking Water Treatment Technologies，Granular activated carbon 用途及局限 https://www.epa.gov/sdwa/overview-drinking-water-treatment-technologies ，内布拉斯加大学 Extension G1489，attracted to and held、contact time、saturation and breakthrough 段 https://extensionpubs.unl.edu/publication/g1489/2013/html/view 。限可以被这种炭吸附的部分有机物，未声称除盐或保证饮用安全。

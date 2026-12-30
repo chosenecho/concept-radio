@@ -1,0 +1,2 @@
+- 顶端优势和生长素｜佐治亚大学 [Basic Principles of Pruning Woody Plants](https://fieldreport.caes.uga.edu/publications/B949/basic-principles-of-pruning-woody-plants/) 图 2、6｜枝梢产生的生长素向基部运输，失去顶端后近断口处容易再生。
+- 侧芽萌发条件｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 的 Apical dominance 及图 7｜顶端生长可抑制侧芽，多种因素参与调节。

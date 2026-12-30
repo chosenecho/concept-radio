@@ -1,0 +1,3 @@
+- 资源分割的条件｜OpenStax [Biology, Community Ecology](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/community-ecology/) 的 resource partitioning 段｜利用不同资源、空间或时段能减少重叠。
+- 取食水层｜得州农工大学 [Waterfowl](https://wildlife.tamu.edu/wildlifemanagement/waterfowl/) 的 Dabbling Ducks 和 Diving Ducks 段｜两类鸭均可吃无脊椎动物，一类常在表层取食，另一类潜向底部。
+- 分区及例外｜斯坦福大学 [Dabblers vs. Divers](https://web.stanford.edu/group/stanfordbirds/text/uessays/uDabblers_vs_Divers.html) 的 partitioning 段｜两类鸭能分区利用同一水域，部分浅食鸭也偶尔潜水。

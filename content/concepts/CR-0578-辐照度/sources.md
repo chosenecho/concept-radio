@@ -1,0 +1,1 @@
+直射分量投影｜[桑迪亚国家实验室 PVPMC，POA Beam，余弦公式](https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/plane-of-array-poa-irradiance/calculating-poa-irradiance/poa-beam/)和[康奈尔大学，Solar radiation，Cosine law](https://es.aap.cornell.edu/ESCourseReader/solar-radiation.html)｜同束平行光完整落在板面，800 W ÷ 1 m² = 800 W/m²，斜照覆盖2 m²时800 W ÷ 2 m² = 400 W/m²，对应与法线成60°。

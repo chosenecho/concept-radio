@@ -1,0 +1,8 @@
+{
+  "id": "CR-0552",
+  "title": "充电终止电流",
+  "review": {
+    "script": "71f04c6d657f38fa164f30fd37e1ddbb6ee522732d970c947dc43e2fc3fe10e6",
+    "final": "6d43deec7e20f1301e3757dea0c243b3e2c7d75feed20a1c53992855e0e9b409"
+  }
+}

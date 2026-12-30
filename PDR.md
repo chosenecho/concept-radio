@@ -1,10 +1,10 @@
 # 概念电台项目设计与开发文档（PDR）
 
-更新于 2026-12-27 · 适用于本地 main 的单入口 Web 工程。变更记录见 [CHANGELOG](CHANGELOG.md)。
+更新于 2026-12-30 · 适用于本地 main 的单入口 Web 工程。变更记录见 [CHANGELOG](CHANGELOG.md)。
 
 页面、操作和验收场景见 [前端设计与交互规范](docs/frontend.md)。数据流、发布与扩展方案见 [后端架构与内容交付](docs/architecture.md)。两份文档分别标明现行行为和后续建议。
 
-[第一期选题规划](docs/topics.md) 的 6 个专题、36 个概念均已通过成品验收。空库显示“暂无节目”，不读取或覆盖旧用户记录。
+正式目录覆盖[第一期](docs/topics.md)至[第四期](docs/topics-04.md)的 100 个专题、600 个概念。第二至四期的 564 篇按发布授权登记成品，听感仍待人工校听。空库显示“暂无节目”，不读取或覆盖旧用户记录。
 
 ## 1. 产品与交付边界
 
@@ -118,6 +118,8 @@ content/
 4. 执行 `npm.cmd run check:media` 检查音频和图解静态图。时间轴须递增，末句与解码时长误差最多 80 毫秒。静态图要求可解码、宽高比 8∶5。时长偏离 1～2 分钟仅提示。盘点摘要不代表已完成实际解码与校听。
 
 ### 音频制作与导入
+
+多篇生产、断点续作和单声线返修见[批量制音说明](docs/batch-tts.md)。每篇仍须按审定稿和双声线成片分别核对摘要。
 
 命令中的编号、批次目录、模型路径按实际替换。使用 [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) 时，在装有 qwen-tts、torch、soundfile 的环境执行第一条命令并指定已下载的本地模型目录。可用 `--device cuda:0` 指定设备，默认 CPU。编码需要 FFmpeg。首次对齐需要带 qwen_asr、torch、numpy 的环境和本地 Qwen3-ForcedAligner-0.6B 缓存。本机对齐环境可使用 `local-tts/align-venv/Scripts/python.exe`。
 

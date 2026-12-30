@@ -1,0 +1,1 @@
+辐射点与命名｜美国流星学会 [Meteor Shower FAQ](https://www.amsmeteors.org/faq/) 的 What is the radiant, and how are meteor showers named?，NASA [Perseids](https://science.nasa.gov/solar-system/meteors-meteorites/perseids/) 的 The Radiant｜近乎平行的入射路径因透视看似从同一方向飞散。高峰时辐射点在英仙座，星座只是命名所用的背景。

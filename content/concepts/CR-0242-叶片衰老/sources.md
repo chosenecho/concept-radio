@@ -1,0 +1,2 @@
+- 落叶前氮转移｜Plants 2023 [Analysis of Nitrogen Dynamics and Transcriptomic Activity](https://www.mdpi.com/2223-7747/12/24/4140) 引言及图 1｜蛋白质分解后氨基酸经韧皮部输出，杂交杨叶脱落时仍含氮。
+- 储氮与春季利用｜Li 等 [Seasonal nitrogen remobilization and the role of auxin transport in poplar trees](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7382381/fullTextXML) 摘要及引言｜秋季从叶向树皮转移氮，翌春可供应新梢。

@@ -1,0 +1,2 @@
+标称电压与变化的端电压｜[麻省理工学院，A Guide to Understanding Battery Specifications，第2页 Terminal Voltage、Nominal Voltage](https://mit.edu/evt/summary_battery_specifications.pdf#page=2)及[Adafruit，Li-Ion & LiPoly Batteries，Voltages，经典3.7 V电池曲线](https://learn.adafruit.com/li-ion-and-lipoly-batteries/voltages)｜常见满充电压约4.2 V，放电末期可降至3.7 V以下。
+标称能量｜[小米 Power Bank 4i，PB100DPD-IN，Cell Capacity](https://www.mi.com/in/product/xiaomi-power-bank-4i-10000mah/specs/)｜10000 mAh = 10 Ah，10 Ah × 3.7 V = 37 Wh，与原厂数据一致。

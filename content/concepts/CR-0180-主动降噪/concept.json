@@ -1,0 +1,8 @@
+{
+  "id": "CR-0180",
+  "title": "主动降噪",
+  "review": {
+    "script": "377d6afe64a550dfd0a9990c7acaf7e58ca75cefdff9dabd4a8aedce740df67e",
+    "final": "af133f97e8dd3b5dd408162333a586c67ec671d5f77095b8c800d4750d5f1172"
+  }
+}

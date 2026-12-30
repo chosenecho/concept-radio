@@ -1,0 +1,1 @@
+首尾配对求和｜[Wolfram MathWorld《Arithmetic Series》](https://mathworld.wolfram.com/ArithmeticSeries.html) 式八至十和 [Rod Pierce《Arithmetic Sequences and Sums》](https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html) Footnote: Why Does the Formula Work?｜首尾向内各移一步，一端增加的量与另一端减少的量相同。逐排相加 11＋13＋15＋17＋19＋21＋23＋25＋27＋29＝200 座，(11＋29)×10÷2＝200 座。

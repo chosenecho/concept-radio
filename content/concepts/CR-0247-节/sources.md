@@ -1,0 +1,2 @@
+- 节和侧芽｜华盛顿州立大学 [Basic Botany](https://extension.wsu.edu/pnw-gardeners-handbook/basic-botany/) 图 4 及正文｜叶着生处称节，叶腋处常有芽。
+- 苹果树叶序与叶痕｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 图 3 及上文｜苹果通常一节一叶，秋后叶痕留在腋芽下方。

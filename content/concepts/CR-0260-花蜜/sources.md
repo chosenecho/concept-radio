@@ -1,0 +1,2 @@
+- 蜜腺位置及花蜜供能｜普渡大学 [Why Do Bees Visit Flowers?](https://www.extension.purdue.edu/news/county/whitley/2025/12/why-do-bees-visit-flowers.html) 的 Nectar 段｜一些花的蜜腺在雌性器官基部，分泌含糖液体，蜜蜂可取食供能。
+- 取蜜动作｜阿肯色大学 [About Honey Bees](https://www.uaex.uada.edu/farm-ranch/special-programs/beekeeping/about-honey-bees.aspx) 的 Proboscis 段｜蜜蜂用长口器舔取花深处的花蜜。

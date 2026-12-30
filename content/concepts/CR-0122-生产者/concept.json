@@ -2,6 +2,8 @@
   "id": "CR-0122",
   "title": "生产者",
   "review": {
-    "reading": "b2f58a550521f26e84b22e701282534d83b615c82dbb20609af846d9e0c0c11a"
+    "script": "f23d7028d3e86348bf6bb0f3c3656ad42c832f0e3a366096280760ccb82c2a5b",
+    "reading": "b2f58a550521f26e84b22e701282534d83b615c82dbb20609af846d9e0c0c11a",
+    "final": "374cf075f641988d279adb46cd20e77c60bff7f72b9355e39be9659ce50a705b"
   }
 }

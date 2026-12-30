@@ -1,0 +1,1 @@
+声压带符号逐点相加｜[OpenStax §17.4 图17.18前关于表压相加段](https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave) 与 [西蒙菲莎大学 Law of Superposition 首段](https://www.sfu.ca/sonic-studio-webdav/handbook/Law_of_Superposition.html)｜微弱声波的线性近似，算的是瞬时声压，不加绝对压强、有效值或分贝。验算 (+3)+(-2)=+1毫帕，即0.001帕。预期答：同地同时，气压升记正、降记负，直接相加，例中高一毫帕。

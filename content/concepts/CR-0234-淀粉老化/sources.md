@@ -1,0 +1,1 @@
+回生结构｜Research progress on rice starch retrogradation 摘要 https://pubmed.ncbi.nlm.nih.gov/40562152/ ，《大米淀粉回生特性及控制技术研究进展》引言及短期回生段 https://hit.ijournals.cn/hitxb_cn/article/html/20160221 。含水量和硬度实测｜《食品科学》2010 年31卷2期《贮藏温度和时间对米饭品质的影响》摘要 https://www.spkx.net.cn/CN/Y2010/V31/I2/250 ，五常大米熟饭样品贮藏期间水分含量变化不显著，含摄氏四度组在内的冷藏样品硬度增加。限给定样品和条件，不排除其他因素或内部水分迁移，不提供储存操作建议。

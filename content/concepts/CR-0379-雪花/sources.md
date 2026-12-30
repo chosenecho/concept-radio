@@ -1,0 +1,2 @@
+冰晶由水汽凝华长大，可有分枝，也可相互聚合｜美国 NOAA NESDIS《How Do Snowflakes Form?》晶面与分枝两段 https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form 和夏威夷大学开放教材《Atmospheric Processes and Phenomena》第七章 Falling Ice Crystals https://pressbooks-dev.oer.hawaii.edu/atmo/chapter/chapter-7-precipitation-processes/ ｜以高空已存在小冰晶且水汽充足为条件，不限于聚合体，不说所有冰晶都分枝。
+地面冬雨可来自高空雪花融化｜英国气象局《Snow》开篇 https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/snow 和美国国家气象局路易维尔站《Determining Winter Precipitation Type》Freezing Rain https://www.weather.gov/lmk/winter-precip ｜只是冬雨的一种来路。

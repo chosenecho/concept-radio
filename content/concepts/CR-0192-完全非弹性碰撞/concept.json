@@ -1,0 +1,8 @@
+{
+  "id": "CR-0192",
+  "title": "完全非弹性碰撞",
+  "review": {
+    "script": "b7066e72b6c1e18fa00d86dc70bf8808bda64dc721d48b8df54105823be4520d",
+    "final": "7ad8c7d428d9392ac58646ee93308e8efc4240d1c4050a5fd99ae5f53e7f4f1b"
+  }
+}

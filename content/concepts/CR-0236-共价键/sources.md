@@ -1,0 +1,1 @@
+共用电子被两核吸引，合适核距时体系更稳定｜OpenStax Chemistry 2e §7.2 图7.4及势能、核间排斥段 https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding 。水中两个氧氢共价键｜亚利桑那大学 The Biology Project, Chemistry Tutorial 开头 shared pair 段 https://biology.arizona.edu/biochemistry/tutorials/chemistry/page3.html 。限普通双中心单键的共用电子对模型，不要求均分，未将全部价电子都算作成键电子。

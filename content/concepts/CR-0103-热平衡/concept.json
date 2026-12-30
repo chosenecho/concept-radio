@@ -2,6 +2,8 @@
   "id": "CR-0103",
   "title": "热平衡",
   "review": {
-    "reading": "ea06a1e617bf4a45ce4081ca48031e9cfdda47219254f7c85e5e31810b8f6e6a"
+    "script": "a2cb120658c59df972272b6464958e31af0cde45a945e1f6e42f9c1784e7686d",
+    "reading": "ea06a1e617bf4a45ce4081ca48031e9cfdda47219254f7c85e5e31810b8f6e6a",
+    "final": "bf8413efcde450d73c690b921d755b29c7478a7f16f5aa1c3be77feac3ae5b03"
   }
 }

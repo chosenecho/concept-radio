@@ -1,0 +1,3 @@
+- 位置与鳞片展开｜华盛顿州立大学 [Basic Botany](https://extension.wsu.edu/pnw-gardeners-handbook/basic-botany/) 图 4 后文｜顶芽在枝端，春季芽鳞张开。
+- 芽内幼枝和幼叶｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 的 Buds 段｜营养芽内有尚未展开的枝叶，某些果树顶芽可为混合芽。
+- 桃树例｜宾州州立大学 [Peach Tree Pruning](https://extension.psu.edu/peach-tree-pruning-managing-light-and-crop-load) 的 The terminal bud 段｜桃树枝条顶芽是营养芽，可发育成带叶新梢。

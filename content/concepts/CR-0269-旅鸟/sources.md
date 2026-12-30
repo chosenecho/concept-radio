@@ -1,0 +1,3 @@
+- 旅鸟定义｜东莞市林业局[《身边的林业》](https://lyj.dg.gov.cn/mhlh/content/post_4302915.html)旅鸟段｜迁徙途中经过当地，不在当地繁殖或越冬。
+- 白鹤往返路线｜国家林草局[《“鸟叔”潘晟昱》](https://www.forestry.gov.cn/c/www/dfdt/625353.jhtml)莫莫格段｜西伯利亚繁殖、鄱阳湖越冬，春秋在吉林镇赉停歇补给。
+- 停歇地核实｜Deng 等 [Response of vegetation variation to climate change and human activities in semi-arid swamps](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9552615/fullTextXML) 摘要｜吉林莫莫格是白鹤重要停歇地。

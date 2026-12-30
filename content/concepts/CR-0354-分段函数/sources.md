@@ -1,0 +1,2 @@
+按输入范围分段｜[Wolfram MathWorld《Piecewise Function》](https://mathworld.wolfram.com/PiecewiseFunction.html) 首段及 [Rod Pierce《Piecewise Functions》](https://www.mathsisfun.com/sets/functions-piecewise.html) 首例｜时间 t 以分钟计，前 3 分钟水量为 4t 升，之后到装满为 12＋2(t−3) 升，分界处均得 12 升。
+各段恒流｜[OpenStax《College Physics》12.1](https://pressbooks.bccampus.ca/collegephysics/chapter/flow-rate-and-its-relation-to-velocity/) 图一前定义｜3＋(20−12)÷2＝7 分钟，复核 4×3＋2×4＝20 升。

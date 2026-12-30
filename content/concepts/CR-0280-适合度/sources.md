@@ -1,0 +1,2 @@
+- 对下一代的遗传贡献｜OpenStax [Biology, Adaptive Evolution](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/adaptive-evolution/) 的 evolutionary fitness 段｜可以比较个体对下一代基因库的贡献。
+- 生存与繁殖｜加州大学伯克利分校 [Evolutionary fitness](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/evolutionary-fitness/)｜相同条件下需考虑相对繁殖成功，仅存活较久并不保证有更多后代。

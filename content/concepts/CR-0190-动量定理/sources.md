@@ -1,0 +1,1 @@
+合力的冲量等于末动量减初动量｜[OpenStax §9.2 Impulse-Momentum Theorem](https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions) 与 [得州大学奥斯汀分校 Impulses，Δp=pf−pi 段](https://farside.ph.utexas.edu/teaching/301/lectures/node75.html)｜水平方向仅有反向推力，算到刚停为止。向右为正，Δp=0−1×2=−2千克米每秒=−2牛顿秒。预期答：反向冲量的大小应等于原动量大小，本例向左两牛顿秒。

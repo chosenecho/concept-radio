@@ -1,0 +1,1 @@
+两极板电荷分离｜[OpenStax，University Physics Vol.2，§8.1 初始不带电的电容器](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance)与[佛罗里达州立大学，Molecular Expressions，Capacitance，Charging of a Capacitor](https://micro.magnet.fsu.edu/electromag/electricity/capacitance.html)｜从中性状态开始，电源通过外部导线向一板送电子并从另一板取走等量电子，两板电荷为−Q和+Q。

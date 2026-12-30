@@ -1,0 +1,1 @@
+胃内混合与分批排出｜俄勒冈州立大学《Anatomy & Physiology 2e》§23.4 mixing waves、gastric emptying 段，美国 NIDDK《Your Digestive System & How It Works》Stomach 段，Cleveland Clinic《Stomach》Antrum 项｜幽门开口较小时液体和细颗粒通过，其余食糜回推混合，内容物逐渐进入十二指肠。

@@ -1,0 +1,2 @@
+- 叶柄基部连接变弱｜密苏里大学 [Marcescent Trees Retain Leaves Longer](https://ipm.missouri.edu/MEG/2016/11/Marcescent_Trees_Retain_Leaves_Longer/) 开头两段｜离层松解后风可促落，未充分发育的叶可能留树。
+- 细胞分离｜Mosher 与 Smith [银杏叶离区发育研究](https://scholarworks.library.uni.edu/pias/vol77/iss1/7/) 摘要｜成树叶柄与茎交界处可见离区，分离与胞间层溶解相符。

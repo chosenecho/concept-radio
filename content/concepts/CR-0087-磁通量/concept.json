@@ -2,6 +2,8 @@
   "id": "CR-0087",
   "title": "磁通量",
   "review": {
-    "reading": "188afc47569f98fc2a612ac89691de9bd0f41d2e1bc464219b8544d75020cce4"
+    "script": "4e82b2d4c6db56e8f3d54c9ea85b7b0176b5c099e5c0ebcd30046bd7b552c6cb",
+    "reading": "188afc47569f98fc2a612ac89691de9bd0f41d2e1bc464219b8544d75020cce4",
+    "final": "cfb570bcff7eea6c7f851ac4eb78c56ae419d0c20740137abf57cd1033016227"
   }
 }

@@ -1,0 +1,1 @@
+刷状缘麦芽糖水解｜俄勒冈州立大学《Anatomy & Physiology 2e》§23.7 Chemical Digestion、表23.8 的 Brush border enzymes 中 Maltase 行，Carbohydrate Digestion 小节图23.7.2 之前以 In the small intestine, pancreatic amylase 开头的段落，夏威夷大学《Human Nutrition: 2020 Edition》第4章 Digestion and Absorption of Carbohydrates 的 disaccharidase 段｜麦芽糖酶在小肠刷状缘催化水解。一个麦芽糖分子与一个水分子反应，生成两个葡萄糖分子，可分别吸收。

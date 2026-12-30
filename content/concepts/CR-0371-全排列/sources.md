@@ -1,0 +1,1 @@
+相异对象的全排列｜[Mississippi College《Permutations》](https://math.mc.edu/travis/mathbook/HTML/Permutations.html) 定理 3.3.1 和 [Wolfram MathWorld《Permutation》](https://mathworld.wolfram.com/Permutation.html) 首段｜四个位置依次有 4、3、2、1 种选择，共 4×3×2×1＝24 种。独立枚举每种首位均有 6 个后续排列。

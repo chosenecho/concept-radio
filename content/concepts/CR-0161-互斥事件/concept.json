@@ -2,6 +2,8 @@
   "id": "CR-0161",
   "title": "互斥事件",
   "review": {
-    "reading": "bcde5269a4f7a38a21122987e812fbce057eb3058144437efc9f02d9ff2759e6"
+    "script": "c92d5941b307b64a9c38d7d19ac5f126ce3b57d7cd6510b6a22c3a0ca4f90124",
+    "reading": "bcde5269a4f7a38a21122987e812fbce057eb3058144437efc9f02d9ff2759e6",
+    "final": "f688adff0ab0da8522b5124b1ac937a969255012f8366f83a1a638ade654da3f"
   }
 }

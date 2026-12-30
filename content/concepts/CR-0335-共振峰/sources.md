@@ -1,0 +1,1 @@
+共振峰定义与第一共振峰变化｜新南威尔士大学《Formant: what is a formant?》Benade 定义及 broad peak in the spectral envelope 段、《Voice Acoustics》broad peaks 与 sharp lines 对照段及 opening the lip aperture raises R1 and F1 段，纽约大学《Source–Filter Vowel Lab》keep the pitch 段，中国教育和科研计算机网《普通话语音》单元音 a、u 段｜采用元音输出频谱包络宽峰的定义。最低频宽峰为第一共振峰，单条谐波对应窄峰。同人保持音高时谐波频率可不变，声道形状改变各频率成分的相对强弱，普通话啊的第一共振峰通常高于呜。

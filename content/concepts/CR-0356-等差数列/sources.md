@@ -1,0 +1,1 @@
+相邻两项的差｜[Wolfram MathWorld《Arithmetic Progression》](https://mathworld.wolfram.com/ArithmeticProgression.html) 首段和 [Rod Pierce《Arithmetic Sequences and Sums》](https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html) Arithmetic Sequence｜后一项减前一项所得的差必须固定。13−11＝15−13＝2，第四排有 16 座时，16−15＝1。

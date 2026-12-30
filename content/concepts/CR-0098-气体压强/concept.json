@@ -2,6 +2,8 @@
   "id": "CR-0098",
   "title": "气体压强",
   "review": {
-    "reading": "1bc58f2960c102bd6e1417fb328d43f3ec9a7dc8202cf20731d5366bbe395ace"
+    "script": "14bf494300ec58709770b2e761a121bf9121a07d2735339c68e676848cd32a66",
+    "reading": "1bc58f2960c102bd6e1417fb328d43f3ec9a7dc8202cf20731d5366bbe395ace",
+    "final": "b477d73db765c382e40ee6bdbd288cecbc89c0ab29567a83efb0a864cb803057"
   }
 }

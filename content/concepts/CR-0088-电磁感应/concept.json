@@ -2,6 +2,8 @@
   "id": "CR-0088",
   "title": "电磁感应",
   "review": {
-    "reading": "b9c95d44e3cd3d0d63943ede0f9ee461afdcbac774b0b1236e2fa8c788d79ef4"
+    "script": "80bd6b25642379bffee734bf17c4e3fa81710ab839d4fc7d859b6f15315263f0",
+    "reading": "b9c95d44e3cd3d0d63943ede0f9ee461afdcbac774b0b1236e2fa8c788d79ef4",
+    "final": "4983355b6fa58f6b8d8f685484f663d2fb6ba4a80e35ed49987cae1452c2d02e"
   }
 }

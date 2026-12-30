@@ -2,6 +2,8 @@
   "id": "CR-0155",
   "title": "扇形面积",
   "review": {
-    "reading": "bb33d811465e9b5c66c1cadd69c8807f338615aec6ea593cef288fd17122daee"
+    "script": "0b5bba37bb9de070bb65b5391216cf69f6d1f7df56ee15b7ba84d5c739ddb895",
+    "reading": "bb33d811465e9b5c66c1cadd69c8807f338615aec6ea593cef288fd17122daee",
+    "final": "cc8b53cc1373ac7334507469eeeed96d0d49cf21c9e373aedf455d3e883f0d6d"
   }
 }

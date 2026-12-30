@@ -1,0 +1,1 @@
+转轮和电机的双向工作｜[福伊特，Pumped storage plants，Reversible machine sets](https://www.voith.com/corp-en/industry-solutions/hydropower/pumped-storage-plants.html)及[抚顺市政府，清原抽水蓄能电站，顺转发电与反转抽水段](https://www.fushun.gov.cn/zwgk/002003/20231211/4405bcbc-4f8f-49ef-bd08-58f176a260b2.html)｜可逆机组由发电电动机与水泵水轮机构成，两个工况转向相反，动力传递方向随之改变。

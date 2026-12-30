@@ -1,0 +1,2 @@
+电流和持续时间｜[ADI，LTC4054-4.2 数据表，第8页 Charge Termination](https://www.analog.com/media/en/technical-documentation/data-sheets/405442xf.pdf#page=8)及[产品页 DC569B](https://www.analog.com/en/products/ltc4054-4.2.html)｜正常恒压阶段标称门槛为设定电流十分之一，须低于门槛超过滤波时间，典型 1 ms。演示板支持 600 mA，复算 600 mA ÷ 10 = 60 mA，300 mA > 60 mA。
+型号差异｜[德州仪器，BQ24040，产品说明及 Programmable termination](https://www.ti.com/product/BQ24040)与[SLUA684，第1页 Taper current](https://www.ti.com/lit/an/slua684/slua684.pdf#page=1)｜其他型号可另设终止电流。

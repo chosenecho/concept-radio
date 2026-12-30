@@ -1,0 +1,8 @@
+{
+  "id": "CR-0557",
+  "title": "电源转换效率",
+  "review": {
+    "script": "02112d92e3f70d2843ffde34159c9d8ff7fb128a1511e66ef30bdfba601c6275",
+    "final": "e2c8d1f693aca25924d0be1beb27f155be578ba829c3be960344853b485a8357"
+  }
+}

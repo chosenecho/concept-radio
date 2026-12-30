@@ -1,0 +1,3 @@
+- 污染时期与黑化｜剑桥大学基督学院 [Melanism & Moths](https://darwin200.christs.cam.ac.uk/melanism-moths) 的 Pollution Changes The Environment 段｜烟灰熏黑树表，地衣减少，曼彻斯特黑色型一度占绝大多数。
+- 地区频率实测｜Cook、Dennis 与 Mani [Melanic morph frequency in the peppered moth in the Manchester area](https://pmc.ncbi.nlm.nih.gov/articles/PMC1689675/) 摘要｜当地黑色型频率从 1983 年的 90% 降至 1999 年论文报告时的不足 10%。
+- 背景与捕食｜Communications Biology [Avian vision models and field experiments](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6123793/fullTextXML) 引言及 Cook 等 [Selective bird predation on the peppered moth](https://datacat.liverpool.ac.uk/2106/) 摘要｜空气污染减少后地衣恢复，清洁林地深色型受到较强的鸟类捕食。

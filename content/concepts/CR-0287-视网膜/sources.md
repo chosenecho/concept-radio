@@ -1,0 +1,1 @@
+光信号转换和传出｜Douglas College《Human Anatomy and Physiology II》§14.1 图14前 photoreceptors 段，UTHealth Houston《Neuroscience Online》II.14 The Photoreceptors，美国国家眼科研究所《How the Eyes Work》retina 段｜感光细胞吸光改变膜电位，谷氨酸释放减少，后续神经细胞处理信号，经视神经传出。

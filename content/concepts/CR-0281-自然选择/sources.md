@@ -1,0 +1,3 @@
+- 选择与繁殖成功｜OpenStax [Biology, Adaptive Evolution](https://pressbooks-dev.oer.hawaii.edu/biology/chapter/adaptive-evolution/) 的 relative fitness 段｜个体对下一代贡献的差异可改变群体。
+- 翅色遗传与捕食差异｜剑桥大学基督学院 [Melanism & Moths](https://darwin200.christs.cam.ac.uk/melanism-moths) 的 Pollution Changes The Environment 段及牛津大学自然史博物馆 [Peppered Moth natural selection experiments](https://learningzone.oumnh.ox.ac.uk/peppered-moth-natural-selection-experiments)｜熏黑树皮有利深色型隐蔽，鸟类捕食对不同色型有影响。
+- 翅色可遗传｜Heredity [Linkage map of the peppered moth](https://pmc.ncbi.nlm.nih.gov/articles/PMC3668655/) 的 family no. 16 段｜同种内存在可遗传的深浅色型。

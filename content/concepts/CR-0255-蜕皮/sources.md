@@ -1,0 +1,2 @@
+- 外皮伸展限制与蜕皮次序｜Monarch Joint Venture [Growth and Development](https://monarchjointventure.org/monarch-biology/growth-and-development) 的 Larva 及表 1｜先形成新表皮，脱旧皮，再扩展和硬化。
+- 幼虫动作｜[Alabama Butterfly Atlas, Life Cycle](https://alabama.butterflyatlas.usf.edu/lifecycle) 的 Once free of their shells 段｜旧皮从头部附近裂开，幼虫扭动脱出，新皮短期柔软。

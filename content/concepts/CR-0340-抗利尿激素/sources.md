@@ -1,0 +1,1 @@
+水分充足时的抗利尿调节｜俄勒冈州立大学《Anatomy & Physiology 2e》§26.2 osmoreceptors 段、图26.2.2，MSD 手册《About Body Water》Interaction of the pituitary gland and kidneys，TeachMePhysiology《Water Filtration and Reabsorption》集合管段｜下丘脑合成抗利尿激素，垂体后叶释放，血浆渗透浓度降低时释放减少，保水作用减弱。

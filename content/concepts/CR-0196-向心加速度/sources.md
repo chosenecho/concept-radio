@@ -1,0 +1,1 @@
+速率不变仍有向心加速度｜[OpenStax §4.4 向心加速度推导与非匀速段](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-circular-motion) 与 [得州大学奥斯汀分校 Centripetal acceleration 图58及结论](https://farside.ph.utexas.edu/teaching/301/lectures/node87.html)｜匀速圆周，速度沿切线，加速度垂直速度指向圆心。验算向东取正，正东点加速度−v²/r、正西点+v²/r。预期答：速度方向在变，向心加速度让它转弯，速率可以不变。

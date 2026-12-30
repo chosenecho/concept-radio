@@ -2,6 +2,8 @@
   "id": "CR-0171",
   "title": "有向图",
   "review": {
-    "reading": "fa7f59db57de90baee38299c92dfbb0679ea90b6d1ac5b32b654efde41567d03"
+    "script": "13005f3dab55208bd646e03fdc4a2b1748e406b1c2143805efd09150a37e1a19",
+    "reading": "fa7f59db57de90baee38299c92dfbb0679ea90b6d1ac5b32b654efde41567d03",
+    "final": "2b01608e423bb06a7e1b28612a380fc474086a86c345a1eb4db1d991c9f036e3"
   }
 }

@@ -1,0 +1,2 @@
+- 生长期已有的色素｜威斯康星大学推广部 [Leaf Color Change in Autumn](https://hort.extension.wisc.edu/articles/leaf-color-change-autumn/) 的 Carotenoids 段｜叶内生长期已有类胡萝卜素，叶绿素减少后黄色显现。
+- 辅助吸光与降解次序｜伊利诺伊大学推广部 [Why do tree leaves change color in autumn?](https://extension.illinois.edu/blogs/good-growing/2019-10-08-why-do-tree-leaves-change-color-autumn) 的 Carotenoids 节｜协同吸光，入秋后叶绿素降解较快。

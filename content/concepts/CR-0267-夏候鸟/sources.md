@@ -1,0 +1,3 @@
+- 北京夏候鸟｜北京市园林绿化局[《夏候鸟》家燕条](https://yllhj.beijing.gov.cn/ztxx/anz/hn/xhn/201804/t20180403_117082.shtml)及东莞市林业局[《身边的林业》](https://lyj.dg.gov.cn/mhlh/content/post_4302915.html)夏候鸟段｜家燕在北京属夏候鸟，繁殖后离开。
+- 家燕筑巢与育幼｜密歇根大学 [Animal Diversity Web, Hirundo rustica](https://animaldiversity.org/accounts/Hirundo_rustica/) 的 Habitat、Reproduction 和 Food Habits｜屋檐等处用泥筑巢，捕食飞虫并喂雏。
+- 季节行为｜英国皇家鸟类保护协会 [Swallow](https://www.rspb.org.uk/birds-and-wildlife/swallow) 概述｜北半球繁殖，秋季向南迁徙。

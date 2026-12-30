@@ -1,0 +1,3 @@
+- 节间的位置与长度变化｜北卡罗来纳州立大学 [3. Botany](https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany) 图 3–12 及下文｜节间在相邻节之间，长度可以变化。
+- 一节一叶的例子｜弗吉尼亚理工大学 [Physiology of Pruning Fruit Trees](https://www.pubs.ext.vt.edu/422/422-025/422-025.html) 图 3 上文｜苹果枝通常一节一叶。
+- 长度验算｜五节之间有四个节间，4×1 厘米＝4 厘米，4×3 厘米＝12 厘米，12−4＝8 厘米。

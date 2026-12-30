@@ -1,0 +1,2 @@
+余弦与水平距离｜[AMSI《Introductory Trigonometry》](https://www.amsi.org.au/teacher_modules/Introductory_trigonometry.html) Motivation、Special Angles 例 b，[AMSI《The Trigonometry Functions》](https://www.amsi.org.au/teacher_modules/The_trigonometry_functions.html) 单位圆坐标定义及 [Rod Pierce《Finding a Side in a Right Triangle》](https://www.mathsisfun.com/algebra/trig-finding-side-right-triangle.html) 余弦公式｜余弦为邻边与斜边的比，第一象限内随角增大，单位圆上相应点的横坐标递减。
+特殊角值｜[Wolfram MathWorld《Trigonometry Angles》](https://mathworld.wolfram.com/TrigonometryAngles.html) 45°、60° 行｜4 米 × cos45°＝2√2 米，约 2.83 米，4 米 × cos60°＝2 米。

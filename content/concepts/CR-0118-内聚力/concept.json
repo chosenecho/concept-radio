@@ -2,6 +2,8 @@
   "id": "CR-0118",
   "title": "内聚力",
   "review": {
-    "reading": "5b8802a68047dd9c3363d3ed56c90f228b378d8d4ec5bd79d4717b7c0d2af9ed"
+    "script": "b536807d1a64bf6c4679717996ae9c1133972b229df19d8f924d6a90c2ee515f",
+    "reading": "5b8802a68047dd9c3363d3ed56c90f228b378d8d4ec5bd79d4717b7c0d2af9ed",
+    "final": "75bc639ae62cc378a4f303309c77c1ae05461f51e6ab57faabad0007c1259f79"
   }
 }

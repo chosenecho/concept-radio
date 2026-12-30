@@ -1,0 +1,1 @@
+弯折构型使两个键的极性不能抵消｜OpenStax Chemistry 2e §7.6 图7.23、7.27 https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity ，亚利桑那大学 Chemistry Tutorial, 水的电荷分布 https://biology.arizona.edu/biochemistry/tutorials/chemistry/page3.html ，UCLA Illustrated Glossary, Polar 水的电子密度图 https://www.chem.ucla.edu/~harding/IGOC/P/polar.html 。以局部净电荷模型说明，未将各原子核全部正电荷等同于氢上的部分正电荷。

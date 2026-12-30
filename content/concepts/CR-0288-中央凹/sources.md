@@ -1,0 +1,1 @@
+中央凹空间分辨力｜UTHealth Houston《Neuroscience Online》II.14 Convergence of Inputs and Visual Acuity，密歇根州立大学《Physics of the Eye》图72.1，Douglas College《Human Anatomy and Physiology II》§14.1 图14后阅读示例｜明视下，高密度视锥和较低信号汇聚程度保留细节。

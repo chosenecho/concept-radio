@@ -1,0 +1,1 @@
+每一刻相互作用力分别落在两车上｜[OpenStax §5.5 Newton’s Third Law 定律框及泳者例](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law) 与 [NASA Glenn Newton's Laws of Motion 第三定律](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/)｜只比车头之间的相互作用力，不比较两车合力或加速度。向右为正，两车分别受−6牛顿与+6牛顿，大小相同。预期答：每一刻一样大，方向相反，两个力作用在不同车上。

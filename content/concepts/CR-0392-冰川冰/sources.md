@@ -1,0 +1,1 @@
+积雪反复埋压，冰粒结合，连通孔隙闭合，留存空气形成气泡｜Bethan Davies《From Snow to Firn to Glacier ice》Firn becomes glacier ice when 开头段及 Bubbles 节 https://www.antarcticglaciers.org/glacier-processes/from-snow-to-glacier-ice/ 和 NSIDC《Science of Glaciers》Growing 节 As compression continues 开头段 https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers ｜寒冷、很少融水的压实成冰例子，仅说刚成冰时常见气泡，未外推所有深层冰都有气泡。

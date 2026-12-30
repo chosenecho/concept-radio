@@ -1,0 +1,2 @@
+相对荷电状态｜[德州仪器应用报告 SLUA684，第1页 FCC、RM、SOC 各条](https://www.ti.com/lit/an/slua684/slua684.pdf#page=1)及[ADI，Battery Fuel Gauges: Accurately Measuring Charge Level，relative charge level 段](https://www.analog.com/en/resources/technical-articles/battery-fuel-gauges-accurately-measuring-charge-level.html)｜可放出的剩余电量除以满充可用容量，算例 3200 mAh ÷ 4000 mAh × 100% = 80%。
+相机耗电｜[Google，Android 电池续航帮助，Avoid actions that process too much information](https://support.google.com/android/answer/7664692)｜持续开相机和亮屏会增加耗电。

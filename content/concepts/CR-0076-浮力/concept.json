@@ -2,6 +2,8 @@
   "id": "CR-0076",
   "title": "浮力",
   "review": {
-    "reading": "8d97671421169b589fbd1e0ab390e83b3efcb05c6a0722d2893853f41b19b49c"
+    "script": "dbb01ca56fa71d6e3e97bb5405f7ab5c6117fdb626166167dd7b5f8f37f2703f",
+    "reading": "8d97671421169b589fbd1e0ab390e83b3efcb05c6a0722d2893853f41b19b49c",
+    "final": "eb75a5c348c1225d9fcc8cdc0ae48322b6742ac924121e80edf310686ec41585"
   }
 }

@@ -2,6 +2,8 @@
   "id": "CR-0080",
   "title": "重力势能",
   "review": {
-    "reading": "846c54a16617d163334448763c6faff6ba1e7bd5f4b15a0d4ef99f53cbe0170a"
+    "script": "471f3b2a371ff982a71a1ad9438cf4e524e565bf4624c1ed3072fc6812f88f4b",
+    "reading": "846c54a16617d163334448763c6faff6ba1e7bd5f4b15a0d4ef99f53cbe0170a",
+    "final": "668c1484b3f1425bd90088d35097a3fdbf2c12738943f5ce40fc6562329e70be"
   }
 }

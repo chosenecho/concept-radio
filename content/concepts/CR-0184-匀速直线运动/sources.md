@@ -1,0 +1,1 @@
+水平投影等时等位移｜[OpenStax §4.3 Horizontal Motion 式4.19](https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion) 与 [NASA Glenn Ballistic Flight Equations，Motion 水平速度与距离式](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ballistic-flight-equations/)｜只看空中阶段，水平地面，忽略空气，重力无水平分量。验算每段2米每秒乘0.1秒=0.2米=20厘米，方向相同。预期答：投影一直沿直线匀速前进，小球下落加快不改变投影速度。

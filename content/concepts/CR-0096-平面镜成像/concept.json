@@ -2,6 +2,8 @@
   "id": "CR-0096",
   "title": "平面镜成像",
   "review": {
-    "reading": "6c76d771fdbe04d6dabf7a2ecc5ee5006555be72ec0dd1513466d388dd8f43ec"
+    "script": "3f53a6f9a1a0afc99a1f4f5ba435df6b83a39190dd8f77626f69fcdba8c94e28",
+    "reading": "6c76d771fdbe04d6dabf7a2ecc5ee5006555be72ec0dd1513466d388dd8f43ec",
+    "final": "5e3fbd78aec73007740c64562100937cd5820d39ded4e2dd16790dc833281f34"
   }
 }

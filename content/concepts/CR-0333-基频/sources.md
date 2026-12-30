@@ -1,0 +1,1 @@
+基频、周期和音高｜新南威尔士大学《Voice Acoustics》振动周期图与 fundamental frequency for speech 段，爱荷华大学《Science Lab》Phonation，纽约大学《Source–Filter Vowel Lab》Pitch 项｜规则发声时声带振动加快，基频升高。验算示例每秒200次为200赫兹，周期1/200秒即5毫秒，每秒300次为300赫兹，周期1/300秒约3.33毫秒。

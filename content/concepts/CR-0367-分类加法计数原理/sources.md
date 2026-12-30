@@ -1,0 +1,1 @@
+互斥且穷尽的分类｜[Oscar Levin《Discrete Mathematics: An Open Introduction》§1.1](https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html) Additive Principle 与 [Whitman College《Combinatorics and Graph Theory》§1.2](https://www.whitman.edu/mathematics/cgt_online/book/section01.02.html) 首段加法原理｜以 A 为领队，左端 ABC、ACB，右端 BCA、CBA，共 2＋2＝4 种。
